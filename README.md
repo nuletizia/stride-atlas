@@ -3,9 +3,9 @@
 **Connect Strava, get one page that answers the only question that matters: am I actually getting fitter?**
 
 Strava tells you what you did. Stride Atlas tells you whether it's working. It takes your run
-history and lays out nine panels that compare you against *you* — every run ranked against
-similar runs, heart rate at matched pace over time, each route's first attempt against its
-best, this week against your best week.
+history and turns it into one simple screen that compares you against *you*: how your pace, heart
+rate and distance have changed, when you were at your fittest, this week against your best week.
+The full detail is one tap away.
 
 ### [**→ Try the live demo**](https://stride.letizia.tech/demo) (sample data, no login)
 
@@ -13,31 +13,33 @@ best, this week against your best week.
 
 <sub><b>The first screen.</b> Your distance as a race bib, and what changed in plain figures:
 <i>27 s/km faster, 3.3 bpm lower, 2.9 km longer</i>. Below it, nine blocks with one finding and one
-picture each. Tap a block to open its full panel, or a run to open its card.</sub>
+picture each. Pick a time range (3M, 6M, 1Y, all or custom dates), tap a block to open its full
+panel, or a run to open its card.</sub>
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="public/screenshots/run-cards.png" alt="Run Cards panel with one card expanded: a half marathon at 4:37/km, compared against three similar long runs on a peer spread bar">
+<img src="public/screenshots/run-cards.png" alt="Run Cards panel with one card expanded: a 10 km run at 5:06/km, compared against 21 similar runs on a peer spread bar">
 </td>
 <td width="50%" valign="top">
-<img src="public/screenshots/aerobic-efficiency.png" alt="Aerobic Efficiency scatter plot: every run plotted by average heart rate against pace, the last 12 months drawn as a solid shaded region and the 12 months before as a dashed one, with an arrow between their averages and per-type cards below">
+<img src="public/screenshots/aerobic-efficiency.png" alt="Aerobic Efficiency scatter plot: every run plotted by average heart rate against pace, the recent half of the history drawn as a solid shaded region and the earlier half as a dashed one, with an arrow between their averages">
 </td>
 </tr>
 <tr>
 <td valign="top"><sub><b>Run Cards.</b> Click any run to expand it against a cohort of
-<i>similar</i> runs. Here a half marathon at <code>4:37/km</code> lands 54s/km faster than the
-average of its three closest peers, with the peer spread drawn as a bar and each comparison run
+<i>similar</i> runs. Here a 10 km at <code>5:06/km</code> is 35s/km faster than the
+average of its 21 peers, with the peer spread drawn as a bar and each comparison run
 one click away.</sub></td>
 <td valign="top"><sub><b>Aerobic Efficiency.</b> Every run as heart rate × pace. Dots drift
-<b>up-left</b> as you get fitter: faster at a lower HR. The selected window (here the last 12
-months, solid) is compared with the same-length window before it (dashed). Each shaded region
+<b>up-left</b> as you get fitter: faster at a lower HR. The selected window (solid) is
+compared with the same-length window before it (dashed), or split in half when it covers your
+whole history, as here. Each shaded region
 holds the middle half of its runs, and the arrow joins their averages. Cards below split the
 story by workout type. Click a dot to jump to that run's card.</sub></td>
 </tr>
 </table>
 
-<img src="public/screenshots/showdown.png" alt="Showdown: two half marathons side by side as cards, the May run winning on stamina 1.66 to 1.59, with percentile bars for pace, distance, heart rate, efficiency and stamina">
+<img src="public/screenshots/showdown.png" alt="Showdown: two 10 km runs side by side as cards, the May run winning on stamina 1.51 to 1.43, with percentile bars for pace, distance, heart rate, efficiency and stamina">
 
 <sub><b>Showdown.</b> Pick any two runs and put them head to head. The winner is decided by the
 metric you choose (stamina by default, which adjusts for distance), and every bar is a
@@ -99,8 +101,8 @@ A few decisions worth knowing about:
 - **Intensity is inferred, not tagged.** Each run is classified `easy / moderate / hard / long /
   race / recovery` from heart rate relative to your max, with distance and title as fallbacks.
   Change your HR max in Settings and the labels re-shuffle live, no refetch.
-- **Routes are clustered from GPS**, not names: runs starting within 500m of each other with
-  distances inside 15% are treated as the same route, which lets Run Cards compare a run against others on the same route.
+- **Routes are clustered from GPS**, not names: runs starting within 300m of each other are
+  treated as the same route, or within 500m if their distances are inside 15%, which lets Run Cards compare a run against others on the same route.
 - **Peers are matched, not averaged.** A run is only compared against runs of the same type
   within a similar distance band, so an easy 5K is never scored against a long run.
 - **Stopped time is handled explicitly.** Runs where a large share of elapsed time was spent
