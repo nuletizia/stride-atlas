@@ -37,7 +37,7 @@ export default async function LandingPage() {
           <LandingFacts runs={runs} />
         </section>
         <section className="band band-white two">
-          <div><h2>Watch the pace come down</h2><p>Not one good day. The rolling average across every run you log.</p></div>
+          <div><h2>Watch yourself get faster</h2><p>Not one good day. The rolling average across every run you log.</p></div>
           <LandingPace runs={runs} />
         </section>
         <section className="band band-white two flip">
