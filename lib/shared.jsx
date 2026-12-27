@@ -4,8 +4,7 @@ import {
   useState, useEffect, useMemo, useCallback,
   createContext, useContext,
 } from 'react';
-import { applyTheme, LOOKS } from './theme';
-import { inferType } from './ingest-runtime';
+import { retype } from './ingest-runtime';
 
 // ---------- formatters ----------
 export function pad(n) { return String(n).padStart(2, '0'); }
@@ -54,7 +53,7 @@ export const stamOf = (r) => {
 // passes the threshold below; we don't exclude or re-rank runs on it — the
 // reader weighs it themselves.
 export const STOPPED_RATIO_WARN = 0.05; // default: surface the stopped % at >=5%
-// Guardrails for the user-tunable threshold (View panel). 1%–30% of elapsed.
+// Guardrails for the user-tunable threshold (Settings). 1%–30% of elapsed.
 export const STOPPED_RATIO_MIN = 0.01;
 export const STOPPED_RATIO_MAX = 0.30;
 export function isInterrupted(r, threshold = STOPPED_RATIO_WARN) {
@@ -213,20 +212,7 @@ export function DataProvider({ data, children }) {
   const derived = useMemo(() => {
     if (!data || !data.runs?.length) return data;
     const runs = data.runs.map((r) => {
-      const type = inferType({
-        name: r.note || '',
-        description: '',
-        isRace: !!r.isRace,
-        isLong: !!r.isLong,
-        isRecovery: !!r.isRecovery,
-        distKm: r.distance,
-        durMin: r.duration,
-        avgHr: r.hr,
-        maxHr: r.maxHr,
-        sufferScore: r.sufferScore,
-        laps: null,
-        hrMax: effective,
-      });
+      const type = retype(r, effective);
       return type === r.type ? r : { ...r, type };
     });
     return { ...data, runs, hrMax: effective };
@@ -280,8 +266,8 @@ export function LinkProvider({ children }) {
   const [pendingFocusId, setPendingFocusId] = useState(null);
   // `userSelectedRunId` is the run the user explicitly opened (RunCards
   // expand). `latestRunId` is the most recent run in the filtered window,
-  // set by Dashboard and used as the default ring target so compact view
-  // (where RunCards isn't mounted) still shows "your latest run" pre-
+  // set by Dashboard and used as the default ring target so a panel
+  // opened on its own (RunCards not mounted) still shows "your latest run" pre-
   // highlighted across the chart panels.
   // Consumers read `selectedRunId` (derived) and don't need to know which
   // source it came from.
@@ -329,7 +315,7 @@ export function LinkProvider({ children }) {
 }
 export function useLink() { return useContext(LinkContext); }
 
-// ---------- Tweaks (style / timeRange / metric) ----------
+// ---------- Tweaks (timeRange / metric / units) ----------
 const TweakContext = createContext(null);
 
 const STORAGE_KEY = 'stride-atlas-tweaks-v1';
@@ -348,7 +334,6 @@ function writeStored(v) {
 }
 
 export function TweakProvider({ children }) {
-  const [style, setStyle] = useState('editorial');
   const [timeRange, setTimeRange] = useState('all');
   const [metric, setMetric] = useState('pace');
   const [units, setUnits] = useState('km');
@@ -357,12 +342,6 @@ export function TweakProvider({ children }) {
   // when timeRange === 'custom'. Null = consumer falls back to [first, last]
   // activity dates from the data.
   const [customRange, setCustomRange] = useState(null);
-  // 'compact' (default): single-screen 3x3 glance grid — the strongest
-  // first impression of the dashboard's "dense, not noisy" thesis. 'full':
-  // vertical scroll of nine panels for drill-down. Mobile viewports get
-  // forced back to 'full' by the consumer (Dashboard); the preference still
-  // sticks for when the user comes back on desktop.
-  const [viewMode, setViewMode] = useState('compact');
   // Stored as a fraction of elapsed time (0.05 = 5%). A run counts as
   // "stopped" once its stoppedRatio reaches this. Drives both the bulk
   // "exclude stopped runs" action and the stopped-% rows in tooltips.
@@ -373,7 +352,6 @@ export function TweakProvider({ children }) {
   useEffect(() => {
     const s = readStored();
     if (s) {
-      if (s.style) setStyle(s.style);
       if (s.timeRange) setTimeRange(s.timeRange);
       if (s.metric) setMetric(s.metric);
       if (s.units === 'mi' || s.units === 'km') setUnits(s.units);
@@ -381,7 +359,6 @@ export function TweakProvider({ children }) {
       if (s.customRange && typeof s.customRange === 'object' && s.customRange.from && s.customRange.to) {
         setCustomRange({ from: s.customRange.from, to: s.customRange.to });
       }
-      if (s.viewMode === 'compact' || s.viewMode === 'full') setViewMode(s.viewMode);
       if (typeof s.stoppedThreshold === 'number'
         && s.stoppedThreshold >= STOPPED_RATIO_MIN && s.stoppedThreshold <= STOPPED_RATIO_MAX) {
         setStoppedThreshold(s.stoppedThreshold);
@@ -389,20 +366,11 @@ export function TweakProvider({ children }) {
     }
   }, []);
 
-  // `?look=bib` previews a redesign candidate for this visit only.
-  useEffect(() => {
-    const look = new URLSearchParams(window.location.search).get('look');
-    if (LOOKS.includes(look)) setStyle(look);
-  }, []);
-
-  useEffect(() => { applyTheme(style); }, [style]);
-
   const persist = useCallback((edits) => {
     const cur = readStored() || {};
     writeStored({ ...cur, ...edits });
   }, []);
 
-  const setStyleP = (v) => { setStyle(v); persist({ style: v }); };
   const setRangeP = (v) => { setTimeRange(v); persist({ timeRange: v }); };
   const setMetricP = (v) => { setMetric(v); persist({ metric: v }); };
   const setUnitsP = (v) => {
@@ -414,10 +382,6 @@ export function TweakProvider({ children }) {
     setTempUnits(u); persist({ tempUnits: u });
   };
   const setCustomRangeP = (v) => { setCustomRange(v); persist({ customRange: v }); };
-  const setViewModeP = (v) => {
-    const m = v === 'compact' ? 'compact' : 'full';
-    setViewMode(m); persist({ viewMode: m });
-  };
   const setStoppedThresholdP = (v) => {
     const n = Number(v);
     if (!isFinite(n)) return;
@@ -427,12 +391,10 @@ export function TweakProvider({ children }) {
 
   return (
     <TweakContext.Provider value={{
-      style, theme: style, timeRange, metric, units, tempUnits, customRange, viewMode, stoppedThreshold,
+      timeRange, metric, units, tempUnits, customRange, stoppedThreshold,
       open, setOpen,
-      setStyle: setStyleP, setTheme: setStyleP,
       setTimeRange: setRangeP, setMetric: setMetricP, setUnits: setUnitsP, setTempUnits: setTempUnitsP,
       setCustomRange: setCustomRangeP,
-      setViewMode: setViewModeP,
       setStoppedThreshold: setStoppedThresholdP,
     }}>
       {children}
@@ -556,8 +518,8 @@ export function useAnalysisRuns() {
 }
 
 // ---------- Period comparison (scatter panels) ----------
-// When a delta counts as a real change. Shared by the compact scatter tiles
-// and the dashboard summary sentence so they never tell different stories.
+// When a delta counts as a real change. Shared by the simple scatter blocks
+// and the headline figures so they never tell different stories.
 export const TREND_HR_BPM = 0.5;       // mean HR delta
 export const TREND_PACE_SEC_KM = 2;    // mean pace delta, seconds per km
 export const TREND_DIST_PCT = 0.1;     // mean distance delta, share of earlier mean

@@ -1,26 +1,5 @@
-:root {
-  --bg: #F4F1EA;
-  --bgRaised: #FBF9F4;
-  --bgSunken: #ECE7DC;
-  --ink: #1A1A17;
-  --inkSoft: #4A4842;
-  --inkMuted: #8A867C;
-  --rule: #D9D3C4;
-  --ruleSoft: #E8E2D2;
-  --accent: #C4502A;
-  --positive: #4A7A4A;
-
-  --type-easy: #7A9A6E;
-  --type-tempo: #D39B3F;
-  --type-long: #C4502A;
-  --type-intervals: #C94A5A;
-  --type-race: #8B3A7A;
-  --type-recovery: #6E8A9A;
-
-  --sans: 'Geist', 'Helvetica Neue', Helvetica, system-ui, sans-serif;
-  --serif: 'Instrument Serif', 'Times New Roman', serif;
-  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-}
+/* Base styles for the full panels and Showdown. Design tokens and everything
+   Bib-specific (first screen, landing page) are in app/bib.css. */
 
 * { box-sizing: border-box; }
 
@@ -43,41 +22,6 @@ body { min-height: 100vh; }
   margin: 0 auto;
   padding: 32px 40px 80px;
 }
-
-/* ---------- Header ---------- */
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 28px;
-}
-.wordmark {
-  font-family: var(--serif);
-  font-size: 40px;
-  letter-spacing: -0.02em;
-  line-height: 0.9;
-  font-style: italic;
-}
-.wordmark b { font-style: normal; font-family: var(--sans); font-weight: 500; letter-spacing: -0.04em;}
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--inkMuted);
-  margin-bottom: 10px;
-}
-.header-right {
-  text-align: right;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--inkMuted);
-  line-height: 1.7;
-  white-space: nowrap;
-}
-.header-right b { color: var(--ink); font-weight: 500; }
 
 /* ---------- Section / panel ---------- */
 .section { margin-bottom: 36px; }
@@ -177,47 +121,7 @@ body { min-height: 100vh; }
 .legend-item { display: flex; align-items: center; gap: 6px; }
 .legend-dot { width: 9px; height: 9px; border-radius: 50%; }
 
-/* ---------- Tweaks panel ---------- */
-.tweaks {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  width: 280px;
-  background: var(--bgRaised);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-  padding: 16px;
-  z-index: 1000;
-  font-size: 12.5px;
-  /* Panel is bottom-anchored (inline bottom:72px); on short screens its
-     content grows past the top of the viewport. Cap the height and scroll
-     so every control stays reachable. */
-  max-height: calc(100vh - 88px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.tweaks-head {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 12px;
-}
-.tweaks-title {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--inkMuted);
-}
-.tweaks-row { margin-bottom: 14px; }
-.tweaks-row label {
-  display: block;
-  font-family: var(--mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--inkMuted);
-  margin-bottom: 6px;
-}
+/* ---------- Segmented control ---------- */
 .seg { display: flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
 .seg button {
   flex: 1;
@@ -232,28 +136,6 @@ body { min-height: 100vh; }
   text-transform: uppercase;
 }
 .seg button.on { background: var(--ink); color: var(--bg); }
-
-/* ---------- Compact tiles: click to open in full view ---------- */
-.compact-tile-link { cursor: pointer; transition: border-color 120ms ease; }
-.compact-tile-link:hover { border-color: var(--inkMuted); }
-.compact-tile-expand {
-  flex: none;
-  background: transparent;
-  border: none;
-  padding: 0;
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--inkMuted);
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 120ms ease, color 120ms ease;
-}
-.compact-tile-link:hover .compact-tile-expand,
-.compact-tile-expand:focus-visible { opacity: 1; }
-.compact-tile-expand:hover { color: var(--accent); }
-@media (hover: none) { .compact-tile-expand { opacity: 1; } }
 
 /* ---------- Tooltip ---------- */
 .tooltip {
@@ -296,335 +178,6 @@ body { min-height: 100vh; }
 .num  { font-variant-numeric: tabular-nums; }
 .muted { color: var(--inkMuted); }
 .hr { height: 1px; background: var(--ruleSoft); margin: 20px 0; }
-
-/* ======================================================
-   STYLE VARIANTS
-   ====================================================== */
-
-/* --- Telemetry --- */
-[data-style="telemetry"] {
-  --sans: 'Space Grotesk', 'Geist', system-ui, sans-serif;
-  --serif: 'Space Grotesk', system-ui, sans-serif;
-  --mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
-}
-[data-style="telemetry"] body,
-[data-style="telemetry"] {
-  background:
-    repeating-linear-gradient(0deg, transparent 0, transparent 3px, rgba(232,255,102,0.015) 3px, rgba(232,255,102,0.015) 4px),
-    radial-gradient(circle at 20% 0%, #121822 0%, #0A0C10 60%);
-}
-[data-style="telemetry"] .wordmark {
-  font-family: var(--sans);
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-}
-[data-style="telemetry"] .wordmark b,
-[data-style="telemetry"] .wordmark i {
-  font-style: normal; font-family: var(--sans); font-weight: 700;
-}
-[data-style="telemetry"] .eyebrow {
-  color: var(--ink);
-  text-shadow: 0 0 8px rgba(232, 255, 102, 0.4);
-}
-[data-style="telemetry"] .panel {
-  background: var(--bgRaised);
-  border: 1px solid var(--rule);
-  box-shadow: inset 0 0 0 1px rgba(232, 255, 102, 0.04), 0 0 24px rgba(0,0,0,0.35);
-  border-radius: 2px;
-}
-[data-style="telemetry"] .section-title,
-[data-style="telemetry"] .stat-value {
-  font-family: var(--sans); font-style: normal; font-weight: 600;
-  letter-spacing: -0.02em;
-}
-[data-style="telemetry"] .stat-label,
-[data-style="telemetry"] .chip,
-[data-style="telemetry"] .seg button {
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-}
-[data-style="telemetry"] .chip {
-  border-radius: 1px;
-  background: rgba(232, 255, 102, 0.03);
-}
-[data-style="telemetry"] .chip.active,
-[data-style="telemetry"] .seg button.on {
-  background: var(--ink);
-  color: #0A0C10;
-  border-color: var(--ink);
-  box-shadow: 0 0 12px rgba(232, 255, 102, 0.5);
-}
-[data-style="telemetry"] .tooltip {
-  background: #0A0C10;
-  color: var(--ink);
-  border: 1px solid var(--ink);
-  border-radius: 1px;
-  box-shadow: 0 0 20px rgba(232, 255, 102, 0.3);
-}
-
-/* --- Fieldbook --- */
-[data-style="fieldbook"] {
-  --sans: 'EB Garamond', 'Instrument Serif', Georgia, serif;
-  --serif: 'EB Garamond', Georgia, serif;
-  --mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace;
-}
-[data-style="fieldbook"] body,
-[data-style="fieldbook"] {
-  background:
-    radial-gradient(ellipse 900px 500px at 30% 10%, rgba(255, 240, 200, 0.5), transparent),
-    radial-gradient(ellipse 600px 400px at 80% 80%, rgba(184, 74, 30, 0.06), transparent),
-    #EEE6D3;
-}
-[data-style="fieldbook"] .app::before {
-  content: '';
-  position: fixed; inset: 0;
-  background-image:
-    radial-gradient(circle at 25% 30%, rgba(42, 34, 26, 0.035) 1.5px, transparent 2px),
-    radial-gradient(circle at 75% 70%, rgba(42, 34, 26, 0.025) 1px, transparent 1.5px);
-  background-size: 120px 120px, 80px 80px;
-  pointer-events: none;
-  z-index: -1;
-}
-[data-style="fieldbook"] .wordmark {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-[data-style="fieldbook"] .wordmark b {
-  font-family: var(--serif);
-  font-style: normal;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-[data-style="fieldbook"] .section-title {
-  font-family: var(--serif); font-weight: 500;
-}
-[data-style="fieldbook"] .panel {
-  background: var(--bgRaised);
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  box-shadow: 2px 3px 0 rgba(42, 34, 26, 0.05);
-}
-[data-style="fieldbook"] .chip,
-[data-style="fieldbook"] .eyebrow,
-[data-style="fieldbook"] .stat-label,
-[data-style="fieldbook"] .section-meta,
-[data-style="fieldbook"] .legend {
-  font-family: var(--mono);
-}
-[data-style="fieldbook"] .chip {
-  border-radius: 1px;
-  background: transparent;
-  border-style: dashed;
-}
-[data-style="fieldbook"] .chip.active,
-[data-style="fieldbook"] .seg button.on {
-  background: var(--ink);
-  color: var(--bg);
-  border-style: solid;
-}
-[data-style="fieldbook"] .stat-value,
-[data-style="fieldbook"] .num {
-  font-variant-numeric: oldstyle-nums tabular-nums;
-  font-family: var(--serif);
-}
-[data-style="fieldbook"] .tooltip {
-  background: var(--ink);
-  border-radius: 2px;
-  font-family: var(--serif);
-}
-
-/* --- Data-Art --- */
-[data-style="dataart"] {
-  --sans: 'Geist', system-ui, sans-serif;
-  --serif: 'EB Garamond', 'Instrument Serif', serif;
-  --mono: 'Geist Mono', ui-monospace, monospace;
-}
-[data-style="dataart"] body,
-[data-style="dataart"] {
-  background:
-    radial-gradient(ellipse 1200px 700px at 70% 20%, rgba(232, 176, 78, 0.08), transparent),
-    radial-gradient(ellipse 900px 600px at 10% 90%, rgba(185, 120, 232, 0.06), transparent),
-    radial-gradient(ellipse 600px 500px at 90% 70%, rgba(93, 176, 232, 0.04), transparent),
-    #0E0E14;
-}
-[data-style="dataart"] .wordmark {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-[data-style="dataart"] .wordmark b {
-  font-family: var(--serif);
-  font-style: normal;
-  font-weight: 500;
-}
-[data-style="dataart"] .section-title {
-  font-family: var(--serif); font-weight: 500; font-style: italic;
-  font-size: 30px;
-}
-[data-style="dataart"] .panel {
-  background: rgba(20, 20, 28, 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--ruleSoft);
-  border-radius: 10px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 20px 60px rgba(0,0,0,0.35);
-}
-[data-style="dataart"] .chip {
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 999px;
-  backdrop-filter: blur(4px);
-}
-[data-style="dataart"] .chip.active {
-  background: var(--ink);
-  color: var(--bgSunken);
-  border-color: var(--ink);
-}
-[data-style="dataart"] .seg {
-  border-radius: 999px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.03);
-}
-[data-style="dataart"] .tooltip {
-  background: rgba(14, 14, 20, 0.92);
-  color: var(--ink);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--ruleSoft);
-  border-radius: 8px;
-}
-
-[data-style="editorial_dark"] .panel {
-  box-shadow: 0 1px 0 rgba(255,255,255,0.02) inset;
-}
-
-/* ==========================================================
-   Landing page (/)
-   ========================================================== */
-.landing {
-  max-width: 1080px;
-}
-.landing-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 32px;
-}
-.landing-nav-links {
-  display: flex;
-  gap: 20px;
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-.landing-nav-links a {
-  color: var(--inkSoft);
-  text-decoration: none;
-}
-.landing-nav-links a:hover { color: var(--ink); }
-
-.landing-hero {
-  padding: 48px 0 40px;
-  max-width: 720px;
-}
-.landing-headline {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(38px, 7vw, 64px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin: 0 0 22px 0;
-  font-weight: 400;
-}
-.landing-subhead {
-  font-size: 17px;
-  color: var(--inkSoft);
-  max-width: 580px;
-  line-height: 1.5;
-  margin: 0 0 32px 0;
-}
-.landing-cta-row {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.connect-strava-btn {
-  display: inline-block;
-  line-height: 0;
-  transition: filter 120ms;
-}
-.connect-strava-btn:hover { filter: brightness(1.06); }
-.landing-secondary-cta {
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--inkSoft);
-  text-decoration: none;
-  padding: 14px 8px;
-}
-.landing-secondary-cta:hover { color: var(--ink); }
-
-.landing-preview {
-  margin: 40px 0;
-}
-
-.landing-features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
-  margin-bottom: 60px;
-}
-.landing-feature {
-  padding: 20px 22px;
-}
-
-.landing-footer {
-  border-top: 1px solid var(--rule);
-  padding: 20px 0 40px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.landing-powered {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  color: var(--inkMuted);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.landing-footer-links {
-  display: flex;
-  gap: 20px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.landing-footer-links a {
-  color: var(--inkMuted);
-  text-decoration: none;
-}
-.landing-footer-links a:hover { color: var(--ink); }
-
-@media (max-width: 640px) {
-  .landing-hero { padding: 24px 0 28px; }
-  .landing-preview-frame { padding: 48px 16px; }
-  .landing-nav { margin-bottom: 16px; }
-}
 
 /* Privacy / policy pages — readable long-form article.               */
 .privacy {
@@ -717,19 +270,6 @@ body { min-height: 100vh; }
     padding: 16px 14px 60px;
   }
 
-  .header {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 14px;
-    padding-bottom: 16px;
-    margin-bottom: 20px;
-  }
-  .wordmark { font-size: 32px; }
-  .header-right {
-    white-space: normal;
-    text-align: left;
-    line-height: 1.55;
-  }
 
   .section-head {
     flex-wrap: wrap;
@@ -739,12 +279,6 @@ body { min-height: 100vh; }
   .section-title { font-size: 22px; }
   .section-sub { font-size: 12px; }
 
-  .tweaks {
-    left: 14px;
-    right: 14px;
-    width: auto;
-    bottom: 68px;
-  }
 
   /* Right-edge fade affordance on any horizontal scroller */
   .mobile-scroll-fade {
@@ -759,7 +293,7 @@ body { min-height: 100vh; }
 
 /* Strava brand guidelines: links back to Strava data read "View on Strava"
    and are marked by bold, underline or Strava orange. The orange is a brand
-   requirement, so it's the one hard-coded color outside lib/theme.js. */
+   requirement, so it's the one hard-coded color outside the tokens in app/bib.css. */
 .view-on-strava {
   color: #FC5200;
   font-weight: 600;
@@ -888,9 +422,6 @@ body { min-height: 100vh; }
 .sd-select:hover { border-color: var(--inkMuted); }
 .sd-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sd-select option, .sd-select optgroup { background: var(--bgRaised); color: var(--ink); }
-[data-style="editorial_dark"] .sd-select,
-[data-style="telemetry"] .sd-select,
-[data-style="dataart"] .sd-select { color-scheme: dark; }
 .sd-swap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 16px 0 4px; }
 .sd-swap .sd-select { width: auto; max-width: 100%; flex: 1 1 200px; }
 .sd-empty { font-size: 12.5px; color: var(--inkMuted); font-style: italic; font-family: var(--serif); padding: 8px 0; }

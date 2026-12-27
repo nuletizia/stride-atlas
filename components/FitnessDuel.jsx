@@ -10,8 +10,8 @@ import {
   DUEL_METRICS, DEFAULT_DUEL_METRIC, GROUPINGS, MIN_DUELS,
 } from '@/lib/fitnessDuel';
 
-// Panel picks persist per browser and are shared with the compact tile, so
-// the tile shows the same story the full panel was last left on.
+// Panel picks persist per browser and are shared with the dashboard block, so
+// the block shows the same story the full panel was last left on.
 const PREFS_KEY = 'stride.fitnessDuel.v1';
 
 function useFitnessDuelPrefs() {

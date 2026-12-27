@@ -30,7 +30,7 @@ export default function SupportPage() {
       <h3>Why does a run show a different workout type than I expected?</h3>
       <p>
         Workout types (Easy, Moderate, Hard, Long, Race, Recovery) are inferred from heart
-        rate, pace and distance. Setting your own HR max in the View panel changes how runs
+        rate, pace and distance. Setting your own HR max in Settings changes how runs
         are classified.
       </p>
       <h3>I deleted or edited a run on Strava</h3>
@@ -39,7 +39,7 @@ export default function SupportPage() {
       </p>
       <h3>How do I disconnect and delete my data?</h3>
       <p>
-        Press <b>Disconnect</b> at the top of your dashboard. That revokes Stride
+        Open <b>Settings</b> at the top of your dashboard and press <b>Disconnect</b>. That revokes Stride
         Atlas’s access at Strava, deletes your cached activities and session, and
         shows a confirmation. You can also revoke access from{' '}
         <a href={STRAVA_APPS_SETTINGS} target="_blank" rel="noreferrer">
@@ -50,7 +50,7 @@ export default function SupportPage() {
       <h3>Can I see my data on Strava?</h3>
       <p>
         Yes. Every expanded run card has a <b>View on Strava</b> link to the original
-        activity, and your name at the top of the dashboard links to your Strava profile.
+        activity, and Settings links to your Strava profile.
       </p>
       <h3>Is Stride Atlas open source?</h3>
       <p>

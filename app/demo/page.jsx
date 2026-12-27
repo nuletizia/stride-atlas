@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Dashboard from '@/components/Dashboard';
+import { SiteHeader, SiteFooter, StravaButton } from '@/components/SiteChrome';
 
 export const metadata = {
   title: 'Demo',
@@ -18,33 +19,15 @@ export default function DemoPage() {
 
   if (!data || !data.runs?.length) {
     return (
-      <div className="app">
-        <div className="header">
-          <div>
-            <div className="eyebrow">Your running progress · v1</div>
-            <div className="wordmark"><b>Stride</b><i>Atlas</i></div>
-          </div>
-        </div>
-        <div className="panel" style={{ padding: '40px 32px', textAlign: 'center' }}>
-          <div style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 22, marginBottom: 12 }}>
-            Demo data not available.
-          </div>
-          <div style={{ color: 'var(--inkSoft)', maxWidth: 520, margin: '0 auto' }}>
-            Connect your Strava account to see the full experience.
-          </div>
-          <div style={{ marginTop: 20 }}>
-            <a href="/api/auth/strava" className="connect-strava-btn" aria-label="Connect with Strava">
-              <img
-                src="/strava-logos/connect-with-strava-orange.svg"
-                srcSet="/strava-logos/connect-with-strava-orange.svg 1x, /strava-logos/connect-with-strava-orange-x2.svg 2x"
-                alt="Connect with Strava"
-                width={237}
-                height={48}
-              />
-            </a>
-          </div>
-        </div>
-      </div>
+      <>
+        <div className="page-head"><SiteHeader /></div>
+        <main className="page-body notice">
+          <h1>Demo data not available.</h1>
+          <p>Connect your Strava account to see the full experience.</p>
+          <StravaButton />
+        </main>
+        <SiteFooter />
+      </>
     );
   }
 

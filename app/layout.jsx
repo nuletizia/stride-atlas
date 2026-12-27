@@ -1,23 +1,25 @@
 import './globals.css';
-import './looks.css';
+import './bib.css';
+import { SITE_URL } from '@/lib/site';
 import { Analytics } from '@vercel/analytics/next';
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Stride Atlas · See your running progress',
     template: '%s · Stride Atlas',
   },
-  description: 'A compact progress view of your Strava runs. Aerobic base, tempo pace, long runs, PRs, all on one page. Built for runners training toward a goal.',
+  description: 'Connect Strava and see months of running on one page, so you know if you are getting faster, fitter, or due a rest.',
   openGraph: {
     title: 'Stride Atlas · See your running progress',
-    description: 'A compact progress view of your Strava runs. Aerobic base, tempo pace, long runs, PRs, all on one page.',
+    description: 'Connect Strava and see months of running on one page, so you know if you are getting faster, fitter, or due a rest.',
     type: 'website',
     siteName: 'Stride Atlas',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Stride Atlas · See your running progress',
-    description: 'A compact progress view of your Strava runs. Aerobic base, tempo pace, long runs, PRs, all on one page.',
+    description: 'Connect Strava and see months of running on one page, so you know if you are getting faster, fitter, or due a rest.',
   },
 };
 
@@ -28,7 +30,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Archivo:wdth,wght@75..125,400..900&family=Onest:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap"
           rel="stylesheet"
         />
       </head>

@@ -324,7 +324,7 @@ export default function RunCards() {
 
   // Mirror the expanded card into LinkContext so cross-panel views (Trend
   // Ribbons + the two scatters) can ring the matching dot. The "default
-  // = latest run" fallback lives in Dashboard so it works in compact
+  // = latest run" fallback lives in Dashboard so it works in every
   // view too (where RunCards isn't mounted); here we only own the
   // user's explicit override.
   useEffect(() => {

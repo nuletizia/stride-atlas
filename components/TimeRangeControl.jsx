@@ -4,7 +4,8 @@ import { useMemo } from 'react';
 import { useTweaks, useData } from '@/lib/shared';
 import DateRangePicker from './DateRangePicker';
 
-// Shared time-range picker used in the View panel and the top-page subheader.
+// Shared time-range picker shown above an open panel and in Settings. The
+// dashboard's first screen has the shorter RangePills instead.
 // Five preset chips (1M · 3M · 6M · 1Y · ALL) plus a "Custom" option that
 // reveals two native date inputs. Bounds on the date inputs are the first and
 // last activity dates from the ingested data so the user can't pick outside

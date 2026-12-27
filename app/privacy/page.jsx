@@ -55,7 +55,7 @@ export default function PrivacyPage() {
         <li>Your email address (Strava doesn’t share it with us, and we don’t ask).</li>
         <li>GPS traces or maps (we read summaries only).</li>
         <li>Any activity other than runs, beyond filtering them out.</li>
-        <li>Anything you do on the site beyond the setting choices you make in the View panel.</li>
+        <li>Anything you do on the site beyond the setting choices you make in Settings.</li>
       </ul>
 
       <h2>Why we use it</h2>
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
           sooner. Changes or deletions you make on Strava show up within that hour.
         </li>
         <li>
-          <b>Preferences</b> (theme, units, time range, HR max override) live in your
+          <b>Preferences</b> (units, time range, HR max override, excluded runs) live in your
           browser’s localStorage and never leave your device.
         </li>
       </ul>
@@ -115,7 +115,7 @@ export default function PrivacyPage() {
       <h2>Your rights</h2>
       <ul>
         <li>
-          <b>Withdraw consent / disconnect.</b> Press <b>Disconnect</b> on your dashboard. We
+          <b>Withdraw consent / disconnect.</b> Press <b>Disconnect</b> in your dashboard’s Settings. We
           revoke our access at Strava, delete your cached activities and your session, and show
           you a page confirming it. You can also revoke Stride Atlas from{' '}
           <a href={STRAVA_APPS_SETTINGS} target="_blank" rel="noreferrer">
