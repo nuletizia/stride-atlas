@@ -12,6 +12,17 @@ npm run ingest     # offline: activities/ → data/runs.json
 
 There is no test suite. Verify changes by running `next build` and by clicking through the UI in a browser. For UI tweaks, load `/demo` (bundled sample data) — it works without any Strava env vars.
 
+## Cloud sessions (working from a phone)
+
+Cloud sessions clone this repo into a remote machine. `.claude/settings.json` runs `npm install` there on session start (it does nothing on a local machine).
+
+- Work on a branch, never push to `main`: every push to `main` deploys to production.
+- Before pushing, run `npm run build`, then start `npm run dev` and check `/demo` in the machine's Chrome at mobile and desktop widths.
+- The user can't open the remote dev server. Push the branch so Vercel can build a preview, then share the preview link if you can find it.
+- Push before you stop. Idle machines can be wiped, and unpushed work goes with them.
+- No Strava secrets in the cloud environment. Real login only works on production or a local machine, because `STRAVA_REDIRECT_URI` is one fixed address.
+- `activities/` is not in the repo, so `npm run ingest` can't run there.
+
 ## Routing (App Router)
 
 | Path | File | Auth | Purpose |

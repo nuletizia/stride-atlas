@@ -8,3 +8,8 @@ activities/
 data/routes.cache.json
 data/routes.local.json
 _design/
+
+# Claude Code: share project settings (cloud sessions need them), keep the rest local
+!.claude/
+.claude/*
+!.claude/settings.json
