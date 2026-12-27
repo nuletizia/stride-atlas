@@ -10,18 +10,15 @@
   --accent: #DB2412; --positive: #0F7A52; --focus: #111111;
   --band: #FFD800;
 
-  /* Workout types in the full panels */
-  --type-easy: #17936C; --type-tempo: #D99400; --type-long: #2A6FDB;
-  --type-intervals: #F0321E; --type-race: #8A35C8; --type-recovery: #3B9FC4;
-  /* Effort on the first screen: darker is harder, red is a race */
-  --e-recovery: #E2E2DE; --e-easy: #CFCFCB; --e-long: #A0A09B;
-  --e-tempo: #5F5F5B; --e-intervals: #111111; --e-race: #F0321E;
+  /* Workout types, on every screen: darker is harder, red is a race */
+  --type-recovery: #DADAD6; --type-easy: #B9B9B4; --type-long: #8E8E89;
+  --type-tempo: #5A5A56; --type-intervals: #111111; --type-race: #F0321E;
   /* Simple charts */
   --card: #FFFFFF; --mark: #111111; --quiet: #B4B4B0; --hot: #F0321E; --void: #EDEDEB;
 
   --sans: 'Archivo', system-ui, sans-serif;
   --serif: var(--sans); --mono: var(--sans); --display: var(--sans);
-  --title: 800 19px/1.2 var(--sans);
+  --title: 800 22px/1.2 var(--sans);
   --logo: 900 21px/1 var(--sans);
   --h2: 850 clamp(34px, 4.6vw, 64px)/1 var(--sans);
   --figure: 900 clamp(46px, 5.6vw, 84px)/1 var(--sans);
@@ -30,21 +27,19 @@
   --gutter: max(16px, calc((100vw - 1360px) / 2), 4vw);
 }
 
-/* One voice: no italics, no tracked capitals, nothing under 11px. */
-:root body :is(.app, .tooltip, .sd-backdrop, .app ~ *) *,
-:root .tooltip * { font-style: normal !important; letter-spacing: 0 !important; text-transform: none !important; }
-:root :is([style*="font-size: 8px"], [style*="font-size: 8.5px"], [style*="font-size: 9px"], [style*="font-size: 9.5px"], [style*="font-size: 10px"], [style*="font-size: 10.5px"]) { font-size: 11.5px !important; }
-:root :is(.chip, .seg button, .legend, .stat-label, .section-meta, .sd-stat-row, .sd-date, .sd-group, .sd-sub, .sd-proj, .sd-stops, .sd-device, .sd-tally, .sd-sugg-tag, .sd-sugg-meta, .sd-swap-label, .sd-plots-hint, .sd-plot-sub, .stat-delta, .sd-badge) { font-size: 12.5px; }
+/* Full panels: same sizes as the first screen. 22px titles, 16px text, 14px
+   secondary, 13px chart labels, 25px figures. */
 :root .app :is(.panel-title) { font: var(--title); color: var(--ink); }
 :root :is(.panel, .chip, .seg, .tooltip, .sd-sheet, .sd-card, .sd-sugg, .sd-plot, .sd-select) { border-radius: var(--radius); }
-:root .chip { font-weight: 600; }
-:root .seg button { text-transform: none; letter-spacing: 0; font-weight: 600; white-space: nowrap; }
-:root .stat-value { font-family: var(--display); font-weight: 700; }
+:root .chip { min-height: 36px; padding: 0 12px; font-size: 14px; font-weight: 600; }
+:root .seg button { font-size: 14px; font-weight: 600; white-space: nowrap; }
+:root .stat-value { font: var(--figure2); }
+:root .stat-label { font-size: 14px; }
+.app.detail i, .tooltip i { font-style: normal; }
+.app.detail svg text { font-weight: 500; }
 :root :is(.sd-hero, .sd-title) { font-family: var(--display); font-weight: 800; }
 :root .num { font-variant-numeric: normal; }
 :root .chip.active * { color: inherit !important; opacity: 1 !important; }
-:root [style*="border-left: 3px solid var(--accent)"]:not(.chip) { border-left-width: 1px !important; border-color: transparent !important; border-radius: var(--radius); }
-:root :is([style*="font-size: 32px"], [style*="font-size: 28px"], [style*="font-size: 26px"], [style*="font-size: 24px"]) { font-family: var(--display) !important; font-weight: 700 !important; }
 
 /* ---------- Shared chrome ---------- */
 body { overflow-x: clip; }
@@ -77,16 +72,30 @@ body { overflow-x: clip; }
 .ranges button { min-width: 48px; height: 44px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: inherit; font: 600 16px/1 var(--sans); cursor: pointer; }
 .ranges button:hover { background: #0000000f; }
 .ranges button[aria-pressed="true"] { background: #111; color: #fff; }
+/* Pills with the date picker under them. `display: contents` in the header
+   lets the dates wrap to a line of their own. */
+.range-control { display: grid; gap: 10px; justify-items: start; }
+.in-header { display: contents; } .in-header .dates { order: 4; margin-left: auto; }
+.in-header::after { content: ''; order: 3; width: 100%; } .in-header:not(:has(.dates))::after { content: none; }
+.dates { position: relative; }
+.dates > .line-btn { font-size: 16px; }
+.dates-pop { position: absolute; top: calc(100% + 6px); left: 0; z-index: 40; width: min(340px, calc(100vw - 32px)); padding: 12px; border-radius: var(--radius); background: #fff; color: var(--ink); box-shadow: 0 0 0 1px #0002, 0 18px 34px -14px #0007; }
+.in-header .dates-pop { left: auto; right: 0; }
 .dash-top .plain-btn { margin-right: -10px; }
 .score { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); align-items: center; padding: 14px var(--gutter) 46px; }
 .say p { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
 .say .pattern { margin: 18px 0 0; font-weight: 500; font-size: 17px; }
+.facts > div { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 20px); }
+.facts p, .band .facts p { margin: 0; }
+.fact-icon { flex: none; width: clamp(52px, 5vw, 72px); height: clamp(52px, 5vw, 72px); padding: clamp(11px, 1.1vw, 15px); border-radius: 50%; background: #111; fill: none; stroke: var(--band); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.fact-icon .solid { fill: currentColor; stroke: none; } .fact-heart { color: #FF4B36; }
+.band-ink .fact-icon { background: var(--band); stroke: #111; } .band-ink .fact-heart { color: var(--accent); }
 .facts { display: flex; flex-wrap: wrap; gap: 18px clamp(24px, 4vw, 64px); }
 .facts b { display: block; font: var(--figure); letter-spacing: -.02em; white-space: nowrap; }
 .facts small { margin-left: 6px; font: 600 18px/1 var(--sans); letter-spacing: 0; }
 .facts span { font-size: 16px; font-weight: 500; }
 .say .facts { flex-direction: column; gap: 10px; }
-.say .facts > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+.say .facts p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin: 0; }
 .say .facts span { font-size: 19px; font-weight: 600; }
 
 .bibcard { position: relative; container-type: inline-size; padding: 26px clamp(30px, 4vw, 52px) 30px; border-radius: 5px; background: #fff; box-shadow: 0 1px 0 #0002, 0 22px 34px -18px #0006; }
@@ -152,9 +161,9 @@ body { overflow-x: clip; }
 circle.c-was, circle.c-now { stroke: var(--card); stroke-width: 1.5; }
 .c-arrow, .c-arrow-bg { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .c-arrow { stroke: var(--hot); stroke-width: 3.5; } .c-arrow-bg { stroke: var(--card); stroke-width: 8; } .c-arrow-dot { fill: var(--hot); pointer-events: none; }
-.e-recovery { fill: var(--e-recovery); background: var(--e-recovery); } .e-easy { fill: var(--e-easy); background: var(--e-easy); }
-.e-long { fill: var(--e-long); background: var(--e-long); } .e-tempo { fill: var(--e-tempo); background: var(--e-tempo); }
-.e-intervals { fill: var(--e-intervals); background: var(--e-intervals); } .e-race { fill: var(--e-race); background: var(--e-race); }
+.e-recovery { fill: var(--type-recovery); background: var(--type-recovery); } .e-easy { fill: var(--type-easy); background: var(--type-easy); }
+.e-long { fill: var(--type-long); background: var(--type-long); } .e-tempo { fill: var(--type-tempo); background: var(--type-tempo); }
+.e-intervals { fill: var(--type-intervals); background: var(--type-intervals); } .e-race { fill: var(--type-race); background: var(--type-race); }
 rect.e-recovery { stroke: var(--quiet); stroke-width: 1; }
 
 /* ---------- Dashboard: one panel open ---------- */
@@ -163,8 +172,7 @@ rect.e-recovery { stroke: var(--quiet); stroke-width: 1; }
 .detail-head .plain-btn:first-child { justify-self: start; margin-left: -10px; } .detail-head .plain-btn:last-child { justify-self: end; margin-right: -10px; }
 .app.detail { max-width: 1360px; padding: 24px var(--gutter) 40px; }
 .app.detail .panel { border-color: transparent; scroll-margin-top: 72px; }
-.detail-range { display: flex; margin-bottom: 14px; }
-.detail-range .seg { background: #fff; } .detail-range .seg button { min-height: 40px; padding: 0 13px; font-size: 14px; }
+.app.detail .range-control { margin-bottom: 14px; }
 
 /* ---------- Settings ---------- */
 .settings-backdrop { position: fixed; inset: 0; z-index: 1000; background: #0006; }
@@ -224,10 +232,12 @@ rect.e-recovery { stroke: var(--quiet); stroke-width: 1; }
 @media (max-width: 640px) {
   .bento { display: flex; flex-direction: column; padding-block: 18px; gap: 12px; }
   .block { padding: 20px 18px; }
-  .dash-top .ranges { order: 3; width: 100%; } .dash-top .ranges button { flex: 1; }
+  .ranges { width: 100%; } .ranges button { flex: 1 1 auto; min-width: 0; padding: 0 8px; }
+  .dash-top .ranges { order: 3; }
+  .in-header .dates { margin: 0 auto 6px 0; } .in-header::after { content: none; }
+  .in-header .dates-pop { left: 0; right: auto; }
   .site-head { padding-block: 6px; }
   .phone-only { display: inline; }
   .app.detail { padding: 16px 12px 32px; }
-  .detail-range > div { width: 100%; } .detail-range .seg button { padding: 0 4px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

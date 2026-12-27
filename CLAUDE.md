@@ -86,7 +86,7 @@ HrMaxProvider → DataProvider → TweakProvider → ExclusionProvider → Toolt
 
 The dashboard has two levels, both rendered by `components/Dashboard.jsx`:
 
-1. **Overview** (`components/overview/Overview.jsx`): the bib with the trend figures, then nine blocks. Each block is one finding in words plus one simple picture (`overview/charts.jsx`). The only controls are the time range and Settings.
+1. **Overview** (`components/overview/Overview.jsx`): the bib with the trend figures, then nine blocks. Each block is one finding in words plus one simple picture (`overview/charts.jsx`). The only controls are the time range (`TimeRangeControl`, the same pills and Custom date picker as in the panels) and Settings.
 2. **One full panel** at a time, opened by tapping a block. `VIEWS` in `Dashboard.jsx` maps block ids to panels, and the open one is the URL hash (`/demo#pace`), so the browser's Back works. A run row in a block, or any `focusRequest`, opens `#runs`.
 
 Keep the first screen simple: the user asked for this because nine full panels made people lose themselves. New options go in the full panel or in Settings (`components/SettingsPanel.jsx`), never on a block. Numbers for the blocks come from `lib/overview.js` (pure) and `lib/signals.js` (the headline trend, shared with the landing page). The landing page draws the same charts from the demo runs.
@@ -135,9 +135,9 @@ Each block and panel is wrapped in a `PanelErrorBoundary` — one crashing doesn
 
 One look since Dec 2026: race-day yellow, black and white, set in Archivo (variable width and weight). It replaced the five palettes and the style picker, and two other candidates (`lanes`, `terrain`, commit `0e525b4`). The old Compact / Full layouts are in git at `3bffcc5`.
 
-- Tokens are CSS vars on `:root` in `app/bib.css`, and **every component reads them**: no hard-coded colors. The full panels color runs by type (`--type-{kind}`); the first screen uses a gray effort scale with red for races (`--e-{kind}`).
+- Tokens are CSS vars on `:root` in `app/bib.css`, and **every component reads them**: no hard-coded colors. Runs use one effort scale on every screen (`--type-{kind}`): gray to black as the run gets harder, red for races. Green and red text mean better and worse; red also marks the latest or selected run and the trend arrow.
 - `app/globals.css` holds the base styles of the full panels and Showdown. `bib.css` loads after it and overrides them.
-- The full panels still carry inline `fontStyle: italic`, uppercase and tiny font sizes from the old design. The "One voice" rules in `bib.css` neutralize them; don't copy those inline styles into new code.
+- One type scale on every screen: 22px titles, 16px text, 14px secondary, 13px chart labels, 20 to 25px figures at weight 800. No italics, no uppercase labels. Charts are drawn at the real width of their box (`lib/useChartWidth.js`, or `Chart` in `overview/charts.jsx`), so their text never scales; don't use a fixed `viewBox` width.
 - `assets/archivo-900.ttf` is only for the link preview image (`app/opengraph-image.jsx`).
 
 ## Conventions & gotchas

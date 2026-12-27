@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useChartWidth } from '@/lib/useChartWidth';
 import {
   useData, useLink, useTooltip, useTweaks,
   useComparisonWindow, pickComparison, comparisonCaption,
@@ -48,11 +49,11 @@ export default function AerobicEfficiency() {
   };
   const selectAll = () => setActiveTypes(new Set());
 
-  const W = 640;
-  const H = 260;
+  const [boxRef, W] = useChartWidth();
+  const H = Math.round(Math.min(440, Math.max(300, W * 0.42)));
   // l: room for 5-char pace ticks ("10:00") plus the rotated axis title,
   // which is pinned at Y_TITLE_X so the two never overlap.
-  const M = { l: 58, r: 20, t: 22, b: 40 };
+  const M = { l: 66, r: 12, t: 22, b: 48 };
   const Y_TITLE_X = 10;
   const plotW = W - M.l - M.r;
   const plotH = H - M.t - M.b;
@@ -117,7 +118,7 @@ export default function AerobicEfficiency() {
   const paceTicks = useMemo(() => {
     const dispMin = view.yMin * paceK;
     const dispMax = view.yMax * paceK;
-    const step = units === 'mi' ? 1 : 0.5;
+    const step = units === 'mi' || dispMax - dispMin > 4 ? 1 : 0.5;
     const ticks = [];
     const first = Math.ceil(dispMin / step) * step;
     for (let p = first; p <= dispMax; p += step) {
@@ -197,7 +198,7 @@ export default function AerobicEfficiency() {
       earlyN: early.length, lateN: late.length,
       earlyLabel: cmp.earlyLabel, lateLabel: cmp.lateLabel,
     };
-  }, [cmp, view]);
+  }, [cmp, xFor, yFor]);
 
   const caption = comparisonCaption(cmp, rangeName, rangeKey);
 
@@ -207,7 +208,7 @@ export default function AerobicEfficiency() {
     return (
       <>
         <span className="t-title">{fmtDate(r.date, { year: true })}</span>
-        <div style={{ opacity: .7, fontSize: 10.5, fontFamily: 'var(--mono)', textTransform: 'uppercase', marginBottom: 6 }}>
+        <div style={{ opacity: .7, fontSize: 13, fontFamily: 'var(--mono)', marginBottom: 6 }}>
           {typeMeta[r.type].label} · {r.routeName}
         </div>
         <div className="t-row"><span>Pace</span><span>{fmtPaceUnit(r.pace, units)}{paceUnit(units)}</span></div>
@@ -219,7 +220,7 @@ export default function AerobicEfficiency() {
           <div className="t-row"><span>Stopped</span><span>{Math.round(r.stoppedRatio * 100)}%</span></div>
         )}
         {priorIds.has(r.id) && (
-          <div style={{ marginTop: 6, opacity: .7, fontSize: 10.5, fontFamily: 'var(--mono)', textTransform: 'uppercase' }}>Previous window</div>
+          <div style={{ marginTop: 6, opacity: .7, fontSize: 13, fontFamily: 'var(--mono)' }}>Previous window</div>
         )}
       </>
     );
@@ -234,17 +235,17 @@ export default function AerobicEfficiency() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 24, marginBottom: 18, flexWrap: 'wrap' }}>
         <div style={{ maxWidth: 560 }}>
           <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Aerobic Efficiency</div>
-          <div style={{ fontSize: 13, color: 'var(--inkSoft)', lineHeight: 1.5 }}>
-            Every run plotted by <b>heart rate × pace</b>. As you get fitter, dots drift <b>up-left</b>: faster pace at a <i>lower</i> HR.
+          <div style={{ fontSize: 16, color: 'var(--inkSoft)', lineHeight: 1.5 }}>
+            Every run plotted by <b>heart rate × pace</b>. As you get fitter, dots drift <b>up-left</b>: faster pace at a <i>lower</i>{' '}HR.
             Your selected period is compared with the same-length period before it (or split in half when there is no earlier data).
             Each shaded region holds the middle half of that period&rsquo;s runs: <span style={{ color: 'var(--inkMuted)' }}>dashed</span> for earlier,{' '}
-            <b style={{ color: 'var(--accent)' }}>solid</b> for recent. The arrow joins their averages and shows the direction of progress.
+            <b>solid</b> for recent. The arrow joins their averages and shows the direction of progress.
             Cards below break the story down by type. Click one to drive the take-away.
           </div>
         </div>
 
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span className="mono muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '.1em' }}>Show</span>
+          <span className="mono muted" style={{ fontSize: 13 }}>Show</span>
           <div className="chip-row">
             <button
               className={`chip ${isAllMode ? 'active' : ''}`}
@@ -259,8 +260,7 @@ export default function AerobicEfficiency() {
                 className={`chip ${activeTypes.has(t) ? 'active' : ''}`}
                 onClick={() => toggleType(t)}
                 style={{
-                  borderLeft: `3px solid var(--type-${t})`,
-                  opacity: activeTypes.has(t) ? 1 : 0.5,
+                  opacity: isAllMode || activeTypes.has(t) ? 1 : 0.5,
                 }}
               >
                 {typeMeta[t].label}
@@ -271,7 +271,7 @@ export default function AerobicEfficiency() {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-        <div>
+        <div ref={boxRef}>
           <svg
             viewBox={`0 0 ${W} ${H}`}
             {...svgEvents}
@@ -290,14 +290,14 @@ export default function AerobicEfficiency() {
                   stroke="var(--ruleSoft)" strokeWidth={1}
                   strokeDasharray={i === 0 || i === hrTicks.length - 1 ? '0' : '2 3'}
                 />
-                <text x={xFor(hr)} y={H - M.b + 16} textAnchor="middle" style={{ fontFamily: 'var(--mono)', fontSize: 10, fill: 'var(--inkMuted)' }}>{hr}</text>
+                <text x={xFor(hr)} y={H - M.b + 18} textAnchor="middle" style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}>{hr}</text>
               </g>
             ))}
 
             {paceTicks.map((p) => (
               <g key={`p-${p.disp}`}>
                 <line x1={M.l} x2={W - M.r} y1={yFor(p.km)} y2={yFor(p.km)} stroke="var(--ruleSoft)" strokeWidth={1} />
-                <text x={M.l - 8} y={yFor(p.km) + 3} textAnchor="end" style={{ fontFamily: 'var(--mono)', fontSize: 10, fill: 'var(--inkMuted)' }}>{fmtPace(p.disp)}</text>
+                <text x={M.l - 8} y={yFor(p.km) + 4} textAnchor="end" style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}>{fmtPace(p.disp)}</text>
               </g>
             ))}
 
@@ -305,12 +305,12 @@ export default function AerobicEfficiency() {
               x={Y_TITLE_X} y={M.t + plotH / 2}
               textAnchor="middle"
               transform={`rotate(-90 ${Y_TITLE_X} ${M.t + plotH / 2})`}
-              style={{ fontFamily: 'var(--mono)', fontSize: 10, fill: 'var(--inkSoft)', letterSpacing: '.1em', textTransform: 'uppercase' }}
+              style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkSoft)' }}
             >Pace ({paceUnitLong(units)}) · faster ↑</text>
             <text
               x={M.l + plotW / 2} y={H - 6}
               textAnchor="middle"
-              style={{ fontFamily: 'var(--mono)', fontSize: 10, fill: 'var(--inkSoft)', letterSpacing: '.1em', textTransform: 'uppercase' }}
+              style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkSoft)' }}
             >Avg HR (bpm)</text>
 
             {/* Direction-of-progress hint: dotted (not dashed, to stay distinct
@@ -338,11 +338,11 @@ export default function AerobicEfficiency() {
                 top-left corner (fast pace, low HR) is "improving", bottom-right
                 (slow pace, high HR) is "declining". Drawn outside the plot clip
                 so they stay pinned to the frame through pan/zoom. */}
-            <g style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 11, fill: 'var(--inkSoft)', opacity: 0.7 }}>
-              <text x={M.l + 6} y={M.t + 14} textAnchor="start">improving</text>
-              <text x={M.l + plotW - 6} y={M.t + 14} textAnchor="end">more effort</text>
-              <text x={M.l + 6} y={M.t + plotH - 6} textAnchor="start">less effort</text>
-              <text x={M.l + plotW - 6} y={M.t + plotH - 6} textAnchor="end">declining</text>
+            <g style={{ fontFamily: 'var(--serif)', fontSize: 14, fill: 'var(--inkSoft)', opacity: 0.7 }}>
+              <text x={M.l + 6} y={M.t + 18} textAnchor="start">improving</text>
+              <text x={M.l + plotW - 6} y={M.t + 18} textAnchor="end">more effort</text>
+              <text x={M.l + 6} y={M.t + plotH - 9} textAnchor="start">less effort</text>
+              <text x={M.l + plotW - 6} y={M.t + plotH - 9} textAnchor="end">declining</text>
             </g>
 
             <g clipPath="url(#ae-plot-clip)">
@@ -362,7 +362,7 @@ export default function AerobicEfficiency() {
                   ? 'var(--inkMuted)'
                   : (isAllMode ? 'var(--ink)' : `var(--type-${r.type})`);
                 const op = dim ? 0.08 : (isEarlier ? 0.4 : (isAllMode ? 0.45 : 0.75));
-                const size = isHover ? 3.6 : (isEarlier ? 2.2 : 2.6);
+                const size = isHover ? 5.5 : (isEarlier ? 3.6 : 4);
 
 
                 return (
@@ -382,7 +382,7 @@ export default function AerobicEfficiency() {
                     onClick={() => { if (requestFocus(r.id)) hide(); }}
                   >
                     {/* Invisible hit target: the visible dots are small. */}
-                    <circle cx={cx} cy={cy} r={6} fill="transparent" />
+                    <circle cx={cx} cy={cy} r={11} fill="transparent" />
                     <circle
                       cx={cx} cy={cy} r={size}
                       fill={fill}
@@ -416,7 +416,7 @@ export default function AerobicEfficiency() {
                   <path d={trend.earlyRegion} fill="var(--inkMuted)" fillOpacity={0.14} stroke="var(--inkSoft)" strokeWidth={1.4} strokeDasharray="4 3" />
                 )}
                 {trend.lateRegion && (
-                  <path d={trend.lateRegion} fill="var(--accent)" fillOpacity={0.12} stroke="var(--accent)" strokeWidth={1.8} />
+                  <path d={trend.lateRegion} fill="var(--ink)" fillOpacity={0.08} stroke="var(--ink)" strokeWidth={1.8} />
                 )}
                 <line
                   x1={trend.startX} y1={trend.startY}
@@ -434,9 +434,9 @@ export default function AerobicEfficiency() {
             {isZoomed && (
               <g style={{ cursor: 'pointer' }} onClick={() => reset()}>
                 <text
-                  x={W - M.r - 4} y={M.t + 12}
+                  x={W - M.r - 4} y={M.t - 7}
                   textAnchor="end"
-                  style={{ fontFamily: 'var(--mono)', fontSize: 10, fill: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '.08em' }}
+                  style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--accent)' }}
                 >⟲ reset zoom</text>
               </g>
             )}
@@ -448,15 +448,13 @@ export default function AerobicEfficiency() {
         <div style={{ borderTop: '1px solid var(--ruleSoft)', paddingTop: 16 }}>
           <div style={{
             display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-            fontSize: 11, fontFamily: 'var(--mono)', color: 'var(--inkMuted)',
-            textTransform: 'uppercase', letterSpacing: '.12em', marginBottom: 4,
+            fontSize: 14, fontFamily: 'var(--mono)', color: 'var(--inkMuted)', marginBottom: 4,
           }}>
             <span>HR × pace · per type</span>
-            <span style={{ fontStyle: 'normal', textTransform: 'none', letterSpacing: 0, fontSize: 10.5, color: 'var(--inkMuted)' }}>Click to drive the highlight →</span>
+            <span style={{ fontSize: 13, color: 'var(--inkMuted)' }}>Click to drive the highlight →</span>
           </div>
           <div style={{
-            fontSize: 11, color: 'var(--inkMuted)', marginBottom: 10,
-            fontStyle: 'italic', fontFamily: 'var(--serif)',
+            fontSize: 14, color: 'var(--inkMuted)', marginBottom: 10, fontFamily: 'var(--serif)',
           }}>
             Same comparison, per type: previous period when it has at least 4 runs of that type, otherwise the selected period split in half. We compare the mean HR and show each set&rsquo;s mean pace. If pace drifted between the two, the HR delta may be pace-driven (not fitness) and gets flagged.
           </div>
@@ -488,28 +486,28 @@ export default function AerobicEfficiency() {
                     boxShadow: isActive ? 'inset 0 0 0 1px var(--rule)' : 'none',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
-                    <span style={{ fontSize: 13, fontWeight: 500 }}>{b.type === 'all' ? 'All' : typeMeta[b.type].label}</span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', marginBottom: 8 }}>
+                    <span style={{ fontSize: 16, fontWeight: 500 }}>{b.type === 'all' ? 'All' : typeMeta[b.type].label}</span>
                     {b.enough ? (
-                      <span className="mono" style={{ fontSize: 10, color: 'var(--inkMuted)' }}>
+                      <span className="mono" style={{ fontSize: 13, color: 'var(--inkMuted)' }}>
                         {fmtPace(paceToDisplay(b.earlyPace, units))} → {fmtPace(paceToDisplay(b.latePace, units))}
                       </span>
                     ) : (
-                      <span className="mono" style={{ fontSize: 10, color: 'var(--inkMuted)' }}>n/a</span>
+                      <span className="mono" style={{ fontSize: 13, color: 'var(--inkMuted)' }}>n/a</span>
                     )}
                   </div>
                   {b.enough && (
                     <>
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 6 }}>
-                        <span className="num" style={{ fontSize: 26, fontWeight: 500, color: 'var(--ink)', lineHeight: 1 }}>
+                        <span className="num" style={{ fontSize: 25, fontWeight: 800, color: 'var(--ink)', lineHeight: 1 }}>
                           {Math.round(b.lateHr)}
                         </span>
-                        <span className="mono muted" style={{ fontSize: 10 }}>bpm</span>
+                        <span className="mono muted" style={{ fontSize: 13 }}>bpm</span>
                         <span style={{ flex: 1 }} />
                         <span
                           className="num"
                           style={{
-                            fontSize: 12,
+                            fontSize: 14,
                             color: b.delta < -0.5 ? 'var(--positive)' : b.delta > 0.5 ? 'var(--inkSoft)' : 'var(--inkMuted)',
                             fontWeight: 600,
                             whiteSpace: 'nowrap',
@@ -518,7 +516,7 @@ export default function AerobicEfficiency() {
                           {b.delta < 0 ? '↓' : b.delta > 0 ? '↑' : '='} {Math.abs(b.delta).toFixed(1)}
                         </span>
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 10.5, color: 'var(--inkSoft)', fontFamily: 'var(--mono)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--inkSoft)', fontFamily: 'var(--mono)' }}>
                         <span>{Math.round(b.earlyHr)}</span>
                         <span style={{ flex: 1, height: 2, background: 'var(--ruleSoft)', position: 'relative' }}>
                           <span style={{
@@ -531,16 +529,16 @@ export default function AerobicEfficiency() {
                         </span>
                         <span>{Math.round(b.lateHr)}</span>
                       </div>
-                      <div style={{ marginTop: 4, fontSize: 10, color: 'var(--inkMuted)', fontFamily: 'var(--mono)' }}>
+                      <div style={{ marginTop: 4, fontSize: 13, color: 'var(--inkMuted)', fontFamily: 'var(--mono)' }}>
                         {b.earlyN} {b.mode === 'prior' ? 'before' : 'earlier'} · {b.lateN} recent
                       </div>
-                      <div style={{ marginTop: 2, fontSize: 9.5, color: 'var(--inkMuted)', fontFamily: 'var(--mono)', opacity: 0.8 }}>
+                      <div style={{ marginTop: 2, fontSize: 13, color: 'var(--inkMuted)', fontFamily: 'var(--mono)', opacity: 0.8 }}>
                         {b.earlyLabel} · {b.lateLabel}
                       </div>
                       {b.paceDrifted && (
                         <div style={{
-                          marginTop: 6, fontSize: 10, fontFamily: 'var(--mono)',
-                          color: 'var(--type-tempo)', fontStyle: 'italic',
+                          marginTop: 6, fontSize: 13, fontFamily: 'var(--mono)',
+                          color: 'var(--type-tempo)',
                         }}>
                           ⚠ pace shifted {b.paceDelta > 0 ? '+' : '−'}{Math.abs(b.paceDelta * 60 * paceK).toFixed(0)}s{paceUnit(units)}; delta may be pace-driven
                         </div>

@@ -41,7 +41,7 @@ export default class PanelErrorBoundary extends React.Component {
         <div className="stat-label" style={{ marginBottom: 6 }}>
           {this.props.name || 'Panel'} unavailable
         </div>
-        <div style={{ fontSize: 13, color: 'var(--inkSoft)', lineHeight: 1.5, maxWidth: 560 }}>
+        <div style={{ fontSize: 16, color: 'var(--inkSoft)', lineHeight: 1.5, maxWidth: 560 }}>
           This panel hit an error and couldn&rsquo;t render. The rest of the dashboard is unaffected.
           Try reloading the page; if it keeps happening, let me know.
         </div>
@@ -50,7 +50,7 @@ export default class PanelErrorBoundary extends React.Component {
             style={{
               marginTop: 12, padding: 10,
               background: 'var(--bg)', border: '1px solid var(--ruleSoft)', borderRadius: 4,
-              fontSize: 11, lineHeight: 1.4, overflowX: 'auto', color: 'var(--inkSoft)',
+              fontSize: 14, lineHeight: 1.4, overflowX: 'auto', color: 'var(--inkSoft)',
             }}
           >
             {String(this.state.error?.stack || this.state.error || 'unknown error')}

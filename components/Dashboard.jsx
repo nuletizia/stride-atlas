@@ -89,23 +89,6 @@ function useView() {
   return { view, open, back };
 }
 
-const RANGES = [['3m', '3M'], ['6m', '6M'], ['1y', '1Y'], ['all', 'All']];
-
-// The first screen's only control. A range picked elsewhere (1 month, custom
-// dates) shows up as a fifth pill, so the active one is always visible.
-function RangePills() {
-  const { timeRange, setTimeRange, setOpen } = useTweaks();
-  const extra = { '1m': '1M', custom: 'Custom' }[timeRange];
-  return (
-    <div className="ranges" role="group" aria-label="Time range">
-      {extra && <button type="button" aria-pressed="true" onClick={() => setOpen(true)}>{extra}</button>}
-      {RANGES.map(([id, label]) => (
-        <button key={id} type="button" aria-pressed={timeRange === id} onClick={() => setTimeRange(id)}>{label}</button>
-      ))}
-    </div>
-  );
-}
-
 function SettingsButton() {
   const { setOpen } = useTweaks();
   return <button type="button" className="plain-btn" onClick={() => setOpen(true)}>Settings</button>;
@@ -174,14 +157,14 @@ function DashboardBody({ mode, thin, athleteName, athleteId, runCount }) {
             <SettingsButton />
           </div>
           <main className="app detail">
-            <div className="detail-range"><TimeRangeControl /></div>
+            <TimeRangeControl />
             <PanelErrorBoundary name={title}><Panel /></PanelErrorBoundary>
           </main>
         </>
       ) : (
         <>
           <div className="dash-top">
-            <SiteHeader><RangePills /><SettingsButton /></SiteHeader>
+            <SiteHeader><TimeRangeControl className="range-control in-header" /><SettingsButton /></SiteHeader>
             <Score name={mode === 'demo' ? 'Demo runner' : athleteName || 'Runner'} />
           </div>
           <main><h1 className="sr-only">Your running progress</h1><Overview onOpen={open} onOpenRun={setFocusRequest} /></main>

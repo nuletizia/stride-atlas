@@ -187,7 +187,7 @@ export default function Showdown() {
                       onClick={() => ok && setRankBy(m.id)}
                       disabled={!ok}
                       title={ok ? undefined : 'Needs heart rate on both runs'}
-                      style={m.compound ? { borderLeft: '3px solid var(--accent)' } : undefined}
+                      
                     >{m.label}</button>
                   );
                 })}

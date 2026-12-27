@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useChartWidth } from '@/lib/useChartWidth';
 import {
   useData, useLink, useTooltip, useTweaks, useExclusions, hasValidHr,
   fmtDate, fmtDistance, distUnit, fmtPaceUnit, paceUnit,
@@ -70,6 +71,7 @@ export default function FitnessDuel() {
 
   const hoveredKey = hovered?.date ? periodKeyOf(hovered.date, grouping.months) : null;
 
+  const [boxRef, W] = useChartWidth(620);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const words = metric.words;
 
@@ -81,14 +83,14 @@ export default function FitnessDuel() {
         <div>
           <div className="stat-label panel-title" style={{ marginBottom: 4 }}>
             Fitness Duel
-            <span className="num muted" style={{ marginLeft: 8, fontSize: 10, letterSpacing: 0, textTransform: 'none' }}>by {noun}</span>
+            <span className="num muted" style={{ marginLeft: 8, fontSize: 13 }}>by {noun}</span>
           </div>
-          <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 520 }}>
+          <div style={{ fontSize: 16, color: 'var(--inkSoft)', maxWidth: 520 }}>
             Each run takes on your runs of similar distance from every other {noun}, as in Showdown. A {noun}&rsquo;s score is the share of duels it won, so 50% is your average and higher is better. Uses your whole history, whatever the time range. Open <b>⚙</b> to group by quarter, half year or year.
           </div>
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span className="mono muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '.1em' }}>Winner by</span>
+          <span className="mono muted" style={{ fontSize: 13 }}>Winner by</span>
           <div className="chip-row">
             {DUEL_METRICS.map((m) => {
               const off = m.needsHr && !hasHr;
@@ -99,10 +101,7 @@ export default function FitnessDuel() {
                   onClick={() => !off && setPrefs({ metric: m.id })}
                   disabled={off}
                   title={off ? 'Needs heart rate data' : m.rule}
-                  style={{
-                    ...(m.compound ? { borderLeft: '3px solid var(--accent)' } : {}),
-                    ...(off ? { opacity: 0.4, cursor: 'not-allowed' } : {}),
-                  }}
+                  style={off ? { opacity: 0.4, cursor: 'not-allowed' } : undefined}
                 >
                   {m.label}
                 </button>
@@ -115,7 +114,7 @@ export default function FitnessDuel() {
             title="Grouping"
             aria-label="Toggle settings"
             aria-expanded={settingsOpen}
-            style={{ padding: '5px 9px', fontSize: 12 }}
+            style={{ padding: '5px 9px', fontSize: 14 }}
           >⚙</button>
         </div>
       </div>
@@ -127,7 +126,7 @@ export default function FitnessDuel() {
           display: 'flex', gap: 22, flexWrap: 'wrap', alignItems: 'flex-start',
         }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxWidth: 320 }}>
-            <span className="mono muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '.1em' }}>Group by</span>
+            <span className="mono muted" style={{ fontSize: 13 }}>Group by</span>
             <div className="chip-row">
               {GROUPINGS.map((g) => (
                 <button key={g.id} className={`chip ${groupId === g.id ? 'active' : ''}`} onClick={() => setPrefs({ group: g.id })}>
@@ -135,14 +134,14 @@ export default function FitnessDuel() {
                 </button>
               ))}
             </div>
-            <span style={{ fontSize: 11, color: 'var(--inkMuted)', lineHeight: 1.4 }}>
+            <span style={{ fontSize: 14, color: 'var(--inkMuted)', lineHeight: 1.4 }}>
               The length of each period. <b>{GROUPINGS.find((g) => g.id === auto).label}</b> suits how long your history is. Longer periods hold more runs, so their scores are steadier.
             </span>
           </div>
         </div>
       )}
       {fellBack && (
-        <div className="mono muted" style={{ fontSize: 11, marginBottom: 12 }}>No heart rate on your runs, so ranked by pace</div>
+        <div className="mono muted" style={{ fontSize: 14, marginBottom: 12 }}>No heart rate on your runs, so ranked by pace</div>
       )}
     </>
   );
@@ -151,19 +150,19 @@ export default function FitnessDuel() {
     return (
       <div className="panel" style={{ padding: '20px 22px' }}>
         {header}
-        <div style={{ fontSize: 13, color: 'var(--inkSoft)', fontStyle: 'italic', fontFamily: 'var(--serif)' }}>
+        <div style={{ fontSize: 16, color: 'var(--inkSoft)', fontFamily: 'var(--serif)' }}>
           Not enough duels yet. It needs at least two {noun}s with two or more runs and {MIN_DUELS} or more duels each. Try a shorter grouping in <b>⚙</b>.
         </div>
       </div>
     );
   }
 
-  const W = 620, H = 230, L = 34, R = 12, T = 12, B = 34;
+  const H = Math.round(Math.min(340, Math.max(240, W * 0.4))), L = 48, R = 14, T = 14, B = 46;
   const plotW = W - L - R, plotH = H - T - B;
   const n = periods.length;
   const x = (i) => L + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW);
   const y = (v) => T + (1 - v) * plotH;
-  const step = Math.max(1, Math.ceil(30 / (plotW / Math.max(1, n - 1))));
+  const step = Math.max(1, Math.ceil(44 / (plotW / Math.max(1, n - 1))));
   const maxDuels = Math.max(...solid.map((p) => p.duels));
   const path = periods
     .map((p, i) => ({ p, i }))
@@ -179,8 +178,8 @@ export default function FitnessDuel() {
     <div className="panel" style={{ padding: '20px 22px' }}>
       {header}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 32, alignItems: 'center' }}>
-        <div style={{ minWidth: 0 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))', gap: 32, alignItems: 'center' }}>
+        <div ref={boxRef} style={{ minWidth: 0 }}>
           <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block' }}>
             {[0, 0.25, 0.5, 0.75, 1].map((v) => (
               <g key={v}>
@@ -189,10 +188,10 @@ export default function FitnessDuel() {
                   stroke={v === 0.5 ? 'var(--rule)' : 'var(--ruleSoft)'}
                   strokeDasharray={v === 0.5 ? undefined : '2 3'}
                 />
-                <text x={L - 6} y={y(v) + 3} textAnchor="end" style={{ fontFamily: 'var(--mono)', fontSize: 9, fill: 'var(--inkMuted)' }}>{pct(v)}</text>
+                <text x={L - 6} y={y(v) + 4} textAnchor="end" style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}>{pct(v)}</text>
               </g>
             ))}
-            <text x={W - R} y={y(0.5) - 4} textAnchor="end" style={{ fontFamily: 'var(--mono)', fontSize: 9, fill: 'var(--inkMuted)' }}>your average</text>
+            <text x={L + 4} y={y(0.5) - 7} style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}>your average</text>
 
             <path d={path} fill="none" stroke="var(--inkSoft)" strokeWidth={1.5} strokeLinejoin="round" />
 
@@ -200,9 +199,9 @@ export default function FitnessDuel() {
               const showLabel = i % step === 0;
               const label = showLabel && (
                 <g key={`l-${p.key}`}>
-                  <text x={x(i)} y={H - 18} textAnchor="middle" style={{ fontFamily: 'var(--mono)', fontSize: 9, fill: 'var(--inkMuted)' }}>{p.short}</text>
+                  <text x={x(i)} y={H - 24} textAnchor="middle" style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}>{p.short}</text>
                   {p.year && (p.yearStart || i === 0) && (
-                    <text x={x(i)} y={H - 6} textAnchor="middle" style={{ fontFamily: 'var(--mono)', fontSize: 9, fill: 'var(--inkMuted)' }}>{p.year}</text>
+                    <text x={x(i)} y={H - 6} textAnchor="middle" style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}>{p.year}</text>
                   )}
                 </g>
               );
@@ -255,36 +254,36 @@ export default function FitnessDuel() {
               );
             })}
           </svg>
-          <div className="mono muted" style={{ fontSize: 10.5, marginTop: 6 }}>
+          <div className="mono muted" style={{ fontSize: 13, marginTop: 6 }}>
             Bigger dots rest on more duels. Hollow dots have fewer than {MIN_DUELS} duels or a single run. Click a dot to open its standout run.
           </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div className="stat" style={{ paddingLeft: 10, borderLeft: '3px solid var(--accent)' }}>
+          <div className="stat" >
             <div className="stat-label" style={{ color: 'var(--accent)' }}>{words.best(noun)}</div>
-            <div className="stat-value" style={{ fontSize: 22 }}>{peak.long}</div>
-            <div className="mono muted" style={{ fontSize: 10.5, marginTop: 2 }}>Won {pct(peak.score)} of {peak.duels} duels · {plural(peak.runs, 'run')}</div>
+            <div className="stat-value" style={{ fontSize: 25 }}>{peak.long}</div>
+            <div className="mono muted" style={{ fontSize: 13, marginTop: 2 }}>Won {pct(peak.score)} of {peak.duels} duels · {plural(peak.runs, 'run')}</div>
           </div>
           <div className="stat">
             <div className="stat-label">Latest {noun}</div>
-            <div className="stat-value" style={{ fontSize: 20 }}>{latest.long}</div>
-            <div className="mono muted" style={{ fontSize: 10.5, marginTop: 2 }}>Won {pct(latest.score)} of {latest.duels} duels · {plural(latest.runs, 'run')}</div>
+            <div className="stat-value" style={{ fontSize: 25 }}>{latest.long}</div>
+            <div className="mono muted" style={{ fontSize: 13, marginTop: 2 }}>Won {pct(latest.score)} of {latest.duels} duels · {plural(latest.runs, 'run')}</div>
           </div>
           <div className="stat">
             <div className="stat-label">{words.worst(noun)}</div>
-            <div className="stat-value" style={{ fontSize: 20 }}>{low.long}</div>
-            <div className="mono muted" style={{ fontSize: 10.5, marginTop: 2 }}>Won {pct(low.score)} of {low.duels} duels · {plural(low.runs, 'run')}</div>
+            <div className="stat-value" style={{ fontSize: 25 }}>{low.long}</div>
+            <div className="mono muted" style={{ fontSize: 13, marginTop: 2 }}>Won {pct(low.score)} of {low.duels} duels · {plural(low.runs, 'run')}</div>
           </div>
           <div style={{ borderTop: '1px solid var(--ruleSoft)', paddingTop: 12 }}>
-            <div style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 18, lineHeight: 1.25, color: 'var(--inkSoft)' }}>
+            <div style={{ fontFamily: 'var(--serif)', fontSize: 20, lineHeight: 1.25, color: 'var(--inkSoft)' }}>
               {latestIsPeak
                 ? words.yet(noun)
                 : latest.score >= 0.5
                   ? `Above your average, ${Math.round((peak.score - latest.score) * 100)} points off your best.`
                   : `Below your average right now.`}
             </div>
-            <div className="mono muted" style={{ fontSize: 11, marginTop: 4 }}>
+            <div className="mono muted" style={{ fontSize: 14, marginTop: 4 }}>
               {totalDuels.toLocaleString('en-US')} duels · {metric.rule}
             </div>
           </div>

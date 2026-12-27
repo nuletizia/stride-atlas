@@ -132,10 +132,9 @@ export function Highlight({ children, tone = 'accent' }) {
       borderTop: '1px solid var(--ruleSoft)',
       borderRight: '1px solid var(--ruleSoft)',
       borderBottom: '1px solid var(--ruleSoft)',
-      fontSize: 13.5,
+      fontSize: 16,
       color: 'var(--ink)',
       lineHeight: 1.5,
-      fontStyle: 'italic',
       fontFamily: 'var(--serif)',
       fontWeight: 500,
     }}>
@@ -144,7 +143,7 @@ export function Highlight({ children, tone = 'accent' }) {
   );
 }
 export function HlNum({ children }) {
-  return <b style={{ fontStyle: 'normal', fontFamily: 'var(--sans)' }}>{children}</b>;
+  return <b style={{ fontFamily: 'var(--sans)' }}>{children}</b>;
 }
 
 export function fmtDelta(delta, unit = '', inverse = false) {
