@@ -290,7 +290,6 @@ function ShowdownCard({ run, meta, units, tempUnits, result, projected, km, gap,
       <div className="sd-kind">
         <span className="sd-dot" />{meta[run.type].label}
         <span className="sd-route"> · {run.routeName}</span>
-        {run.pr && <span className="sd-pr">PR</span>}
       </div>
 
       <div className="sd-hero">{fmtDuration(run.duration)}</div>

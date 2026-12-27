@@ -26,8 +26,7 @@ const TARGET_COLS = 14;
 
 // Run Atlas compact. Fixed 7-row × ~14-col grid. Each cell aggregates runs
 // from the covered (weeks × weekday) slice of the window — fill = dominant
-// workout type, size = total km in that slice, ink ring if any PR lands in
-// the slice. Uniform rendering means the legend doesn't change across
+// workout type, size = total km in that slice. Uniform rendering means the legend doesn't change across
 // ranges and the pattern reads the same whether you're looking at 1 month
 // or 5 years.
 export default function RunAtlasCompact() {
@@ -52,9 +51,9 @@ export default function RunAtlasCompact() {
     const weeksPerBucket = Math.max(1, Math.ceil(totalWeeks / TARGET_COLS));
     const bucketCount = Math.ceil(totalWeeks / weeksPerBucket);
 
-    // cells[bucketIdx][dow] = { totalKm, byType, pr }. dow is Monday=0.
+    // cells[bucketIdx][dow] = { totalKm, byType }. dow is Monday=0.
     const cells = Array.from({ length: bucketCount }, () =>
-      Array.from({ length: 7 }, () => ({ totalKm: 0, byType: {}, pr: false }))
+      Array.from({ length: 7 }, () => ({ totalKm: 0, byType: {} }))
     );
     let maxKm = 0;
     runs.forEach((r) => {
@@ -66,14 +65,13 @@ export default function RunAtlasCompact() {
       const c = cells[bucketIdx][dow];
       c.totalKm += r.distance;
       c.byType[r.type] = (c.byType[r.type] || 0) + r.distance;
-      if (r.pr) c.pr = true;
       if (c.totalKm > maxKm) maxKm = c.totalKm;
     });
 
     // Bake dominant type per cell so render is pure lookup.
     const baked = cells.map((col) => col.map((c) => {
       const dominant = Object.entries(c.byType).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
-      return { totalKm: c.totalKm, dominant, pr: c.pr };
+      return { totalKm: c.totalKm, dominant };
     }));
 
     return {
@@ -125,7 +123,7 @@ export default function RunAtlasCompact() {
           </div>
         )}
 
-        {/* Color legend: every workout type + PR + empty. Shared across
+        {/* Color legend: every workout type + empty. Shared across
              every window length so the symbol table is stable. */}
         <div
           style={{
@@ -151,16 +149,6 @@ export default function RunAtlasCompact() {
               />
             </LegendItem>
           ))}
-          <LegendItem label="PR">
-            <span
-              style={{
-                display: 'inline-block',
-                width: 7, height: 7, borderRadius: '50%',
-                background: 'transparent',
-                border: '1.2px solid var(--ink)',
-              }}
-            />
-          </LegendItem>
           <LegendItem label="Empty">
             <span
               style={{
@@ -235,9 +223,6 @@ function CalendarGrid({ cells, maxKm }) {
                 {!empty && (
                   <>
                     <circle cx={CELL / 2} cy={y + CELL / 2} r={r} fill={cell.dominant ? `var(--type-${cell.dominant})` : 'var(--inkMuted)'} />
-                    {cell.pr && (
-                      <circle cx={CELL / 2} cy={y + CELL / 2} r={r + 1.2} fill="none" stroke="var(--ink)" strokeWidth={0.8} />
-                    )}
                   </>
                 )}
               </g>

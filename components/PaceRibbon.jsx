@@ -139,7 +139,6 @@ export default function PaceRibbon() {
               }</span></div>
               <div className="t-row"><span>Distance</span><span>{fmtDistance(r.distance, units, 2)} {distUnit(units)}</span></div>
               {isInterrupted(r, stoppedThreshold) && <div className="t-row"><span>Stopped</span><span>{Math.round(r.stoppedRatio * 100)}%</span></div>}
-              {r.pr && <div className="t-pill" style={{ background: 'var(--accent)', color: 'var(--bg)' }}>PR</div>}
             </>,
             e.clientX, e.clientY
           );
@@ -150,8 +149,7 @@ export default function PaceRibbon() {
         }}
         onClick={(e) => { e.stopPropagation(); if (requestFocus(r.id)) { setHovered(null); hide(); } }}
       >
-        <circle cx={cx} cy={cy} r={r.pr ? 4 : 2.8} fill={color} fillOpacity={fillOpacity} />
-        {r.pr && <circle cx={cx} cy={cy} r={6} fill="none" stroke="var(--ink)" strokeWidth={1} opacity={fillOpacity < 1 ? 0.35 : 1} />}
+        <circle cx={cx} cy={cy} r={2.8} fill={color} fillOpacity={fillOpacity} />
         {isHover && <circle cx={cx} cy={cy} r={8} fill="none" stroke="var(--ink)" opacity={0.5} />}
         {isSelected && <circle cx={cx} cy={cy} r={7} fill="none" stroke="var(--accent)" strokeWidth={1.8} />}
       </g>

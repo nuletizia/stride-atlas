@@ -218,7 +218,6 @@ export default function AerobicEfficiency() {
         {isInterrupted(r, stoppedThreshold) && (
           <div className="t-row"><span>Stopped</span><span>{Math.round(r.stoppedRatio * 100)}%</span></div>
         )}
-        {r.pr && <div className="t-row" style={{ marginTop: 4 }}><span style={{ color: 'var(--positive)' }}>● PR</span><span /></div>}
         {priorIds.has(r.id) && (
           <div style={{ marginTop: 6, opacity: .7, fontSize: 10.5, fontFamily: 'var(--mono)', textTransform: 'uppercase' }}>Previous window</div>
         )}

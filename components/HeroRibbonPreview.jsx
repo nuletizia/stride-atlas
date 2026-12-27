@@ -27,7 +27,7 @@ const POINTS = [
   { type: 'easy',      x: 0.72, pace: 5.40 },
   { type: 'easy',      x: 0.80, pace: 5.38 },
   { type: 'easy',      x: 0.88, pace: 5.32 },
-  { type: 'easy',      x: 0.95, pace: 5.30, pr: true },
+  { type: 'easy',      x: 0.95, pace: 5.30 },
   // Long runs
   { type: 'long',      x: 0.04, pace: 5.65 },
   { type: 'long',      x: 0.11, pace: 5.60 },
@@ -41,7 +41,7 @@ const POINTS = [
   { type: 'long',      x: 0.71, pace: 5.30 },
   { type: 'long',      x: 0.79, pace: 5.25 },
   { type: 'long',      x: 0.87, pace: 5.18 },
-  { type: 'long',      x: 0.94, pace: 5.10, pr: true },
+  { type: 'long',      x: 0.94, pace: 5.10 },
   // Tempo (moderate)
   { type: 'tempo',     x: 0.05, pace: 4.85 },
   { type: 'tempo',     x: 0.14, pace: 4.82 },
@@ -54,18 +54,18 @@ const POINTS = [
   { type: 'tempo',     x: 0.70, pace: 4.50 },
   { type: 'tempo',     x: 0.78, pace: 4.48 },
   { type: 'tempo',     x: 0.86, pace: 4.45 },
-  { type: 'tempo',     x: 0.93, pace: 4.40, pr: true },
+  { type: 'tempo',     x: 0.93, pace: 4.40 },
   // Intervals (hard) — fastest pace band
   { type: 'intervals', x: 0.10, pace: 4.10 },
   { type: 'intervals', x: 0.18, pace: 4.08 },
   { type: 'intervals', x: 0.27, pace: 4.05 },
   { type: 'intervals', x: 0.36, pace: 4.00 },
   { type: 'intervals', x: 0.45, pace: 3.95 },
-  { type: 'intervals', x: 0.54, pace: 3.92, pr: true },
+  { type: 'intervals', x: 0.54, pace: 3.92 },
   { type: 'intervals', x: 0.63, pace: 3.90 },
   { type: 'intervals', x: 0.72, pace: 3.85 },
   { type: 'intervals', x: 0.82, pace: 3.82 },
-  { type: 'intervals', x: 0.91, pace: 3.80, pr: true },
+  { type: 'intervals', x: 0.91, pace: 3.80 },
 ].sort((a, b) => a.x - b.x);
 
 const VB_W = 800;
@@ -185,8 +185,7 @@ export default function HeroRibbonPreview() {
         />
 
         {/* Dots, clipped by the reveal rect — appear in-place as the cut
-             line moves past their x position. PR runs get a slightly
-             larger fill and an outer ink ring, matching PaceRibbon. */}
+             line moves past their x position. */}
         <g clipPath="url(#hero-reveal-clip)">
           {POINTS.map((pt, i) => {
             const cx = xFor(pt.x).toFixed(1);
@@ -195,18 +194,9 @@ export default function HeroRibbonPreview() {
               <g key={i}>
                 <circle
                   cx={cx} cy={cy}
-                  r={pt.pr ? 4.4 : 3.6}
+                  r={3.6}
                   fill={`var(--type-${pt.type})`}
                 />
-                {pt.pr && (
-                  <circle
-                    cx={cx} cy={cy}
-                    r={7}
-                    fill="none"
-                    stroke="var(--ink)"
-                    strokeWidth={1}
-                  />
-                )}
               </g>
             );
           })}

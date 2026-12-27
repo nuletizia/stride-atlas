@@ -64,7 +64,7 @@ export default async function LandingPage() {
         />
         <FeatureCard
           title="Goal-aware comparisons"
-          body="Every run is placed against its peers: same workout type, similar distance, same effort band. No vague vibes. You know instantly whether today was a PR, a regression, or just another Tuesday."
+          body="Every run is placed against its peers: same workout type, similar distance, same effort band. No vague vibes. You know instantly whether today was one of your best, a regression, or just another Tuesday."
         />
         <FeatureCard
           title="Dense, not noisy"

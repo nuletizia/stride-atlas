@@ -544,43 +544,14 @@ async function finalize(activities) {
     if (nameById[a.routeId]) a.routeName = nameById[a.routeId];
   }
 
-  // PR flag per (routeId, type) — two-pass so the *best* run gets the flag,
-  // not the first-seen run. Ties go to the earliest (sort is already ascending).
-  const bestByKey = {}, bestByRoute = {};
-  for (const a of activities) {
-    const k = `${a.routeId}|${a.type}`;
-    if (a.duration < (bestByKey[k] ?? Infinity)) bestByKey[k] = a.duration;
-    if (a.duration < (bestByRoute[a.routeId] ?? Infinity)) bestByRoute[a.routeId] = a.duration;
-  }
-  const seenKey = new Set(), seenRoute = new Set();
-  for (const a of activities) {
-    const k = `${a.routeId}|${a.type}`;
-    a.pr = a.duration === bestByKey[k] && !seenKey.has(k);
-    a.routePR = a.duration === bestByRoute[a.routeId] && !seenRoute.has(a.routeId);
-    if (a.pr) seenKey.add(k);
-    if (a.routePR) seenRoute.add(a.routeId);
-  }
-
   const weeks = {};
   for (const a of activities) {
     const w = isoWeek(a.date);
-    if (!weeks[w]) weeks[w] = { week: w, distance: 0, duration: 0, runs: 0, prs: 0, byType: {} };
+    if (!weeks[w]) weeks[w] = { week: w, distance: 0, duration: 0, runs: 0, byType: {} };
     weeks[w].distance += a.distance;
     weeks[w].duration += a.duration;
     weeks[w].runs += 1;
-    weeks[w].prs += a.pr ? 1 : 0;
     weeks[w].byType[a.type] = (weeks[w].byType[a.type] || 0) + a.distance;
-  }
-
-  const prChain = {};
-  for (const a of activities) {
-    if (!prChain[a.routeId]) prChain[a.routeId] = { best: Infinity, entries: [] };
-    if (a.duration < prChain[a.routeId].best) {
-      prChain[a.routeId].best = a.duration;
-      prChain[a.routeId].entries.push({
-        id: a.id, date: a.date, duration: a.duration, pace: a.pace,
-      });
-    }
   }
 
   const runs = activities.map((a) => ({
@@ -590,7 +561,7 @@ async function finalize(activities) {
     stoppedRatio: a.stoppedRatio ?? 0,
     hr: a.hr, elev: a.elev, temp: a.temp ?? null, zones: a.zones,
     bestSplits: a.bestSplits || null,
-    pr: a.pr, routePR: a.routePR, note: a.note,
+    note: a.note,
   }));
 
   // Strip internal `start` field from routes before writing JSON.
@@ -602,7 +573,7 @@ async function finalize(activities) {
     JSON.stringify(
       { runs, routes: routesOut, typeMeta: TYPE_META,
         weeks: Object.values(weeks).sort((a, b) => a.week.localeCompare(b.week)),
-        prChain, profile: PROFILE, streamsSynced: true },
+        profile: PROFILE, streamsSynced: true },
       null, 2
     )
   );

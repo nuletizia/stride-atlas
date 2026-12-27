@@ -20,7 +20,7 @@ in.</sub>
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="public/screenshots/run-cards.png" alt="Run Cards panel with one card expanded: a half-marathon PR at 4:37/km, compared against three similar long runs on a peer spread bar">
+<img src="public/screenshots/run-cards.png" alt="Run Cards panel with one card expanded: a half marathon at 4:37/km, compared against three similar long runs on a peer spread bar">
 </td>
 <td width="50%" valign="top">
 <img src="public/screenshots/aerobic-efficiency.png" alt="Aerobic Efficiency scatter plot: every run plotted by average heart rate against pace, the last 12 months drawn as a solid shaded region and the 12 months before as a dashed one, with an arrow between their averages and per-type cards below">
@@ -39,7 +39,7 @@ story by workout type. Click a dot to jump to that run's card.</sub></td>
 </tr>
 </table>
 
-<img src="public/screenshots/showdown.png" alt="Showdown: two half-marathon PRs side by side as cards, the May run winning on stamina 1.66 to 1.59, with percentile bars for pace, distance, heart rate, efficiency and stamina">
+<img src="public/screenshots/showdown.png" alt="Showdown: two half marathons side by side as cards, the May run winning on stamina 1.66 to 1.59, with percentile bars for pace, distance, heart rate, efficiency and stamina">
 
 <sub><b>Showdown.</b> Pick any two runs and put them head to head. The winner is decided by the
 metric you choose (stamina by default, which adjusts for distance), and every bar is a
@@ -90,7 +90,7 @@ flowchart LR
     F["Strava export<br/>FIT · TCX · GPX · CSV"] --> I["scripts/ingest.mjs"]
     I --> R[("data/runs.json")]
     R --> T["lib/ingest-runtime.js<br/>summaryToRun · inferType<br/>clusterRoutes · buildStrideData"]
-    T --> D["STRIDE_DATA<br/>runs · routes · weeks · PRs"]
+    T --> D["STRIDE_DATA<br/>runs · routes · weeks"]
     D --> P["9 panels<br/>cross-linked"]
 ```
 
