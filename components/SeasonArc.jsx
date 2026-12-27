@@ -76,7 +76,7 @@ export default function SeasonArc() {
     <div className="panel" style={{ padding: '20px 22px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14, gap: 24, flexWrap: 'wrap' }}>
         <div>
-          <div className="stat-label" style={{ marginBottom: 4 }}>Season Arc · Year over Year</div>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Season Arc · Year over Year</div>
           <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 420 }}>
             Weekly distance, each season stacked. Your future self is the one climbing higher.
           </div>

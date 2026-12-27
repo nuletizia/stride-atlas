@@ -233,7 +233,7 @@ export default function AerobicEfficiency() {
     <div className="panel" style={{ padding: '22px 24px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 24, marginBottom: 18, flexWrap: 'wrap' }}>
         <div style={{ maxWidth: 560 }}>
-          <div className="stat-label" style={{ marginBottom: 4 }}>Aerobic Efficiency</div>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Aerobic Efficiency</div>
           <div style={{ fontSize: 13, color: 'var(--inkSoft)', lineHeight: 1.5 }}>
             Every run plotted by <b>heart rate × pace</b>. As you get fitter, dots drift <b>up-left</b>: faster pace at a <i>lower</i> HR.
             Your selected period is compared with the same-length period before it (or split in half when there is no earlier data).

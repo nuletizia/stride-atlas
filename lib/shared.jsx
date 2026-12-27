@@ -4,7 +4,7 @@ import {
   useState, useEffect, useMemo, useCallback,
   createContext, useContext,
 } from 'react';
-import { applyTheme } from './theme';
+import { applyTheme, LOOKS } from './theme';
 import { inferType } from './ingest-runtime';
 
 // ---------- formatters ----------
@@ -387,6 +387,12 @@ export function TweakProvider({ children }) {
         setStoppedThreshold(s.stoppedThreshold);
       }
     }
+  }, []);
+
+  // `?look=bib` previews a redesign candidate for this visit only.
+  useEffect(() => {
+    const look = new URLSearchParams(window.location.search).get('look');
+    if (LOOKS.includes(look)) setStyle(look);
   }, []);
 
   useEffect(() => { applyTheme(style); }, [style]);

@@ -339,7 +339,7 @@ export default function RunCards() {
     <div className="panel" ref={panelRef} style={{ padding: '20px 22px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14, gap: 24, flexWrap: 'wrap' }}>
         <div>
-          <div className="stat-label" style={{ marginBottom: 4 }}>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>
             Run Cards
             <span className="num muted" style={{ marginLeft: 8, fontSize: 10, letterSpacing: 0, textTransform: 'none' }}>
               {`${filtered.length} run${filtered.length === 1 ? '' : 's'}`}

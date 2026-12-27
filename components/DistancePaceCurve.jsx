@@ -221,7 +221,7 @@ export default function DistancePaceCurve() {
     <div className="panel" style={{ padding: '22px 24px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 24, marginBottom: 18, flexWrap: 'wrap' }}>
         <div style={{ maxWidth: 560 }}>
-          <div className="stat-label" style={{ marginBottom: 4 }}>Aerobic Durability</div>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Aerobic Durability</div>
           <div style={{ fontSize: 13, color: 'var(--inkSoft)', lineHeight: 1.5 }}>
             Every run plotted by <b>distance × pace</b>. Fast pace is at the top; longer runs sit to the
             right, and the cloud naturally slopes toward the lower-right (longer = slower).

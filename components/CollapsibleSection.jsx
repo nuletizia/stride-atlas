@@ -93,7 +93,7 @@ export default function CollapsibleSection({ name, reveal = false, children }) {
 
       {collapsed ? (
         <div className="panel" style={{ padding: '14px 22px' }}>
-          <div className="stat-label">{name}</div>
+          <div className="stat-label panel-title">{name}</div>
         </div>
       ) : (
         children

@@ -126,6 +126,8 @@ Each panel is wrapped in a `PanelErrorBoundary` in `Dashboard.jsx` — one panel
 
 Five palettes (`editorial`, `editorial_dark`, `telemetry`, `fieldbook`, `dataart`) defined in `lib/theme.js`. `applyTheme(style)` writes `--bg`, `--ink`, `--accent`, `--type-easy`, etc. onto `<html>` and sets `data-theme` + `data-style`. **Every component reads CSS vars** — no hard-coded colors. If you're adding UI, use `var(--ink)` / `var(--accent)` / `var(--type-{kind})` etc.
 
+**Redesign candidates (Dec 2026):** `lanes`, `bib` and `terrain` are three more styles under review (`LOOKS` in `lib/theme.js`). They restyle the existing panels through `app/looks.css` and add header art in `components/LookHeader.jsx`; no panel or data changes. Preview with `/demo?look=lanes` (not saved) or the View panel. Editorial is still the default.
+
 Fonts are loaded in `app/layout.jsx`. Don't add new families unless you also wire them into a palette.
 
 The **View panel** (`components/TweakPanel.jsx`, FAB bottom-right) exposes Visual style + Time range + Units. Metric used to live here — it was removed because PaceRibbon has its own toggle. Don't add it back.

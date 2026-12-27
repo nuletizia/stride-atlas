@@ -47,7 +47,7 @@ export default function WeekComparator() {
   if (!bestWeek || thisWeek.key === bestWeek.key) {
     return (
       <div className="panel" style={{ padding: '20px 22px' }}>
-        <div className="stat-label" style={{ marginBottom: 4 }}>This Week vs. Best Week</div>
+        <div className="stat-label panel-title" style={{ marginBottom: 4 }}>This Week vs. Best Week</div>
         <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 520 }}>
           Only one week of runs logged so far. Come back next week for a proper comparison.
         </div>
@@ -65,7 +65,7 @@ export default function WeekComparator() {
   return (
     <div className="panel" style={{ padding: '20px 22px', height: '100%' }}>
       <div style={{ marginBottom: 12 }}>
-        <div className="stat-label" style={{ marginBottom: 4 }}>This Week vs. Best Week</div>
+        <div className="stat-label panel-title" style={{ marginBottom: 4 }}>This Week vs. Best Week</div>
         <div style={{ fontSize: 13, color: 'var(--inkSoft)' }}>
           Your ceiling, and how close you are right now.
         </div>

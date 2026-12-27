@@ -120,7 +120,7 @@ export default function RunAtlas() {
     <div className="panel" style={{ padding: '20px 22px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12, gap: 24, flexWrap: 'wrap' }}>
         <div>
-          <div className="stat-label" style={{ marginBottom: 4 }}>Run Atlas</div>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Run Atlas</div>
           <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 520 }}>
             Every run in the window. Size = distance, fill = workout type.
             Hover a run to light up its twins.

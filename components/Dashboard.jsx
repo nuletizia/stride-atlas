@@ -23,7 +23,9 @@ import ConnectBanner from './ConnectBanner';
 import TouchDismissHandler from './TouchDismissHandler';
 import Showdown from './Showdown';
 import { REPO_URL } from '@/lib/site';
+import { DARK_STYLES } from '@/lib/theme';
 import PanelErrorBoundary from './PanelErrorBoundary';
+import LookHeader from './LookHeader';
 import CompactGrid from './CompactGrid';
 import CollapsibleSection, { sectionId } from './CollapsibleSection';
 import { CompactExpandContext } from './CompactTile';
@@ -376,7 +378,7 @@ const SUMMARY_SLOT_MIN_HEIGHT = 76;
 // That context isn't available at the root Dashboard level because the
 // provider wraps this body.
 function DashboardBody({ effectiveMode, athleteName, athleteId, runCount }) {
-  const { viewMode, setViewMode, units } = useTweaks();
+  const { viewMode, setViewMode, units, style } = useTweaks();
   const { hide: hideTooltip } = useTooltip();
   const filteredRuns = useAnalysisRuns();
   const { prior: priorRuns, rangeName } = useComparisonWindow();
@@ -439,17 +441,19 @@ function DashboardBody({ effectiveMode, athleteName, athleteId, runCount }) {
   return (
     <div className="app">
       <ConnectBanner mode={effectiveMode} athleteName={athleteName} athleteId={athleteId} runCount={runCount} />
+      <div className="dash-head">
       <Header />
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18, gap: 24, flexWrap: 'wrap' }}>
+      <LookHeader signals={signals} lead={lead} />
+      <div className="dash-summary" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18, gap: 24, flexWrap: 'wrap' }}>
         <div>
-          <div className="section-title" style={{ fontSize: 22, marginBottom: 2 }}>
+          <div className="section-title dash-tagline" style={{ fontSize: 22, marginBottom: 2 }}>
             Progress, <i>in one page.</i>
           </div>
           {/* Fixed-height slot for the summary + pattern lines so the grid
               below doesn't jump when a range has no trend to report. Sized
               for a two-line summary plus a one-line pattern. */}
           <div style={{ minHeight: SUMMARY_SLOT_MIN_HEIGHT }}>
-            <div style={{
+            <div className="dash-sentence" style={{
               fontSize: 14.5, fontFamily: 'var(--serif)', fontStyle: 'italic',
               color: summary ? 'var(--ink)' : 'var(--inkSoft)', maxWidth: 720, lineHeight: 1.5, marginBottom: 6,
             }}>
@@ -494,6 +498,7 @@ function DashboardBody({ effectiveMode, athleteName, athleteId, runCount }) {
           )}
         </div>
       </div>
+      </div>
 
       {isCompact ? (
         <CompactGrid>
@@ -531,7 +536,7 @@ function DashboardBody({ effectiveMode, athleteName, athleteId, runCount }) {
         <span>Stride Atlas</span>
         <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px 18px' }}>
           <img
-            src="/strava-logos/powered-by-strava-horiz-orange.svg"
+            src={`/strava-logos/powered-by-strava-horiz-${DARK_STYLES.includes(style) ? 'white' : 'orange'}.svg`}
             alt="Powered by Strava"
             style={{ height: 18, width: 'auto' }}
           />

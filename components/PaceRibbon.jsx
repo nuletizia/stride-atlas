@@ -349,7 +349,7 @@ export default function PaceRibbon() {
     <div className="panel" style={{ padding: '20px 22px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14, gap: 16, flexWrap: 'wrap' }}>
         <div>
-          <div className="stat-label" style={{ marginBottom: 4 }}>Trend Ribbons</div>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Trend Ribbons</div>
           <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 520 }}>
             {metricLabel}{metricUnitLabel && (
               <span className="mono muted" style={{ fontSize: 11, marginLeft: 6 }}>

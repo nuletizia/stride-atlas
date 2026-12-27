@@ -167,7 +167,7 @@ export default function PersonalRecords() {
     return (
       <div className="panel" style={{ padding: '20px 22px' }}>
         <div style={{ marginBottom: 16 }}>
-          <div className="stat-label" style={{ marginBottom: 4 }}>Personal Records</div>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Personal Records</div>
           <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 640 }}>
             Rolling 1 km / 5 km / 10 km / HM / Marathon splits need your per-activity GPS stream
             (one extra API call per run). We only fetched summaries so far. Tap <b>Sync full history</b>
@@ -271,7 +271,7 @@ export default function PersonalRecords() {
   return (
     <div className="panel" style={{ padding: '20px 22px' }}>
       <div style={{ marginBottom: 16 }}>
-        <div className="stat-label" style={{ marginBottom: 4 }}>Personal Records</div>
+        <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Personal Records</div>
         <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 640 }}>
           Your fastest rolling split at each classic distance, always <b>all-time</b> and unaffected by
           the time-range filter. The comparison line shows your best time{' '}

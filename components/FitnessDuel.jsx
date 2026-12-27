@@ -79,7 +79,7 @@ export default function FitnessDuel() {
     <>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14, gap: 24, flexWrap: 'wrap' }}>
         <div>
-          <div className="stat-label" style={{ marginBottom: 4 }}>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>
             Fitness Duel
             <span className="num muted" style={{ marginLeft: 8, fontSize: 10, letterSpacing: 0, textTransform: 'none' }}>by {noun}</span>
           </div>

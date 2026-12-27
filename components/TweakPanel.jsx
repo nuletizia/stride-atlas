@@ -16,6 +16,12 @@ const STYLES = [
   { id: 'dataart',   label: 'Data-Art',       sub: 'Generative, atmospheric', serif: "'EB Garamond', serif",       hasDark: false },
 ];
 
+STYLES.unshift(
+  { id: 'lanes',   label: 'Lanes',   sub: 'Running track',  serif: "'Sofia Sans Extra Condensed', sans-serif", hasDark: false },
+  { id: 'bib',     label: 'Bib',     sub: 'Race day',       serif: "'Archivo', sans-serif", hasDark: false },
+  { id: 'terrain', label: 'Terrain', sub: 'Dawn landscape', serif: "'Onest', sans-serif",   hasDark: false },
+);
+
 const familyOf = (s) => (s === 'editorial_dark' ? 'editorial' : s);
 const isEditorialDark = (s) => s === 'editorial_dark';
 
@@ -124,7 +130,7 @@ export default function TweakPanel() {
                     >
                       <span style={{
                         fontFamily: s.serif, color: p.ink, fontSize: 19,
-                        fontStyle: s.id === 'telemetry' ? 'normal' : 'italic',
+                        fontStyle: ['telemetry', 'lanes', 'bib', 'terrain'].includes(s.id) ? 'normal' : 'italic',
                         lineHeight: 1, marginTop: -4,
                       }}>Aa</span>
                       <div style={{

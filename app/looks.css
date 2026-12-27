@@ -1,0 +1,107 @@
+/* Redesign looks: Lanes, Bib, Terrain (data-style on <html>). Tokens live in
+   lib/theme.js, the header art in components/LookHeader.jsx. */
+
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) {
+  --serif: var(--sans); --mono: var(--sans);
+}
+[data-style="lanes"] { --sans: 'Sofia Sans', system-ui, sans-serif; --display: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif; --title: 800 27px/1.05 var(--display); --figure: 800 clamp(56px, 6vw, 92px)/.95 var(--display); --radius: 0px; --band: #1747C9; --band-ink: #fff; }
+[data-style="bib"] { --sans: 'Archivo', system-ui, sans-serif; --display: 'Archivo', system-ui, sans-serif; --title: 800 19px/1.2 var(--display); --figure: 900 clamp(44px, 4.6vw, 68px)/1 var(--display); --radius: 5px; --band: #FFD800; --band-ink: #111; }
+[data-style="terrain"] { --sans: 'Onest', system-ui, sans-serif; --display: 'Onest', system-ui, sans-serif; --title: 600 18px/1.25 var(--display); --figure: 500 clamp(42px, 4.4vw, 64px)/1.05 var(--display); --radius: 20px; --band: #0B3B44; --band-ink: #0B3B44; }
+[data-style="terrain"] { color-scheme: dark; }
+
+/* One voice: no italics, no tracked capitals, nothing under 11px. */
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) body :is(.app, .tweaks, .tooltip, .sd-backdrop, .app ~ *) *,
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .tooltip * { font-style: normal !important; letter-spacing: 0 !important; text-transform: none !important; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) :is([style*="font-size: 8px"], [style*="font-size: 8.5px"], [style*="font-size: 9px"], [style*="font-size: 9.5px"], [style*="font-size: 10px"], [style*="font-size: 10.5px"]) { font-size: 11.5px !important; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) :is(.chip, .seg button, .legend, .stat-label, .section-meta, .sd-stat-row, .sd-date, .sd-group, .sd-sub, .sd-proj, .sd-stops, .sd-device, .sd-tally, .sd-sugg-tag, .sd-sugg-meta, .sd-swap-label, .sd-plots-hint, .sd-plot-sub, .tweaks-title, .tweaks-row label, .compact-tile-expand, .stat-delta, .sd-badge) { font-size: 12.5px; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .app :is(.panel-title) { font: var(--title); color: var(--ink); }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) :is(.panel, .chip, .seg, .tooltip, .tweaks, .sd-sheet, .sd-card, .sd-sugg, .sd-plot, .sd-select) { border-radius: var(--radius); }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .chip { font-weight: 600; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .seg button { font-weight: 600; white-space: nowrap; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .stat-value { font-family: var(--display); font-weight: 700; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) :is(.sd-hero, .sd-title) { font-family: var(--display); font-weight: 800; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .eyebrow { display: none; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .dash-sentence { display: none; } /* the header shows the same numbers */
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .num { font-variant-numeric: normal; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .chip.active * { color: inherit !important; opacity: 1 !important; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) [style*="border-left: 3px solid var(--accent)"]:not(.chip) { border-left-width: 1px !important; border-color: transparent !important; border-radius: var(--radius); }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) :is([style*="font-size: 32px"], [style*="font-size: 28px"], [style*="font-size: 26px"], [style*="font-size: 24px"]) { font-family: var(--display) !important; font-weight: 700 !important; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) button[aria-label="Open view"] { font: 600 14px/1 var(--sans) !important; text-transform: none !important; letter-spacing: 0 !important; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .app > div:first-child { margin-top: 12px; }
+
+/* Header band: full-bleed colour behind the existing header and controls. */
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .app { padding-top: 0; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) body { overflow-x: clip; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .dash-head {
+  position: relative; isolation: isolate; margin-bottom: 28px; padding: 22px 0 26px; color: var(--band-ink);
+  --ink: var(--band-ink); --inkSoft: var(--band-ink); --inkMuted: var(--band-ink); --accent: var(--band-ink);
+}
+:is([data-style="lanes"], [data-style="bib"]) .dash-head::before { content: ''; position: absolute; z-index: -2; inset: 0 calc(50% - 50vw); background: var(--band); }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .dash-head .header { border: 0; padding: 0; margin-bottom: 20px; align-items: center; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .dash-head :is(.wordmark, .wordmark b, .wordmark i) { font: var(--title); font-size: 28px; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .wordmark i { margin-left: .25em; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .dash-tagline { display: none; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .dash-summary { margin: 18px 0 0 !important; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .dash-summary > div:first-child > div { min-height: 0 !important; }
+:is([data-style="lanes"], [data-style="bib"], [data-style="terrain"]) .dash-head .header > div:last-child > div:last-child { background: transparent !important; border-color: currentColor !important; border-radius: var(--radius) !important; }
+.look-head { display: grid; gap: 24px 48px; align-items: center; }
+.look-say p { margin: 0 0 12px; font-size: 16px; font-weight: 500; }
+.look-facts { display: flex; flex-wrap: wrap; gap: 16px 44px; }
+.look-facts b { display: block; font: var(--figure); white-space: nowrap; }
+.look-facts small { font: 600 16px/1 var(--sans); margin-left: 6px; }
+.look-facts span { font-size: 15px; font-weight: 500; }
+
+/* Lanes */
+[data-style="lanes"] .dash-head { --rule: #ffffff80; --bg: #1747C9; --bgRaised: transparent; --bgSunken: #ffffff26; }
+.look-lanes { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.look-lanes .look-facts { flex-direction: column; }
+.look-lanes .look-facts > div { display: flex; align-items: baseline; gap: 14px; }
+.look-lanes .look-facts span { font-size: 18px; }
+.look-track { overflow: hidden; }
+.look-track svg { display: block; }
+.look-chalk { fill: none; stroke: #fff; stroke-width: 1.5; opacity: .7; }
+.look-lane { fill: none; stroke: #8FB0FF; }
+.look-best .look-lane { stroke: #FF3D6E; }
+.look-track text { font: 800 16px var(--display); fill: #0A1C4A; }
+.look-best text { fill: #fff; }
+[data-style="lanes"] .panel { border-width: 0; border-top: 4px solid #1747C9; padding-inline: 0 !important; }
+[data-style="lanes"] .panel.compact-tile-link { border: 0; border-top: 4px solid #1747C9; }
+[data-style="lanes"] .chip.active, [data-style="lanes"] .seg button.on { background: #1747C9; border-color: #1747C9; color: #fff; }
+[data-style="lanes"] .dash-head .seg button.on { background: #fff; color: #1747C9; }
+
+/* Bib */
+[data-style="bib"] .dash-head { --rule: #111; --bg: #FFD800; --bgRaised: transparent; --bgSunken: #0000001a; }
+[data-style="bib"] .panel { border-color: transparent; }
+[data-style="bib"] .dash-head .wordmark * { font-stretch: 125%; font-weight: 900 !important; font-size: 23px !important; }
+.look-bib-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; font-size: 15px; }
+.look-head.look-bib { grid-template-columns: minmax(0, 430px) minmax(0, 1fr); }
+.look-head.look-bib .look-bib { position: relative; container-type: inline-size; background: #fff; border-radius: 5px; padding: 22px 44px 24px; box-shadow: 0 18px 30px -18px #0007; }
+.look-bib .look-bib-no { font: 900 34cqw/.95 'Archivo'; letter-spacing: -.05em !important; text-align: center; padding: .02em 0 .06em; }
+.look-bib .look-bib svg { display: block; width: 100%; height: 46px; margin-top: 12px; fill: #111; }
+.look-bib .look-bib > i { position: absolute; width: 28px; height: 9px; border: 2px solid #8b8b88; border-right-width: 7px; border-radius: 5px; transform: rotate(-28deg); }
+.look-bib .look-bib > i:nth-child(even) { transform: rotate(28deg); }
+.look-bib .look-bib > i:nth-child(1) { left: 9px; top: 15px; } .look-bib .look-bib > i:nth-child(2) { right: 9px; top: 15px; }
+.look-bib .look-bib > i:nth-child(3) { left: 9px; bottom: 15px; } .look-bib .look-bib > i:nth-child(4) { right: 9px; bottom: 15px; }
+
+/* Terrain */
+[data-style="terrain"] .dash-head { padding-bottom: 290px; margin-bottom: 0; --rule: #0B3B4466; --bg: #0B3B44; --bgRaised: #ffffff66; --bgSunken: #0b3b4422; }
+[data-style="terrain"] .dash-head::before { content: ''; position: absolute; z-index: -3; inset: 0 calc(50% - 50vw); background: linear-gradient(#A9DBE3, #DCECE0 45%, #FFD3AE 75%); }
+[data-style="terrain"] .dash-head .seg { background: #ffffff66; }
+[data-style="terrain"] .dash-head .seg button.on { background: #0B3B44; color: #fff; }
+[data-style="terrain"] .look-head { position: static; }
+.look-land { position: absolute; z-index: -1; bottom: -1px; left: calc(50% - 50vw); width: 100vw; pointer-events: none; }
+.look-land svg { display: block; }
+.look-sun { fill: #FF7D5C; } .look-r0 { fill: #93C6C2; } .look-r1 { fill: #649FA1; } .look-r2 { fill: #3D7D84; } .look-r3 { fill: #1F5D67; } .look-r4 { fill: #0B3B44; }
+[data-style="terrain"] .chip.active, [data-style="terrain"] .seg button.on { background: #F3FAF8; color: #0B3B44; border-color: #F3FAF8; }
+[data-style="terrain"] .panel { border-color: transparent; }
+[data-style="terrain"] .panel .panel { border-radius: 12px; }
+[data-style="terrain"] .tooltip { background: #F3FAF8; color: #0B3B44; border-radius: 12px; }
+
+@media (max-width: 900px) {
+  .look-head.look-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .look-facts { gap: 12px 28px; }
+  [data-style="lanes"] .look-facts { flex-direction: row; }
+  .look-lanes .look-facts > div { display: block; }
+  .look-lanes .look-facts span { font-size: 15px; }
+  [data-style="terrain"] .dash-head { padding-bottom: 300px; }
+}

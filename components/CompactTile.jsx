@@ -32,7 +32,7 @@ export default function CompactTile({ label, headline, children, style }) {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, marginBottom: 4 }}>
-        <div className="stat-label" style={{ marginBottom: 0 }}>
+        <div className="stat-label panel-title" style={{ marginBottom: 0 }}>
           {label}
         </div>
         {expand && (
