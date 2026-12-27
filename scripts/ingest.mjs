@@ -26,6 +26,7 @@ import {
   bestSplitsFromStream,
   inferType,
   clusterRoutes,
+  flagRecords,
   isoWeek,
   estimateHrMax,
 } from '../lib/ingest-runtime.js';
@@ -544,22 +545,7 @@ async function finalize(activities) {
     if (nameById[a.routeId]) a.routeName = nameById[a.routeId];
   }
 
-  // PR flag per (routeId, type) — two-pass so the *best* run gets the flag,
-  // not the first-seen run. Ties go to the earliest (sort is already ascending).
-  const bestByKey = {}, bestByRoute = {};
-  for (const a of activities) {
-    const k = `${a.routeId}|${a.type}`;
-    if (a.duration < (bestByKey[k] ?? Infinity)) bestByKey[k] = a.duration;
-    if (a.duration < (bestByRoute[a.routeId] ?? Infinity)) bestByRoute[a.routeId] = a.duration;
-  }
-  const seenKey = new Set(), seenRoute = new Set();
-  for (const a of activities) {
-    const k = `${a.routeId}|${a.type}`;
-    a.pr = a.duration === bestByKey[k] && !seenKey.has(k);
-    a.routePR = a.duration === bestByRoute[a.routeId] && !seenRoute.has(a.routeId);
-    if (a.pr) seenKey.add(k);
-    if (a.routePR) seenRoute.add(a.routeId);
-  }
+  flagRecords(activities);
 
   const weeks = {};
   for (const a of activities) {

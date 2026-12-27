@@ -823,7 +823,7 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
         if (run.pr && !isHrMode && !isEfMode) {
           return (
             <Highlight>
-              <HlNum>Personal record</HlNum> over <HlNum>{fmtDistance(run.distance, units, 1)} {distUnit(units)}</HlNum>
+              <HlNum>Personal record</HlNum> on this route over <HlNum>{fmtDistance(run.distance, units, 1)} {distUnit(units)}</HlNum>
               {hasDelta && delta < 0 && <>, <HlNum>{deltaStr}</HlNum> faster than the avg of <HlNum>{peerCount}</HlNum> similar {typeLabel} peers</>}
               .
             </Highlight>
