@@ -102,6 +102,11 @@ function HrMaxCard() {
   const { show, hide } = useTooltip();
   const { override, effective, setOverride } = useHrMax();
   const observed = data.hrMaxObserved || null;
+  // Offline data (/demo) stores each run's average HR but not its peak, so
+  // fall back to the highest average, labelled as such.
+  const topAverage = observed
+    ? null
+    : (data.runs || []).reduce((top, r) => (hasValidHr(r) ? Math.max(top, Math.round(r.hr)) : top), 0) || null;
   const zonePct = data.zonePct || [0.50, 0.60, 0.70, 0.80, 0.90, 1.10];
 
   const [editing, setEditing] = useState(false);
@@ -210,7 +215,9 @@ function HrMaxCard() {
         </div>
       )}
       <div style={{ fontSize: 9.5, color: 'var(--inkMuted)', marginTop: 2 }}>
-        {observed ? <>peak recorded · <b style={{ color: 'var(--ink)' }}>{observed}</b></> : <i>no HR data yet</i>}
+        {observed ? <>peak recorded · <b style={{ color: 'var(--ink)' }}>{observed}</b></>
+          : topAverage ? <>top run average · <b style={{ color: 'var(--ink)' }}>{topAverage}</b></>
+          : <i>no HR data yet</i>}
       </div>
     </div>
   );
@@ -522,7 +529,7 @@ function DashboardBody({ effectiveMode, athleteName, athleteId, runCount }) {
         gap: 16, flexWrap: 'wrap',
       }}>
         <span>Stride Atlas</span>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px 18px' }}>
           <img
             src="/strava-logos/powered-by-strava-horiz-orange.svg"
             alt="Powered by Strava"
