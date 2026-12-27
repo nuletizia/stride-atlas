@@ -73,13 +73,13 @@ export default function Overview({ onOpen, onOpenRun }) {
 }
 
 function Duel({ onOpen }) {
-  const { result, groupId } = useFitnessDuel();
+  const { result, whole, groupId } = useFitnessDuel();
   const { solid, peak, latest, metric } = result;
   const noun = groupNoun(groupId);
-  if (solid.length < 2) return <Block id="duel" title="Fitness duel" finding={`Your runs from two or more ${noun}s race each other here. Keep logging.`} onOpen={onOpen} />;
+  if (solid.length < 2) return <Block id="duel" title="Fitness duel" finding={`Your runs from two or more ${noun}s race each other here. ${whole ? 'Keep logging.' : 'Try a longer range.'}`} onOpen={onOpen} />;
   return (
     <Block id="duel" title="Fitness duel" onOpen={onOpen}
-      finding={latest.key === peak.key ? metric.words.yet(noun) : `${metric.words.best(noun)}: ${peak.long}.`}>
+      finding={latest.key === peak.key ? metric.words.yet(noun, whole) : `${metric.words.best(noun)}: ${peak.long}.`}>
       <div className="big">{Math.round(latest.score * 100)}%<span>of duels won in {latest.long}</span></div>
       <DuelLine periods={solid} />
     </Block>

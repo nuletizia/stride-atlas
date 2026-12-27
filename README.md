@@ -72,7 +72,7 @@ whole design brief.
 | **Trend Ribbons** | Is my pace improving *per workout type*? Easy days and hard days get their own trend. |
 | **Aerobic Efficiency** | Is my heart rate falling at the same pace? The single clearest fitness signal here. |
 | **Aerobic Durability** | Can I hold pace as distance goes up? Distance × pace, this period against the one before, split by workout type. |
-| **Fitness Duel** | When was I fittest? Every run duels similar runs from every other month (or quarter, half year, year), and each period scores the share of duels it won. |
+| **Fitness Duel** | When was I fittest? Every run duels similar runs from every other month (or quarter, half year, year), and each period scores the share of duels it won. Follows the time range. |
 | **Week Comparator** | How does this week stack up against my best week, on distance, runs and time? |
 | **Season Arc** | Am I ahead of where I was this time last year? |
 

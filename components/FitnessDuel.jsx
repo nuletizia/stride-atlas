@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useChartWidth } from '@/lib/useChartWidth';
 import {
-  useData, useLink, useTooltip, useTweaks, useExclusions, hasValidHr,
+  useAnalysisRuns, useLink, useTooltip, useTweaks, hasValidHr,
   fmtDate, fmtDistance, distUnit, fmtPaceUnit, paceUnit,
 } from '@/lib/shared';
 import {
@@ -34,28 +34,26 @@ function useFitnessDuelPrefs() {
 const NOUN = { month: 'month', quarter: 'quarter', half: 'half year', year: 'year' };
 export const groupNoun = (id) => NOUN[id] || 'period';
 
-// Whole history minus excluded runs: the time range does not apply, since
-// each period is ranked against every other one.
+// Runs in the selected time range, minus excluded ones, duel each other.
 export function useFitnessDuel() {
-  const data = useData();
-  const { excluded } = useExclusions();
-  const runs = useMemo(
-    () => (excluded.size ? data.runs.filter((r) => !excluded.has(String(r.id))) : data.runs),
-    [data.runs, excluded],
-  );
+  const runs = useAnalysisRuns();
+  const { timeRange } = useTweaks();
   const [prefs, setPrefs] = useFitnessDuelPrefs();
   const auto = useMemo(() => autoGrouping(runs), [runs]);
-  const groupId = GROUPINGS.some((g) => g.id === prefs.group) ? prefs.group : auto;
+  const picked = GROUPINGS.some((g) => g.id === prefs.group) ? prefs.group : auto;
   const hasHr = useMemo(() => runs.some(hasValidHr), [runs]);
   const wanted = DUEL_METRICS.find((m) => m.id === prefs.metric) || DUEL_METRICS.find((m) => m.id === DEFAULT_DUEL_METRIC);
   // No heart rate anywhere: the HR metrics can't decide a duel, so fall
   // back to pace (Showdown does the same per pair).
   const metricId = wanted.needsHr && !hasHr ? 'pace' : wanted.id;
-  const result = useMemo(
-    () => buildFitnessDuel(runs, { metricId, groupId }),
-    [runs, metricId, groupId],
-  );
-  return { result, prefs, setPrefs, groupId, auto, hasHr, metricId, fellBack: metricId !== wanted.id };
+  // A picked grouping can be too long for a short range (years in 3 months):
+  // use the one that fits instead of showing nothing.
+  const result = useMemo(() => {
+    const own = buildFitnessDuel(runs, { metricId, groupId: picked });
+    return own.solid.length >= 2 || picked === auto ? own : buildFitnessDuel(runs, { metricId, groupId: auto });
+  }, [runs, metricId, picked, auto]);
+  const groupId = result.grouping.id;
+  return { result, whole: timeRange === 'all', prefs, setPrefs, groupId, auto, hasHr, metricId, fellBack: metricId !== wanted.id };
 }
 
 const pct = (v) => `${Math.round(v * 100)}%`;
@@ -65,7 +63,7 @@ export default function FitnessDuel() {
   const { hovered, setHovered, isTouch, pendingFocusId, requestFocus } = useLink();
   const { show, hide } = useTooltip();
   const { units } = useTweaks();
-  const { result, setPrefs, groupId, auto, hasHr, fellBack } = useFitnessDuel();
+  const { result, whole, setPrefs, groupId, auto, hasHr, fellBack } = useFitnessDuel();
   const { metric, periods, solid, peak, low, latest, totalDuels, grouping } = result;
   const noun = groupNoun(groupId);
 
@@ -86,7 +84,7 @@ export default function FitnessDuel() {
             <span className="num muted" style={{ marginLeft: 8, fontSize: 13 }}>by {noun}</span>
           </div>
           <div style={{ fontSize: 16, color: 'var(--inkSoft)', maxWidth: 520 }}>
-            Each run takes on your runs of similar distance from every other {noun}, as in Showdown. A {noun}&rsquo;s score is the share of duels it won, so 50% is your average and higher is better. Uses your whole history, whatever the time range. Open <b>⚙</b> to group by quarter, half year or year.
+            Each run takes on your runs of similar distance from every other {noun}, as in Showdown. A {noun}&rsquo;s score is the share of duels it won, so 50% is your average and higher is better. Only runs in the selected time range take part. Open <b>⚙</b> to group by quarter, half year or year.
           </div>
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -135,7 +133,7 @@ export default function FitnessDuel() {
               ))}
             </div>
             <span style={{ fontSize: 14, color: 'var(--inkMuted)', lineHeight: 1.4 }}>
-              The length of each period. <b>{GROUPINGS.find((g) => g.id === auto).label}</b> suits how long your history is. Longer periods hold more runs, so their scores are steadier.
+              The length of each period. <b>{GROUPINGS.find((g) => g.id === auto).label}</b> suits the selected time range. Longer periods hold more runs, so their scores are steadier.
             </span>
           </div>
         </div>
@@ -151,7 +149,7 @@ export default function FitnessDuel() {
       <div className="panel" style={{ padding: '20px 22px' }}>
         {header}
         <div style={{ fontSize: 16, color: 'var(--inkSoft)', fontFamily: 'var(--serif)' }}>
-          Not enough duels yet. It needs at least two {noun}s with two or more runs and {MIN_DUELS} or more duels each. Try a shorter grouping in <b>⚙</b>.
+          Not enough duels yet. It needs at least two {noun}s with two or more runs and {MIN_DUELS} or more duels each. {whole ? 'Keep logging.' : 'Try a longer time range.'}
         </div>
       </div>
     );
@@ -278,7 +276,7 @@ export default function FitnessDuel() {
           <div style={{ borderTop: '1px solid var(--ruleSoft)', paddingTop: 12 }}>
             <div style={{ fontFamily: 'var(--serif)', fontSize: 20, lineHeight: 1.25, color: 'var(--inkSoft)' }}>
               {latestIsPeak
-                ? words.yet(noun)
+                ? words.yet(noun, whole)
                 : latest.score >= 0.5
                   ? `Above your average, ${Math.round((peak.score - latest.score) * 100)} points off your best.`
                   : `Below your average right now.`}
