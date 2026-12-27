@@ -28,8 +28,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -60,8 +58,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Lunch Run"
     },
     {
@@ -92,8 +88,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -124,8 +118,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -156,8 +148,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -188,8 +178,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Evening Run"
     },
     {
@@ -220,8 +208,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -252,8 +238,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -284,8 +268,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -316,8 +298,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": true,
       "note": "Evening Run"
     },
     {
@@ -348,8 +328,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -380,8 +358,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Morning Run"
     },
     {
@@ -412,8 +388,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -444,8 +418,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -476,8 +448,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Afternoon Run"
     },
     {
@@ -508,8 +478,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Evening Run"
     },
     {
@@ -540,8 +508,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -572,8 +538,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -598,8 +562,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -624,8 +586,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -650,8 +610,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -676,8 +634,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -702,8 +658,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Evening Run"
     },
     {
@@ -728,8 +682,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Evening Run"
     },
     {
@@ -754,8 +706,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Afternoon Run"
     },
     {
@@ -780,8 +730,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -806,8 +754,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -832,8 +778,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -864,8 +808,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -896,8 +838,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -928,8 +868,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -960,8 +898,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -992,8 +928,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1024,8 +958,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1056,8 +988,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1088,8 +1018,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -1120,8 +1048,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1152,8 +1078,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1184,8 +1108,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1216,8 +1138,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": true,
       "note": "Afternoon Run"
     },
     {
@@ -1248,8 +1168,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1280,8 +1198,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1312,8 +1228,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1344,8 +1258,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1376,8 +1288,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Morning Run"
     },
     {
@@ -1408,8 +1318,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1440,8 +1348,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1472,8 +1378,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -1504,8 +1408,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1536,8 +1438,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -1568,8 +1468,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1600,8 +1498,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Afternoon Run"
     },
     {
@@ -1632,8 +1528,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": true,
       "note": "Lunch Run"
     },
     {
@@ -1664,8 +1558,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Deejay Ten"
     },
     {
@@ -1696,8 +1588,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Easy Run"
     },
     {
@@ -1728,8 +1618,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Morning Run"
     },
     {
@@ -1760,8 +1648,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1792,8 +1678,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -1824,8 +1708,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1856,8 +1738,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Malaga Easy Eun"
     },
     {
@@ -1888,8 +1768,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -1920,8 +1798,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -1952,8 +1828,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -1984,8 +1858,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "The 50 VO2 Max Run"
     },
     {
@@ -2016,8 +1888,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Evening Run"
     },
     {
@@ -2048,8 +1918,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Morning Run"
     },
     {
@@ -2080,8 +1948,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Dublin Run"
     },
     {
@@ -2112,8 +1978,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Repeats"
     },
     {
@@ -2144,8 +2008,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2176,8 +2038,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2208,8 +2068,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -2240,8 +2098,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Morning Run"
     },
     {
@@ -2272,8 +2128,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": true,
       "note": "Morning Run"
     },
     {
@@ -2304,8 +2158,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Pyramid Run"
     },
     {
@@ -2336,8 +2188,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -2368,8 +2218,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "First Run 2026"
     },
     {
@@ -2400,8 +2248,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2432,8 +2278,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -2464,8 +2308,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -2496,8 +2338,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2528,8 +2368,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2560,8 +2398,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -2592,8 +2428,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning 2 Miles"
     },
     {
@@ -2624,8 +2458,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2656,8 +2488,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2688,8 +2518,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2720,8 +2548,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2752,8 +2578,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run (new best 5 and 10km)"
     },
     {
@@ -2784,8 +2608,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2816,8 +2638,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2848,8 +2668,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Afternoon Run"
     },
     {
@@ -2880,8 +2698,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2912,8 +2728,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Afternoon Run"
     },
     {
@@ -2944,8 +2758,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -2976,8 +2788,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3008,8 +2818,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -3040,8 +2848,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3072,8 +2878,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3104,8 +2908,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3136,8 +2938,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Morning Run"
     },
     {
@@ -3168,8 +2968,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Dev Team Run"
     },
     {
@@ -3200,8 +2998,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3232,8 +3028,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3264,8 +3058,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3296,8 +3088,6 @@
         "21.0975": 138.085,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Central Park HM training run"
     },
     {
@@ -3328,8 +3118,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Treadmill Run"
     },
     {
@@ -3360,8 +3148,6 @@
         "21.0975": 108.845,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Half easy half 10K"
     },
     {
@@ -3392,8 +3178,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3424,8 +3208,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3456,8 +3238,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3488,8 +3268,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3520,8 +3298,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3552,8 +3328,6 @@
         "21.0975": 121.412,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3584,8 +3358,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Morning Run"
     },
     {
@@ -3616,8 +3388,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Morning Run"
     },
     {
@@ -3648,8 +3418,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Morning Run"
     },
     {
@@ -3680,8 +3448,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -3712,8 +3478,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3744,8 +3508,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -3776,8 +3538,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3808,8 +3568,6 @@
         "21.0975": 97.203,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Stramilano 2026"
     },
     {
@@ -3840,8 +3598,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3872,8 +3628,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3904,8 +3658,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": false,
       "note": "Lunch Run"
     },
     {
@@ -3936,8 +3688,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -3968,8 +3718,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -4000,8 +3748,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Lunch Run"
     },
     {
@@ -4032,8 +3778,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run"
     },
     {
@@ -4064,8 +3808,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": false,
-      "routePR": false,
       "note": "Morning Run - Possible Injury"
     },
     {
@@ -4096,8 +3838,6 @@
         "21.0975": null,
         "42.195": null
       },
-      "pr": true,
-      "routePR": true,
       "note": "Morning Run"
     }
   ],
@@ -4285,7 +4025,6 @@
       "distance": 3.42,
       "duration": 29.2,
       "runs": 1,
-      "prs": 0,
       "byType": {
         "recovery": 3.42
       }
@@ -4295,7 +4034,6 @@
       "distance": 3.4,
       "duration": 24.8,
       "runs": 1,
-      "prs": 1,
       "byType": {
         "easy": 3.4
       }
@@ -4305,7 +4043,6 @@
       "distance": 5.21,
       "duration": 36.9,
       "runs": 1,
-      "prs": 0,
       "byType": {
         "easy": 5.21
       }
@@ -4315,7 +4052,6 @@
       "distance": 3.96,
       "duration": 29.3,
       "runs": 1,
-      "prs": 0,
       "byType": {
         "easy": 3.96
       }
@@ -4325,7 +4061,6 @@
       "distance": 7.43,
       "duration": 48,
       "runs": 1,
-      "prs": 0,
       "byType": {
         "tempo": 7.43
       }
@@ -4335,7 +4070,6 @@
       "distance": 13.379999999999999,
       "duration": 87.6,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "easy": 5.28,
         "tempo": 8.1
@@ -4346,7 +4080,6 @@
       "distance": 17.5,
       "duration": 108.8,
       "runs": 2,
-      "prs": 1,
       "byType": {
         "easy": 7.57,
         "tempo": 9.93
@@ -4357,7 +4090,6 @@
       "distance": 13.39,
       "duration": 86.2,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "easy": 13.39
       }
@@ -4367,7 +4099,6 @@
       "distance": 17.57,
       "duration": 103.7,
       "runs": 2,
-      "prs": 1,
       "byType": {
         "tempo": 17.57
       }
@@ -4377,7 +4108,6 @@
       "distance": 18.63,
       "duration": 133.5,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "long": 12.58,
         "tempo": 6.05
@@ -4388,7 +4118,6 @@
       "distance": 16.68,
       "duration": 100.6,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "tempo": 16.68
       }
@@ -4398,7 +4127,6 @@
       "distance": 16.13,
       "duration": 92.69999999999999,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "easy": 16.13
       }
@@ -4408,7 +4136,6 @@
       "distance": 10.809999999999999,
       "duration": 63.8,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "easy": 10.809999999999999
       }
@@ -4418,7 +4145,6 @@
       "distance": 14.25,
       "duration": 84.2,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "easy": 14.25
       }
@@ -4428,7 +4154,6 @@
       "distance": 15.22,
       "duration": 94.8,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "easy": 15.22
       }
@@ -4438,7 +4163,6 @@
       "distance": 17.490000000000002,
       "duration": 98.1,
       "runs": 2,
-      "prs": 1,
       "byType": {
         "easy": 17.490000000000002
       }
@@ -4448,7 +4172,6 @@
       "distance": 13.030000000000001,
       "duration": 82.8,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "race": 6.05,
         "easy": 6.98
@@ -4459,7 +4182,6 @@
       "distance": 20.78,
       "duration": 126.4,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "tempo": 8.93,
         "easy": 11.85
@@ -4470,7 +4192,6 @@
       "distance": 22.54,
       "duration": 126.3,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "tempo": 22.54
       }
@@ -4480,7 +4201,6 @@
       "distance": 20.69,
       "duration": 116.9,
       "runs": 3,
-      "prs": 0,
       "byType": {
         "tempo": 19.630000000000003,
         "easy": 1.06
@@ -4491,7 +4211,6 @@
       "distance": 9.08,
       "duration": 56.400000000000006,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "easy": 9.08
       }
@@ -4501,7 +4220,6 @@
       "distance": 15.78,
       "duration": 84.69999999999999,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "easy": 5.76,
         "tempo": 10.02
@@ -4512,7 +4230,6 @@
       "distance": 6,
       "duration": 39.8,
       "runs": 1,
-      "prs": 0,
       "byType": {
         "easy": 6
       }
@@ -4522,7 +4239,6 @@
       "distance": 13.42,
       "duration": 112.7,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "easy": 7,
         "tempo": 6.42
@@ -4533,7 +4249,6 @@
       "distance": 6.43,
       "duration": 35.8,
       "runs": 1,
-      "prs": 0,
       "byType": {
         "intervals": 6.43
       }
@@ -4543,7 +4258,6 @@
       "distance": 17.03,
       "duration": 91.1,
       "runs": 2,
-      "prs": 1,
       "byType": {
         "tempo": 17.03
       }
@@ -4553,7 +4267,6 @@
       "distance": 19.64,
       "duration": 141.7,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "intervals": 7.64,
         "long": 12
@@ -4564,7 +4277,6 @@
       "distance": 18.6,
       "duration": 104.4,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "intervals": 18.6
       }
@@ -4574,7 +4286,6 @@
       "distance": 14.21,
       "duration": 89.1,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "easy": 14.21
       }
@@ -4584,7 +4295,6 @@
       "distance": 10.01,
       "duration": 55.4,
       "runs": 1,
-      "prs": 0,
       "byType": {
         "tempo": 10.01
       }
@@ -4594,7 +4304,6 @@
       "distance": 10.09,
       "duration": 47.8,
       "runs": 1,
-      "prs": 0,
       "byType": {
         "race": 10.09
       }
@@ -4604,7 +4313,6 @@
       "distance": 11.399999999999999,
       "duration": 67.9,
       "runs": 2,
-      "prs": 1,
       "byType": {
         "recovery": 5.01,
         "tempo": 6.39
@@ -4615,7 +4323,6 @@
       "distance": 13.45,
       "duration": 72.80000000000001,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "tempo": 13.45
       }
@@ -4625,7 +4332,6 @@
       "distance": 19.009999999999998,
       "duration": 114.1,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "tempo": 7,
         "easy": 12.01
@@ -4636,7 +4342,6 @@
       "distance": 12,
       "duration": 65.5,
       "runs": 1,
-      "prs": 1,
       "byType": {
         "intervals": 12
       }
@@ -4646,7 +4351,6 @@
       "distance": 20,
       "duration": 118.9,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "intervals": 8,
         "easy": 12
@@ -4657,7 +4361,6 @@
       "distance": 20.87,
       "duration": 123.19999999999999,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "intervals": 8.15,
         "easy": 12.72
@@ -4668,7 +4371,6 @@
       "distance": 13.1,
       "duration": 83.9,
       "runs": 2,
-      "prs": 1,
       "byType": {
         "intervals": 5.59,
         "recovery": 7.51
@@ -4679,7 +4381,6 @@
       "distance": 22.08,
       "duration": 122.9,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "intervals": 22.08
       }
@@ -4689,7 +4390,6 @@
       "distance": 21.33,
       "duration": 135.4,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "intervals": 8.33,
         "easy": 13
@@ -4700,7 +4400,6 @@
       "distance": 21,
       "duration": 109,
       "runs": 2,
-      "prs": 1,
       "byType": {
         "intervals": 8,
         "tempo": 13
@@ -4711,7 +4410,6 @@
       "distance": 14.120000000000001,
       "duration": 90.5,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "intervals": 6.57,
         "easy": 7.55
@@ -4722,7 +4420,6 @@
       "distance": 20,
       "duration": 132.3,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "intervals": 20
       }
@@ -4732,7 +4429,6 @@
       "distance": 24.27,
       "duration": 134.8,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "intervals": 24.27
       }
@@ -4742,7 +4438,6 @@
       "distance": 31.990000000000002,
       "duration": 179.8,
       "runs": 3,
-      "prs": 0,
       "byType": {
         "intervals": 17.98,
         "tempo": 14.01
@@ -4753,7 +4448,6 @@
       "distance": 21.549999999999997,
       "duration": 131.6,
       "runs": 3,
-      "prs": 0,
       "byType": {
         "recovery": 7.04,
         "intervals": 6.5,
@@ -4765,7 +4459,6 @@
       "distance": 33.03,
       "duration": 182.89999999999998,
       "runs": 3,
-      "prs": 0,
       "byType": {
         "intervals": 18.03,
         "tempo": 15
@@ -4776,7 +4469,6 @@
       "distance": 34.15,
       "duration": 198.8,
       "runs": 3,
-      "prs": 0,
       "byType": {
         "easy": 8,
         "intervals": 11.07,
@@ -4788,7 +4480,6 @@
       "distance": 25,
       "duration": 134.8,
       "runs": 2,
-      "prs": 1,
       "byType": {
         "easy": 9,
         "long": 16
@@ -4799,7 +4490,6 @@
       "distance": 27.009999999999998,
       "duration": 153.6,
       "runs": 3,
-      "prs": 0,
       "byType": {
         "easy": 17,
         "intervals": 10.01
@@ -4810,7 +4500,6 @@
       "distance": 36,
       "duration": 200.8,
       "runs": 3,
-      "prs": 0,
       "byType": {
         "intervals": 10,
         "easy": 9,
@@ -4822,7 +4511,6 @@
       "distance": 38.01,
       "duration": 213.2,
       "runs": 3,
-      "prs": 1,
       "byType": {
         "intervals": 10,
         "easy": 10.01,
@@ -4834,7 +4522,6 @@
       "distance": 41.18,
       "duration": 233.9,
       "runs": 3,
-      "prs": 1,
       "byType": {
         "intervals": 9.08,
         "easy": 11,
@@ -4846,7 +4533,6 @@
       "distance": 30.869999999999997,
       "duration": 168.1,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "recovery": 9.76,
         "race": 21.11
@@ -4857,7 +4543,6 @@
       "distance": 24.05,
       "duration": 136.9,
       "runs": 3,
-      "prs": 0,
       "byType": {
         "easy": 18.1,
         "intervals": 5.95
@@ -4868,7 +4553,6 @@
       "distance": 41.21,
       "duration": 233.1,
       "runs": 3,
-      "prs": 1,
       "byType": {
         "intervals": 10.09,
         "easy": 10.01,
@@ -4880,7 +4564,6 @@
       "distance": 28.02,
       "duration": 143.8,
       "runs": 2,
-      "prs": 2,
       "byType": {
         "easy": 9.02,
         "long": 19
@@ -4891,7 +4574,6 @@
       "distance": 27.240000000000002,
       "duration": 145.9,
       "runs": 2,
-      "prs": 1,
       "byType": {
         "intervals": 11.24,
         "long": 16
@@ -4902,7 +4584,6 @@
       "distance": 23.02,
       "duration": 129,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "easy": 11,
         "intervals": 12.02
@@ -4913,7 +4594,6 @@
       "distance": 30.369999999999997,
       "duration": 149.2,
       "runs": 2,
-      "prs": 0,
       "byType": {
         "intervals": 9.06,
         "long": 21.31
@@ -4924,7 +4604,6 @@
       "distance": 6,
       "duration": 34.5,
       "runs": 1,
-      "prs": 1,
       "byType": {
         "easy": 6
       }
@@ -4934,7 +4613,6 @@
       "distance": 13.19,
       "duration": 73.2,
       "runs": 2,
-      "prs": 2,
       "byType": {
         "intervals": 6.01,
         "easy": 7.18
@@ -4945,7 +4623,6 @@
       "distance": 27.08,
       "duration": 143.1,
       "runs": 3,
-      "prs": 2,
       "byType": {
         "intervals": 8.07,
         "easy": 7,
@@ -4957,7 +4634,6 @@
       "distance": 20.06,
       "duration": 111.1,
       "runs": 3,
-      "prs": 1,
       "byType": {
         "easy": 6,
         "intervals": 4.06,
@@ -4965,303 +4641,6 @@
       }
     }
   ],
-  "prChain": {
-    "route-1": {
-      "best": 24.8,
-      "entries": [
-        {
-          "id": 1,
-          "date": "2024-11-02",
-          "duration": 29.2,
-          "pace": 8.54
-        },
-        {
-          "id": 2,
-          "date": "2024-11-09",
-          "duration": 24.8,
-          "pace": 7.29
-        }
-      ]
-    },
-    "route-2": {
-      "best": 25,
-      "entries": [
-        {
-          "id": 5,
-          "date": "2025-03-29",
-          "duration": 48,
-          "pace": 6.45
-        },
-        {
-          "id": 10,
-          "date": "2025-04-15",
-          "duration": 25,
-          "pace": 5.7
-        }
-      ]
-    },
-    "route-3": {
-      "best": 34,
-      "entries": [
-        {
-          "id": 6,
-          "date": "2025-04-01",
-          "duration": 38.5,
-          "pace": 7.3
-        },
-        {
-          "id": 59,
-          "date": "2025-10-28",
-          "duration": 34,
-          "pace": 4.86
-        }
-      ]
-    },
-    "route-4": {
-      "best": 61.2,
-      "entries": [
-        {
-          "id": 11,
-          "date": "2025-04-19",
-          "duration": 61.2,
-          "pace": 6.8
-        }
-      ]
-    },
-    "route-5": {
-      "best": 100,
-      "entries": [
-        {
-          "id": 14,
-          "date": "2025-05-01",
-          "duration": 100,
-          "pace": 7.95
-        }
-      ]
-    },
-    "route-6": {
-      "best": 26.7,
-      "entries": [
-        {
-          "id": 20,
-          "date": "2025-05-20",
-          "duration": 26.7,
-          "pace": 6.21
-        }
-      ]
-    },
-    "route-7": {
-      "best": 37.1,
-      "entries": [
-        {
-          "id": 21,
-          "date": "2025-05-24",
-          "duration": 37.1,
-          "pace": 5.69
-        }
-      ]
-    },
-    "route-8": {
-      "best": 39.1,
-      "entries": [
-        {
-          "id": 26,
-          "date": "2025-06-10",
-          "duration": 42.6,
-          "pace": 5.69
-        },
-        {
-          "id": 57,
-          "date": "2025-10-22",
-          "duration": 39.1,
-          "pace": 5.42
-        }
-      ]
-    },
-    "indoor": {
-      "best": 6.5,
-      "entries": [
-        {
-          "id": 28,
-          "date": "2025-06-17",
-          "duration": 32.9,
-          "pace": 5.43
-        },
-        {
-          "id": 35,
-          "date": "2025-07-10",
-          "duration": 6.5,
-          "pace": 6.12
-        }
-      ]
-    },
-    "route-9": {
-      "best": 79.5,
-      "entries": [
-        {
-          "id": 33,
-          "date": "2025-07-06",
-          "duration": 79.5,
-          "pace": 5.54
-        }
-      ]
-    },
-    "route-10": {
-      "best": 33.2,
-      "entries": [
-        {
-          "id": 34,
-          "date": "2025-07-10",
-          "duration": 33.2,
-          "pace": 5.11
-        }
-      ]
-    },
-    "route-11": {
-      "best": 23.8,
-      "entries": [
-        {
-          "id": 38,
-          "date": "2025-07-19",
-          "duration": 23.8,
-          "pace": 6.85
-        }
-      ]
-    },
-    "route-12": {
-      "best": 75.9,
-      "entries": [
-        {
-          "id": 42,
-          "date": "2025-08-06",
-          "duration": 75.9,
-          "pace": 10.84
-        }
-      ]
-    },
-    "route-13": {
-      "best": 59.6,
-      "entries": [
-        {
-          "id": 48,
-          "date": "2025-09-13",
-          "duration": 98.5,
-          "pace": 8.21
-        },
-        {
-          "id": 61,
-          "date": "2025-11-08",
-          "duration": 65.5,
-          "pace": 5.46
-        },
-        {
-          "id": 127,
-          "date": "2026-05-23",
-          "duration": 59.6,
-          "pace": 4.96
-        }
-      ]
-    },
-    "route-14": {
-      "best": 53.9,
-      "entries": [
-        {
-          "id": 50,
-          "date": "2025-09-20",
-          "duration": 53.9,
-          "pace": 5.35
-        }
-      ]
-    },
-    "route-15": {
-      "best": 51.5,
-      "entries": [
-        {
-          "id": 52,
-          "date": "2025-09-28",
-          "duration": 51.5,
-          "pace": 6.77
-        }
-      ]
-    },
-    "route-16": {
-      "best": 47.8,
-      "entries": [
-        {
-          "id": 54,
-          "date": "2025-10-12",
-          "duration": 47.8,
-          "pace": 4.73
-        }
-      ]
-    },
-    "route-17": {
-      "best": 80.1,
-      "entries": [
-        {
-          "id": 60,
-          "date": "2025-11-02",
-          "duration": 80.1,
-          "pace": 6.67
-        }
-      ]
-    },
-    "route-18": {
-      "best": 54.3,
-      "entries": [
-        {
-          "id": 67,
-          "date": "2025-11-28",
-          "duration": 54.3,
-          "pace": 7.23
-        }
-      ]
-    },
-    "route-19": {
-      "best": 53.1,
-      "entries": [
-        {
-          "id": 76,
-          "date": "2026-01-01",
-          "duration": 53.1,
-          "pace": 5.31
-        }
-      ]
-    },
-    "route-20": {
-      "best": 121.4,
-      "entries": [
-        {
-          "id": 105,
-          "date": "2026-03-14",
-          "duration": 121.4,
-          "pace": 5.75
-        }
-      ]
-    },
-    "route-21": {
-      "best": 36.5,
-      "entries": [
-        {
-          "id": 110,
-          "date": "2026-03-29",
-          "duration": 36.5,
-          "pace": 6.13
-        }
-      ]
-    },
-    "route-22": {
-      "best": 98.3,
-      "entries": [
-        {
-          "id": 121,
-          "date": "2026-05-03",
-          "duration": 98.3,
-          "pace": 4.61
-        }
-      ]
-    }
-  },
   "profile": {
     "name": "Runner",
     "city": "",

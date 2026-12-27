@@ -207,7 +207,6 @@ export default function DistancePaceCurve() {
         <div className="t-row"><span>Avg HR</span><span>{fmtHr(r)}</span></div>
         {r.temp != null && <div className="t-row"><span>Temp</span><span>{fmtTemp(r.temp, tempUnits)}{tempUnit(tempUnits)}</span></div>}
         {isInterrupted(r, stoppedThreshold) && <div className="t-row"><span>Stopped</span><span>{Math.round(r.stoppedRatio * 100)}%</span></div>}
-        {r.pr && <div className="t-pill" style={{ background: 'var(--accent)', color: 'var(--bg)' }}>PR</div>}
         {priorIds.has(r.id) && (
           <div style={{ marginTop: 6, opacity: .7, fontSize: 10.5, fontFamily: 'var(--mono)', textTransform: 'uppercase' }}>Previous window</div>
         )}

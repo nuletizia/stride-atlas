@@ -33,7 +33,6 @@ export default function WindowStatsCompact() {
     if (!runs.length) return null;
     const totalKm = runs.reduce((a, r) => a + r.distance, 0);
     const totalMin = runs.reduce((a, r) => a + r.duration, 0);
-    const prCount = runs.filter((r) => r.pr).length;
 
     // Per-week cadence from the actual window span, anchored at first → last
     // run in view. Floor the divisor at 1 so short windows don't blow up.
@@ -70,7 +69,7 @@ export default function WindowStatsCompact() {
 
     return {
       runCount: runs.length,
-      totalKm, totalMin, prCount, perWeek, latest, types,
+      totalKm, totalMin, perWeek, latest, types,
       easyPct, hardPct,
     };
   }, [runs]);
@@ -86,9 +85,7 @@ export default function WindowStatsCompact() {
   }
 
   const meta = data.typeMeta;
-  const headline = view.prCount > 0
-    ? `${view.runCount} runs · ${view.prCount} PR${view.prCount > 1 ? 's' : ''}.`
-    : `${view.runCount} runs logged.`;
+  const headline = `${view.runCount} runs logged.`;
 
   return (
     <CompactTile label={label} headline={headline}>
@@ -264,21 +261,6 @@ function RunRow({ run, units, typeLabel }) {
           </>
         ) : '—'}
       </span>
-      {run.pr && (
-        <span
-          className="mono"
-          style={{
-            fontSize: 8.5,
-            fontWeight: 700,
-            color: 'var(--accent)',
-            letterSpacing: '.08em',
-            marginLeft: -2,
-            flexShrink: 0,
-          }}
-        >
-          PR
-        </span>
-      )}
     </div>
   );
 }

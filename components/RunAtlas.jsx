@@ -105,7 +105,6 @@ export default function RunAtlas() {
         <div className="t-row"><span>Pace</span><span>{fmtPaceUnit(r.pace, units)} {paceUnit(units)}</span></div>
         <div className="t-row"><span>Duration</span><span>{fmtDuration(r.duration)}</span></div>
         <div className="t-row"><span>Avg HR</span><span>{fmtHr(r)}</span></div>
-        {r.pr && <div className="t-pill" style={{ background: 'var(--accent)', color: 'var(--bg)' }}>Personal Record</div>}
         {r.note && <div className="t-note">&ldquo;{r.note}&rdquo;</div>}
       </>,
       e.clientX, e.clientY
@@ -123,7 +122,7 @@ export default function RunAtlas() {
         <div>
           <div className="stat-label" style={{ marginBottom: 4 }}>Run Atlas</div>
           <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 520 }}>
-            Every run in the window. Size = distance, fill = workout type, ring = personal record.
+            Every run in the window. Size = distance, fill = workout type.
             Hover a run to light up its twins.
             {runs.some((r) => isExcluded(r.id)) && ' Hollow dots are runs you excluded from stats.'}
           </div>
@@ -206,16 +205,6 @@ export default function RunAtlas() {
                           strokeDasharray={excl ? '2 1.5' : undefined}
                           style={{ transition: 'r 140ms' }}
                         />
-                        {run.pr && (
-                          <circle
-                            cx={CELL / 2}
-                            cy={y + CELL / 2}
-                            r={sizeFor(run) / 2 + 2.5}
-                            fill="none"
-                            stroke="var(--ink)"
-                            strokeWidth={1}
-                          />
-                        )}
                         {isSelf && (
                           <circle
                             cx={CELL / 2}
@@ -241,7 +230,6 @@ export default function RunAtlas() {
         <AtlasStat label="Runs in view" value={runs.length} />
         <AtlasStat label="Total distance" value={fmtDistance(runs.reduce((a, r) => a + r.distance, 0), units, 0)} unit={distUnit(units)} />
         <AtlasStat label="Total time" value={fmtDuration(runs.reduce((a, r) => a + r.duration, 0))} />
-        <AtlasStat label="PRs" value={runs.filter((r) => r.pr).length} />
         <AtlasStat label="Longest run" value={fmtDistance(Math.max(...runs.map((r) => r.distance)), units, 1)} unit={distUnit(units)} />
       </div>
 
@@ -345,10 +333,6 @@ function Legend({ typeMeta, show, hide }) {
           <span>{typeMeta[t].label}</span>
         </div>
       ))}
-      <div className="legend-item">
-        <span className="legend-dot" style={{ background: 'transparent', border: '1.2px solid var(--ink)' }} />
-        <span>PR</span>
-      </div>
     </div>
   );
 }

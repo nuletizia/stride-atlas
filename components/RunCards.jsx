@@ -190,7 +190,6 @@ export default function RunCards() {
     if (sortBy === 'newest') arr = [...arr].sort((a, b) => b.date.localeCompare(a.date));
     else if (sortBy === 'fastest') arr = [...arr].sort((a, b) => a.pace - b.pace);
     else if (sortBy === 'longest') arr = [...arr].sort((a, b) => b.distance - a.distance);
-    else if (sortBy === 'prs') arr = [...arr].sort((a, b) => (b.pr ? 1 : 0) - (a.pr ? 1 : 0) || b.date.localeCompare(a.date));
     // The out-of-range run always leads, whatever the filters and sort.
     if (extraRun) {
       const ex = withPeers.find((r) => r.id === extraRun.id);
@@ -392,7 +391,6 @@ export default function RunCards() {
                 { id: 'newest', label: 'Newest' },
                 { id: 'fastest', label: 'Fastest' },
                 { id: 'longest', label: 'Longest' },
-                { id: 'prs', label: 'PRs' },
               ].map((s) => (
                 <button key={s.id} className={`chip ${sortBy === s.id ? 'active' : ''}`} onClick={() => setSortBy(s.id)}>
                   {s.label}
@@ -696,7 +694,6 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
           <span style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
             <span style={{ fontFamily: 'var(--sans)', fontSize: 10.5, color: 'var(--inkSoft)', fontWeight: 500 }}>
               {meta[run.type].label}
-              {run.pr && <span style={{ marginLeft: 4, fontFamily: 'var(--mono)', fontSize: 8.5, background: 'var(--ink)', color: 'var(--bg)', padding: '1px 4px', borderRadius: 2 }}>PR</span>}
             </span>
             <ExcludeToggle excluded={excluded} onToggle={onToggleExclude} size={11} />
           </span>
@@ -757,7 +754,6 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
           </div>
           <div style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 16, marginTop: 1 }}>
             {meta[run.type].label} · <span style={{ fontStyle: 'normal', fontFamily: 'var(--sans)', fontSize: 13 }}>{run.routeName}</span>
-            {run.pr && <span style={{ marginLeft: 6, fontStyle: 'normal', fontFamily: 'var(--mono)', fontSize: 9, background: 'var(--ink)', color: 'var(--bg)', padding: '1px 5px', borderRadius: 2, letterSpacing: '.1em', verticalAlign: 'middle' }}>PR</span>}
           </div>
         </div>
         <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexShrink: 0 }}>
@@ -814,18 +810,6 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
           return (
             <Highlight tone="muted">
               First of its kind with the current peer criteria. Widen <b>Similar</b> in <b>⚙</b> to bring more peers into comparison.
-            </Highlight>
-          );
-        }
-        // PR banner only in pace mode — a Strava PR is a time/pace record,
-        // not an HR or efficiency one, so the "Personal record" framing
-        // would over-claim in those modes.
-        if (run.pr && !isHrMode && !isEfMode) {
-          return (
-            <Highlight>
-              <HlNum>Personal record</HlNum> on this route over <HlNum>{fmtDistance(run.distance, units, 1)} {distUnit(units)}</HlNum>
-              {hasDelta && delta < 0 && <>, <HlNum>{deltaStr}</HlNum> faster than the avg of <HlNum>{peerCount}</HlNum> similar {typeLabel} peers</>}
-              .
             </Highlight>
           );
         }

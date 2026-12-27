@@ -5,7 +5,7 @@ import {
   createContext, useContext,
 } from 'react';
 import { applyTheme } from './theme';
-import { flagRecords, inferType } from './ingest-runtime';
+import { inferType } from './ingest-runtime';
 
 // ---------- formatters ----------
 export function pad(n) { return String(n).padStart(2, '0'); }
@@ -227,11 +227,8 @@ export function DataProvider({ data, children }) {
         laps: null,
         hrMax: effective,
       });
-      return { ...r, type };
+      return type === r.type ? r : { ...r, type };
     });
-    // Records compete within a type, so they have to follow the new labels.
-    // Safe to mutate: these are the copies made above.
-    flagRecords(runs);
     return { ...data, runs, hrMax: effective };
   }, [data, effective]);
 

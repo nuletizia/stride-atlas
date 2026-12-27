@@ -58,7 +58,7 @@ Personal Records that depend on rolling splits (`bestSplits`) are **gated** in s
 ```
 { id, stravaId, device, date, dow, type, routeId, routeName,
   distance, pace, duration, hr, maxHr, elev, temp,
-  zones, bestSplits, pr, routePR, note,
+  zones, bestSplits, note,
   isRace, isLong, isRecovery, sufferScore }
 ```
 
@@ -137,7 +137,7 @@ The **View panel** (`components/TweakPanel.jsx`, FAB bottom-right) exposes Visua
 - **Data shape is king**: if you need a new field per run, add it in `summaryToRun` **and** in `scripts/ingest.mjs`'s FIT/TCX/GPX branches, then surface it through `buildStrideData`. Mismatched fields between the two ingest paths cause panels to silently break for one mode.
 - **Dates are ISO `YYYY-MM-DD` strings** everywhere in the data layer. Compare with `localeCompare`; construct `Date` via `new Date(iso + 'T00:00:00')` to avoid UTC-drift off-by-ones.
 - **Routes** are clustered by start GPS: any run starting ≤300m from a route's start joins it whatever its distance, and up to 500m if the distance is within 15%. So a `routeId` does **not** imply similar distances. `indoor` is a reserved routeId for treadmill runs (no GPS).
-- **PR flags** come from `flagRecords` in `lib/ingest-runtime.js`, used by both ingest paths and re-run in `DataProvider` after types are re-inferred: fastest pace among runs with the same route, same type and distance within 15%. A run with nothing comparable gets no badge. The *actual best* gets the flag, not the first seen. Don't "stream" PR detection. `data/runs.json` stores the flags and `weeks[].prs`, so rule changes must be re-applied there.
+- **No PR badges on runs.** Removed Dec 2026: they were per route, and a route is only a guess from the start point. The PersonalRecords panel is separate.
 - **In-memory cache** (`lib/runs-cache.js`, written by `/api/runs`): 1h TTL per athlete, lives in a module-scoped `Map`. Resets on serverless cold-start — that's the design, not a bug. If you need cache invalidation, the user can hit `/api/runs`.
 - **Session** is an iron-session encrypted cookie (`stride_session`, 30-day rolling). No users table exists. Tokens auto-refresh in `withFreshToken` during API-route handling; server components can't refresh (can't mutate cookies), so if `session.expiresAt` is near-expiry they bail and the page shows a reconnect message.
 

@@ -22,11 +22,10 @@ export default function WeekComparator() {
     const weeks = {};
     runs.forEach((r) => {
       const k = isoWeekKey(r.date);
-      if (!weeks[k]) weeks[k] = { key: k, distance: 0, duration: 0, runs: 0, prs: 0, elev: 0, dates: [] };
+      if (!weeks[k]) weeks[k] = { key: k, distance: 0, duration: 0, runs: 0, elev: 0, dates: [] };
       weeks[k].distance += r.distance;
       weeks[k].duration += r.duration;
       weeks[k].runs += 1;
-      weeks[k].prs += r.pr ? 1 : 0;
       weeks[k].elev += r.elev;
       weeks[k].dates.push(r.date);
     });
