@@ -47,7 +47,7 @@ export default async function DisconnectedPage({ searchParams }) {
       </ul>
       <p>
         We don’t keep a database of users or activities, so nothing else about you
-        remains on our side. Display preferences (theme, units, HR max) are stored only in
+        remains on our side. Display preferences (units, time range, HR max) are stored only in
         this browser’s localStorage; clear this site’s data in your browser to
         remove them too.
       </p>

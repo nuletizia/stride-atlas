@@ -116,9 +116,9 @@ Alternatively, keep runs.json out of git and add a build step in Vercel that ing
 
 Every time you add a new `.fit` file to `activities/`, re-run `npm run ingest`. The dashboard will pick up `data/runs.json` on the next dev reload / build.
 
-## Tweaks
+## Settings
 
-Click the **Tweaks** pill bottom-right to switch visual style (Editorial / Editorial Dark / Telemetry / Field Notebook / Data-Art), time range, and primary metric. Settings persist in localStorage.
+Open **Settings** at the top of the dashboard to change units, time range, maximum heart rate and excluded runs. They persist in localStorage.
 
 ---
 

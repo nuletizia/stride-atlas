@@ -9,13 +9,11 @@ best, this week against your best week.
 
 ### [**→ Try the live demo**](https://stride.letizia.tech/demo) (sample data, no login)
 
-<img src="public/screenshots/compact.png" alt="Stride Atlas compact view: a 3x3 grid of panels showing a run calendar heatmap, all-time totals, personal records, pace trend ribbons, aerobic efficiency, aerobic durability, fitness duel, week comparator and season arc">
+<img src="public/screenshots/overview.png" alt="Stride Atlas dashboard: a race bib with 1203 kilometres in 130 runs, three trend figures, and blocks for fitness duel, pace trend, run atlas and personal records">
 
-<sub><b>Compact view.</b> The whole dashboard on one screen, no scrolling. 130 runs, 1203 km,
-and a plain-English read at the top: <i>27s/km faster, 3.3 bpm lower, 2.9 km longer</i>, which
-reads as <i>fitness gains</i>. The sentence uses the same comparison as the scatter tiles below
-it, so they always agree. Click any tile, or flip the <b>Compact / Full</b> toggle, to drill
-in.</sub>
+<sub><b>The first screen.</b> Your distance as a race bib, and what changed in plain figures:
+<i>27 s/km faster, 3.3 bpm lower, 2.9 km longer</i>. Below it, nine blocks with one finding and one
+picture each. Tap a block to open its full panel, or a run to open its card.</sub>
 
 <table>
 <tr>
@@ -74,12 +72,11 @@ whole design brief.
 | **Trend Ribbons** | Is my pace improving *per workout type*? Easy days and hard days get their own trend. |
 | **Aerobic Efficiency** | Is my heart rate falling at the same pace? The single clearest fitness signal here. |
 | **Aerobic Durability** | Can I hold pace as distance goes up? Distance × pace, this period against the one before, split by workout type. |
-| **Fitness Duel** | When was I fittest? Every run duels similar runs from every other month (or quarter, half year, year), and each period scores the share of duels it won. |
+| **Fitness Duel** | When was I fittest? Every run duels similar runs from every other month (or quarter, half year, year), and each period scores the share of duels it won. Follows the time range. |
 | **Week Comparator** | How does this week stack up against my best week, on distance, runs and time? |
 | **Season Arc** | Am I ahead of where I was this time last year? |
 
-Click a dot, bar or calendar cell in any panel and the matching run card scrolls into view and
-expands. Everything is cross-linked to everything. From an expanded card, **Compare** opens a
+Click a dot, bar or calendar cell in any full panel and the matching run card opens. From an expanded card, **Compare** opens a
 Showdown against your previous best, your last attempt, or any run you pick.
 
 ## How it works
@@ -101,7 +98,7 @@ A few decisions worth knowing about:
 
 - **Intensity is inferred, not tagged.** Each run is classified `easy / moderate / hard / long /
   race / recovery` from heart rate relative to your max, with distance and title as fallbacks.
-  Change your HR max in the header and the labels re-shuffle live, no refetch.
+  Change your HR max in Settings and the labels re-shuffle live, no refetch.
 - **Routes are clustered from GPS**, not names: runs starting within 500m of each other with
   distances inside 15% are treated as the same route, which lets Run Cards compare a run against others on the same route.
 - **Peers are matched, not averaged.** A run is only compared against runs of the same type
@@ -178,21 +175,20 @@ app/
   demo/page.jsx             same dashboard, bundled sample data
   api/auth/strava/          OAuth initiate + callback
   api/runs/                 fetch + transform Strava activities (cached 1h)
-  globals.css               theme tokens for all five palettes
-components/                 Dashboard + 9 panels (+ compact variants)
+  globals.css               base styles for the full panels
+components/                 Dashboard + 9 full panels
+  overview/                 first screen: bib, nine blocks, simple charts
 lib/
   ingest-runtime.js         pure transforms shared by the API route and the CLI
   shared.jsx                contexts, hooks, formatters
-  theme.js                  palettes and per-type colors
+  overview.js, signals.js   numbers behind the first screen
   strava.js                 Strava API client
   session.js                iron-session wrapper
 scripts/ingest.mjs          offline: FIT/TCX/GPX → data/runs.json
 ```
 
-Five visual styles ship with it (editorial light and dark, telemetry, fieldbook, dataart). Every
-component reads CSS variables, so a palette is a set of tokens, not a rewrite. The time range and
-the Compact / Full toggle sit above the panels; style, units and temperature live behind the
-**View** button in the bottom right.
+Colors and type are CSS variables in `app/bib.css`. Units, time range, maximum heart rate and
+excluded runs live behind **Settings** at the top of the dashboard.
 
 For an architectural deep-dive, see [`CLAUDE.md`](./CLAUDE.md).
 
@@ -204,5 +200,4 @@ trademarks and are not covered by this license.
 ## Credits
 
 Built by [Nunzio Alexandro Letizia](https://letizia.tech). Powered by the
-[Strava API](https://developers.strava.com). Design originated as a handoff from Claude Design;
-data pipeline and Strava integration built on top.
+[Strava API](https://developers.strava.com).

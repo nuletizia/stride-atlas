@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import { useChartWidth } from '@/lib/useChartWidth';
 import {
   useData, useTweaks, useExclusions,
   fmtDistance, kmToDisplay, distUnit,
@@ -32,10 +33,10 @@ export default function SeasonArc() {
   }, [all]);
 
   const yearList = Object.keys(years).sort();
-  const W = 620;
-  const H = 140;
-  const LEFT = 30;
-  const RIGHT = 20;
+  const [boxRef, W] = useChartWidth();
+  const H = Math.round(Math.min(340, Math.max(220, W * 0.3)));
+  const LEFT = 0;
+  const RIGHT = 4;
   const PLOT_W = W - LEFT - RIGHT;
   const PLOT_H = H - 30;
 
@@ -50,7 +51,9 @@ export default function SeasonArc() {
   function makePath(y) {
     const dataY = years[y];
     const pts = [];
-    for (let w = 0; w < 53; w++) {
+    // The latest year stops at its last run instead of dropping to zero.
+    const end = y === yearList[yearList.length - 1] ? Math.max(...Object.keys(dataY).map(Number)) : 52;
+    for (let w = 0; w <= end; w++) {
       const x = LEFT + (w / 52) * PLOT_W;
       const d = dataY[w]?.distance || 0;
       const yv = PLOT_H - (d / maxDist) * PLOT_H + 10;
@@ -61,8 +64,7 @@ export default function SeasonArc() {
     return { path, area };
   }
 
-  const colors = { [yearList[0]]: 'var(--inkMuted)' };
-  colors[yearList[yearList.length - 1]] = 'var(--accent)';
+  const colorOf = (y) => (y === yearList[yearList.length - 1] ? 'var(--ink)' : 'var(--quiet)');
 
   const totals = yearList.map((y) => ({
     year: y,
@@ -76,47 +78,49 @@ export default function SeasonArc() {
     <div className="panel" style={{ padding: '20px 22px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14, gap: 24, flexWrap: 'wrap' }}>
         <div>
-          <div className="stat-label" style={{ marginBottom: 4 }}>Season Arc · Year over Year</div>
-          <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 420 }}>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Season Arc · Year over Year</div>
+          <div style={{ fontSize: 16, color: 'var(--inkSoft)', maxWidth: 420 }}>
             Weekly distance, each season stacked. Your future self is the one climbing higher.
           </div>
         </div>
         <div style={{ display: 'flex', gap: 18 }}>
           {totals.map((t) => (
             <div key={t.year} className="stat" style={{ alignItems: 'flex-start' }}>
-              <div className="stat-label" style={{ color: colors[t.year] }}>{t.year}</div>
-              <div className="stat-value" style={{ fontSize: 18 }}>{fmtDistance(t.distance, units, 0)}<span className="unit">{distUnit(units)}</span></div>
-              <div className="mono muted" style={{ fontSize: 10.5 }}>{t.runs} runs</div>
+              <div className="stat-label">{t.year}</div>
+              <div className="stat-value" style={{ fontSize: 20 }}>{fmtDistance(t.distance, units, 0)}<span className="unit">{distUnit(units)}</span></div>
+              <div className="mono muted" style={{ fontSize: 13 }}>{t.runs} runs</div>
             </div>
           ))}
         </div>
       </div>
 
+      <div ref={boxRef}>
       <svg viewBox={`0 0 ${W} ${H + 20}`} style={{ width: '100%', height: 'auto', display: 'block' }}>
         {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m, i) => {
           const x = LEFT + (i / 12) * PLOT_W;
           return (
             <g key={m}>
               <line x1={x} x2={x} y1={10} y2={PLOT_H + 10} stroke="var(--ruleSoft)" />
-              <text x={x + 3} y={H + 12} style={{ fontFamily: 'var(--mono)', fontSize: 9, fill: 'var(--inkMuted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>
-                {m.toUpperCase()}
-              </text>
+              {(W > 560 || i % 3 === 0) && <text x={x + 3} y={H + 12} style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}>
+                {m}
+              </text>}
             </g>
           );
         })}
 
         {yearList.map((y) => {
           const { path, area } = makePath(y);
-          const col = colors[y] || 'var(--inkSoft)';
+          const col = colorOf(y);
           const isLatest = y === yearList[yearList.length - 1];
           return (
             <g key={y}>
-              <path d={area} fill={col} opacity={isLatest ? 0.18 : 0.08} />
-              <path d={path} fill="none" stroke={col} strokeWidth={isLatest ? 1.8 : 1.2} opacity={isLatest ? 1 : 0.5} />
+              <path d={area} fill={col} opacity={isLatest ? 0.1 : 0.08} />
+              <path d={path} fill="none" stroke={col} strokeWidth={isLatest ? 2.5 : 1.8} strokeLinejoin="round" />
             </g>
           );
         })}
       </svg>
+      </div>
 
       {(() => {
         if (totals.length < 2) {

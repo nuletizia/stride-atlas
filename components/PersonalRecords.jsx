@@ -10,10 +10,9 @@ import {
 } from '@/lib/shared';
 
 // Window size in days; matches useFilteredRuns's mapping.
-const RANGE_DAYS = { '1m': 30, '3m': 92, '6m': 183, '1y': 365, 'all': 99999 };
+const RANGE_DAYS = { '3m': 92, '6m': 183, '1y': 365, 'all': 99999 };
 
 const RANGE_LABEL = {
-  '1m': 'last 1 month',
   '3m': 'last 3 months',
   '6m': 'last 6 months',
   '1y': 'last year',
@@ -107,16 +106,16 @@ export default function PersonalRecords() {
             borderLeft: `2px solid ${color}`,
           }}
         >
-          <span className="mono muted" style={{ fontSize: 11, width: 13, textAlign: 'right', flexShrink: 0 }}>{i + 1}</span>
+          <span className="mono muted" style={{ fontSize: 14, width: 13, textAlign: 'right', flexShrink: 0 }}>{i + 1}</span>
           <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 13.5, color: 'var(--ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ fontFamily: 'var(--serif)', fontSize: 16, color: 'var(--ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {fmtDate(r.date, { year: true })}
             </div>
-            <div className="mono muted" style={{ fontSize: 10, marginTop: 1 }}>
+            <div className="mono muted" style={{ fontSize: 13, marginTop: 1 }}>
               {meta[r.type].label} · {fmtDistance(r.distance, units, 1)} {distUnit(units)}
             </div>
           </div>
-          <span className="mono" style={{ fontSize: 12.5, fontWeight: 500, color: 'var(--ink)', flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
+          <span className="mono" style={{ fontSize: 14, fontWeight: 500, color: 'var(--ink)', flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
             {fmtRankValue(metric, r, units)}
           </span>
         </div>
@@ -127,7 +126,7 @@ export default function PersonalRecords() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap', marginBottom: 14 }}>
           <div>
             <div className="stat-label" style={{ marginBottom: 4 }}>{metric.pairLabel} Runs</div>
-            <div style={{ fontSize: 12.5, color: 'var(--inkSoft)', maxWidth: 420 }}>
+            <div style={{ fontSize: 14, color: 'var(--inkSoft)', maxWidth: 420 }}>
               Across all your runs, ranked all-time.
             </div>
           </div>
@@ -137,7 +136,7 @@ export default function PersonalRecords() {
                 key={m.id}
                 className={`chip ${rankBy === m.id ? 'active' : ''}`}
                 onClick={() => setRankBy(m.id)}
-                style={m.compound ? { borderLeft: '3px solid var(--accent)' } : undefined}
+                
               >
                 {m.label}
               </button>
@@ -146,12 +145,12 @@ export default function PersonalRecords() {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 18 }}>
           <div>
-            <div className="mono" style={{ fontSize: 9.5, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--positive)', marginBottom: 6 }}>△ {metric.topLabel}</div>
+            <div className="mono" style={{ fontSize: 13, color: 'var(--positive)', marginBottom: 6 }}>△ {metric.topLabel}</div>
             {best.map(row)}
           </div>
           {toughest.length > 0 && (
             <div>
-              <div className="mono" style={{ fontSize: 9.5, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--inkMuted)', marginBottom: 6 }}>▽ {metric.bottomLabel}</div>
+              <div className="mono" style={{ fontSize: 13, color: 'var(--inkMuted)', marginBottom: 6 }}>▽ {metric.bottomLabel}</div>
               {toughest.map(row)}
             </div>
           )}
@@ -167,8 +166,8 @@ export default function PersonalRecords() {
     return (
       <div className="panel" style={{ padding: '20px 22px' }}>
         <div style={{ marginBottom: 16 }}>
-          <div className="stat-label" style={{ marginBottom: 4 }}>Personal Records</div>
-          <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 640 }}>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Personal Records</div>
+          <div style={{ fontSize: 16, color: 'var(--inkSoft)', maxWidth: 640 }}>
             Rolling 1 km / 5 km / 10 km / HM / Marathon splits need your per-activity GPS stream
             (one extra API call per run). We only fetched summaries so far. Tap <b>Sync full history</b>
             to compute these in the background.
@@ -180,10 +179,10 @@ export default function PersonalRecords() {
               padding: 14, background: 'var(--bgSunken)',
               border: '1px dashed var(--rule)', borderRadius: 4, textAlign: 'center',
             }}>
-              <div style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 18, color: 'var(--inkMuted)' }}>
+              <div style={{ fontFamily: 'var(--serif)', fontSize: 20, color: 'var(--inkMuted)' }}>
                 {d.label}
               </div>
-              <div className="mono muted" style={{ fontSize: 10, marginTop: 6, letterSpacing: '.06em' }}>
+              <div className="mono muted" style={{ fontSize: 13, marginTop: 6 }}>
                 awaiting sync
               </div>
             </div>
@@ -271,8 +270,8 @@ export default function PersonalRecords() {
   return (
     <div className="panel" style={{ padding: '20px 22px' }}>
       <div style={{ marginBottom: 16 }}>
-        <div className="stat-label" style={{ marginBottom: 4 }}>Personal Records</div>
-        <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 640 }}>
+        <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Personal Records</div>
+        <div style={{ fontSize: 16, color: 'var(--inkSoft)', maxWidth: 640 }}>
           Your fastest rolling split at each classic distance, always <b>all-time</b> and unaffected by
           the time-range filter. The comparison line shows your best time{' '}
           {isAllTime
@@ -313,9 +312,9 @@ function DistancePR({ record, onHover, onFocus, hovered, isAllTime }) {
   if (!record.run) {
     return (
       <div style={{ padding: 14, background: 'var(--bgSunken)', border: '1px dashed var(--rule)', borderRadius: 4, textAlign: 'center' }}>
-        <div style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 18, color: 'var(--inkMuted)' }}>{record.label}</div>
-        <div className="mono muted" style={{ fontSize: 10, marginTop: 6 }}>Not yet covered</div>
-        <div className="mono muted" style={{ fontSize: 9, marginTop: 2, opacity: 0.7 }}>
+        <div style={{ fontFamily: 'var(--serif)', fontSize: 20, color: 'var(--inkMuted)' }}>{record.label}</div>
+        <div className="mono muted" style={{ fontSize: 13, marginTop: 6 }}>Not yet covered</div>
+        <div className="mono muted" style={{ fontSize: 13, marginTop: 2, opacity: 0.7 }}>
           no run ≥ {record.dist.toFixed(2)} km
         </div>
       </div>
@@ -334,18 +333,18 @@ function DistancePR({ record, onHover, onFocus, hovered, isAllTime }) {
   let compareBlock;
   if (record.bestBeforeCutoff && !isAllTime) {
     compareBlock = (
-      <div className="mono muted" style={{ fontSize: 10, marginTop: 4, fontStyle: 'italic' }}>
+      <div className="mono muted" style={{ fontSize: 13, marginTop: 4 }}>
         PR set before this window · no improvement since
       </div>
     );
   } else if (record.prevMin != null) {
     const improveSec = (record.prevMin - record.bestMin) * 60;
     compareBlock = (
-      <div className="mono" style={{ fontSize: 10, marginTop: 4, color: 'var(--inkMuted)', letterSpacing: '.02em' }}>
+      <div className="mono" style={{ fontSize: 13, marginTop: 4, color: 'var(--inkMuted)' }}>
         was <b style={{ color: 'var(--inkSoft)', fontWeight: 500 }}>{fmtDuration(record.prevMin)}</b>
         {' · '}{fmtDate(record.prevRun.date)}
         {improveSec > 0.5 && (
-          <span className="stat-delta up" style={{ marginLeft: 6, fontSize: 10, fontWeight: 500 }}>
+          <span className="stat-delta up" style={{ marginLeft: 6, fontSize: 13, fontWeight: 500 }}>
             −{improveSec.toFixed(0)}s
           </span>
         )}
@@ -353,7 +352,7 @@ function DistancePR({ record, onHover, onFocus, hovered, isAllTime }) {
     );
   } else {
     compareBlock = (
-      <div className="mono muted" style={{ fontSize: 10, marginTop: 4, fontStyle: 'italic' }}>
+      <div className="mono muted" style={{ fontSize: 13, marginTop: 4 }}>
         {isAllTime ? 'only covered in recent half' : 'first coverage in this window'}
       </div>
     );
@@ -376,21 +375,21 @@ function DistancePR({ record, onHover, onFocus, hovered, isAllTime }) {
         cursor: 'pointer',
       }}
     >
-      <div className="mono" style={{ fontSize: 10, color: 'var(--inkMuted)', letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 4 }}>
+      <div className="mono" style={{ fontSize: 13, color: 'var(--inkMuted)', marginBottom: 4 }}>
         {record.label}
       </div>
-      <div style={{ fontFamily: 'var(--sans)', fontSize: 26, fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1, fontVariantNumeric: 'tabular-nums', color: 'var(--ink)' }}>
+      <div style={{ fontFamily: 'var(--sans)', fontSize: 25, fontWeight: 800, lineHeight: 1, fontVariantNumeric: 'tabular-nums', color: 'var(--ink)' }}>
         {fmtDuration(record.bestMin)}
       </div>
-      <div className="mono muted" style={{ fontSize: 10.5, marginTop: 4 }}>
+      <div className="mono muted" style={{ fontSize: 13, marginTop: 4 }}>
         {fmtPaceUnit(prPace, units)}{paceUnit(units)}
       </div>
       <div style={{ borderTop: '1px dashed var(--ruleSoft)', marginTop: 8, paddingTop: 6 }}>
-        <div className="mono" style={{ fontSize: 9.5, color: 'var(--inkMuted)', letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 2 }}>Set on</div>
-        <div style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 13 }}>
+        <div className="mono" style={{ fontSize: 13, color: 'var(--inkMuted)', marginBottom: 2 }}>Set on</div>
+        <div style={{ fontFamily: 'var(--serif)', fontSize: 16 }}>
           {fmtDate(r.date, { year: true })}
         </div>
-        <div className="mono muted" style={{ fontSize: 10, marginTop: 1 }}>
+        <div className="mono muted" style={{ fontSize: 13, marginTop: 1 }}>
           {meta[r.type].label}{r.note ? ` · ${r.note}` : ''}
         </div>
         {compareBlock}
@@ -439,7 +438,7 @@ function RankStrip({ metric, sorted, allRuns, units, meta }) {
     return (
       <>
         <span className="t-title">{fmtDate(r.date, { year: true })}</span>
-        <div style={{ opacity: .7, fontSize: 10.5, fontFamily: 'var(--mono)', textTransform: 'uppercase', marginBottom: 6 }}>
+        <div style={{ opacity: .7, fontSize: 13, fontFamily: 'var(--mono)', marginBottom: 6 }}>
           {meta[r.type].label} · {fmtDistance(r.distance, units, 1)} {distUnit(units)}
         </div>
         <div className="t-row"><span>{metric.label}</span><span>{fmtRankValue(metric, r, units)}</span></div>
@@ -447,7 +446,7 @@ function RankStrip({ metric, sorted, allRuns, units, meta }) {
       </>
     );
   };
-  const capStyle = { fontFamily: 'var(--mono)', fontSize: 9.5, color: 'var(--inkMuted)', letterSpacing: '.08em', textTransform: 'uppercase' };
+  const capStyle = { fontFamily: 'var(--mono)', fontSize: 13, color: 'var(--inkMuted)' };
 
   return (
     <div style={{ marginTop: 16 }}>

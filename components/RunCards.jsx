@@ -324,7 +324,7 @@ export default function RunCards() {
 
   // Mirror the expanded card into LinkContext so cross-panel views (Trend
   // Ribbons + the two scatters) can ring the matching dot. The "default
-  // = latest run" fallback lives in Dashboard so it works in compact
+  // = latest run" fallback lives in Dashboard so it works in every
   // view too (where RunCards isn't mounted); here we only own the
   // user's explicit override.
   useEffect(() => {
@@ -333,33 +333,33 @@ export default function RunCards() {
   }, [expandedId, setUserSelectedRunId]);
 
   const types = ['all', 'easy', 'tempo', 'intervals', 'recovery', 'long', 'race'];
-  const minCol = density === 'compact' ? 150 : 220;
+  const minCol = density === 'compact' ? 160 : 220;
 
   return (
     <div className="panel" ref={panelRef} style={{ padding: '20px 22px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14, gap: 24, flexWrap: 'wrap' }}>
         <div>
-          <div className="stat-label" style={{ marginBottom: 4 }}>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>
             Run Cards
-            <span className="num muted" style={{ marginLeft: 8, fontSize: 10, letterSpacing: 0, textTransform: 'none' }}>
+            <span className="num muted" style={{ marginLeft: 8, fontSize: 13 }}>
               {`${filtered.length} run${filtered.length === 1 ? '' : 's'}`}
             </span>
           </div>
-          <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 620 }}>
+          <div style={{ fontSize: 16, color: 'var(--inkSoft)', maxWidth: 620 }}>
             Every run as a card. Click one to expand and see it compared against a cohort of <b>similar</b> runs.
             Click any dot in <i>Aerobic Efficiency</i> or <i>Aerobic Durability</i> to jump straight to that run here.
-            Open <b>⚙</b> to change what counts as &ldquo;similar&rdquo;, how ranks are computed, and card density.
+            Open <b>⚙</b>{' '}to change what counts as &ldquo;similar&rdquo;, how ranks are computed, and card density.
           </div>
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span className="mono muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '.1em' }}>Show</span>
+          <span className="mono muted" style={{ fontSize: 13 }}>Show</span>
           <div className="chip-row">
             {types.map((t) => (
               <button
                 key={t}
                 className={`chip ${typeFilter === t ? 'active' : ''}`}
                 onClick={() => setTypeFilter(t)}
-                style={t !== 'all' && typeFilter !== t ? { borderLeft: `3px solid var(--type-${t})` } : {}}
+               
               >
                 {t === 'all' ? 'All' : meta[t].label}
                 <span className="num muted" style={{ marginLeft: 6, opacity: 0.7 }}>
@@ -373,7 +373,7 @@ export default function RunCards() {
             onClick={() => setSettingsOpen(!settingsOpen)}
             title="Sort, ranking, density, similarity"
             aria-label="Toggle settings"
-            style={{ padding: '5px 9px', fontSize: 12 }}
+            style={{ padding: '5px 9px', fontSize: 14 }}
           >⚙</button>
         </div>
       </div>
@@ -385,7 +385,7 @@ export default function RunCards() {
           display: 'flex', gap: 22, flexWrap: 'wrap', alignItems: 'flex-start',
         }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxWidth: 220 }}>
-            <span className="mono muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '.1em' }}>Sort</span>
+            <span className="mono muted" style={{ fontSize: 13 }}>Sort</span>
             <div className="chip-row">
               {[
                 { id: 'newest', label: 'Newest' },
@@ -397,13 +397,13 @@ export default function RunCards() {
                 </button>
               ))}
             </div>
-            <span style={{ fontSize: 11, color: 'var(--inkMuted)', lineHeight: 1.4 }}>
+            <span style={{ fontSize: 14, color: 'var(--inkMuted)', lineHeight: 1.4 }}>
               Order of cards in the grid.
             </span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxWidth: 260 }}>
-            <span className="mono muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '.1em' }}>Rank by</span>
+            <span className="mono muted" style={{ fontSize: 13 }}>Rank by</span>
             <div className="chip-row">
               <button
                 className={`chip ${effectiveRankBy === 'pace' ? 'active' : ''}`}
@@ -421,35 +421,32 @@ export default function RunCards() {
                 onClick={() => hrAvailable && setRankBy('efficiency')}
                 disabled={!hrAvailable}
                 title={hrAvailable ? 'Speed (m/min) ÷ avg HR; higher = more efficient' : 'Too few runs with HR data'}
-                style={{
-                  borderLeft: '3px solid var(--accent)',
-                  ...(hrAvailable ? {} : { opacity: 0.4, cursor: 'not-allowed' }),
-                }}
+                style={!hrAvailable ? { opacity: 0.4, cursor: 'not-allowed' } : undefined}
               >Efficiency</button>
             </div>
-            <span style={{ fontSize: 11, color: 'var(--inkMuted)', lineHeight: 1.4 }}>
+            <span style={{ fontSize: 14, color: 'var(--inkMuted)', lineHeight: 1.4 }}>
               What each card&rsquo;s rank number means. <b>Pace</b> = fastest first. <b>HR</b> = lowest avg HR first (useful for aerobic base). <b>Efficiency</b> = highest speed-per-bpm first.
             </span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxWidth: 180 }}>
-            <span className="mono muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '.1em' }}>Density</span>
+            <span className="mono muted" style={{ fontSize: 13 }}>Density</span>
             <div className="seg" style={{ height: 26 }}>
               <button className={density === 'compact' ? 'on' : ''} onClick={() => setDensity('compact')} style={{ padding: '4px 8px' }}>Dense</button>
               <button className={density === 'roomy' ? 'on' : ''} onClick={() => setDensity('roomy')} style={{ padding: '4px 8px' }}>Roomy</button>
             </div>
-            <span style={{ fontSize: 11, color: 'var(--inkMuted)', lineHeight: 1.4 }}>
+            <span style={{ fontSize: 14, color: 'var(--inkMuted)', lineHeight: 1.4 }}>
               Card size. <b>Dense</b> fits more per row.
             </span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 240, maxWidth: 300 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-              <span className="mono muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '.1em' }}>
+              <span className="mono muted" style={{ fontSize: 13 }}>
                 Similar · {similarityMode === 'route' ? 'same route' : 'same type'}
               </span>
               {similarityMode !== 'route' && (
-                <span className="mono" style={{ fontSize: 10.5, color: 'var(--ink)', fontWeight: 500 }}>
+                <span className="mono" style={{ fontSize: 13, color: 'var(--ink)', fontWeight: 500 }}>
                   {distTol === 0 ? 'exact dist.' : distTol >= 100 ? 'any dist.' : `±${distTol}% dist.`}
                 </span>
               )}
@@ -469,7 +466,7 @@ export default function RunCards() {
               <button className={`chip ${similarityMode === 'type_distance' ? 'active' : ''}`} onClick={() => setSimilarityMode('type_distance')}>Type</button>
               <button className={`chip ${similarityMode === 'route' ? 'active' : ''}`} onClick={() => setSimilarityMode('route')}>Same route</button>
             </div>
-            <span style={{ fontSize: 11, color: 'var(--inkMuted)', lineHeight: 1.4 }}>
+            <span style={{ fontSize: 14, color: 'var(--inkMuted)', lineHeight: 1.4 }}>
               Which runs count as peers on each card. <b>Type</b> picks same-workout peers within {distTol === 0 ? 'exactly the same distance' : distTol >= 100 ? 'any distance' : <>±{distTol}% of this run&rsquo;s distance</>}; tighter means a more direct comparison, looser means more peers. <b>Same route</b> restricts to identical routes.
             </span>
           </div>
@@ -482,9 +479,9 @@ export default function RunCards() {
               background: 'var(--bgSunken)', border: '1px solid var(--rule)', borderRadius: 4,
               display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12,
             }}>
-              <div style={{ fontSize: 12.5 }}>
-                <span className="mono muted" style={{ fontSize: 10, letterSpacing: '.1em', textTransform: 'uppercase' }}>Pinned · </span>
-                <span style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 15 }}>
+              <div style={{ fontSize: 14 }}>
+                <span className="mono muted" style={{ fontSize: 13 }}>Pinned · </span>
+                <span style={{ fontFamily: 'var(--serif)', fontSize: 16 }}>
                   {fmtDate(focusRun.date, { year: true })} · {meta[focusRun.type].label} · {fmtDistance(focusRun.distance, units, 1)} {distUnit(units)}
                 </span>
                 <span className="muted">, lighting up {focusRun.peerCount} similar run{focusRun.peerCount === 1 ? '' : 's'}</span>
@@ -552,7 +549,7 @@ export default function RunCards() {
           {filtered.length > BATCH && (
             <div
               ref={sentinelRef}
-              style={{ padding: '12px 0 2px', textAlign: 'center', fontFamily: 'var(--mono)', fontSize: 10.5, color: 'var(--inkMuted)' }}
+              style={{ padding: '12px 0 2px', textAlign: 'center', fontFamily: 'var(--mono)', fontSize: 13, color: 'var(--inkMuted)' }}
             >
               {hasMore ? `Showing ${shownCount} of ${filtered.length} · scroll for more` : `All ${filtered.length} runs`}
             </div>
@@ -560,7 +557,7 @@ export default function RunCards() {
           </div>
 
           {filtered.length === 0 && (
-            <div style={{ padding: 40, textAlign: 'center', color: 'var(--inkMuted)', fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 18 }}>
+            <div style={{ padding: 40, textAlign: 'center', color: 'var(--inkMuted)', fontFamily: 'var(--serif)', fontSize: 20 }}>
               No runs match these filters.
             </div>
           )}
@@ -574,9 +571,9 @@ function OutsideBadge() {
     <span
       title="This run is before the selected range. It is compared with similar runs inside the range."
       style={{
-        fontFamily: 'var(--mono)', fontSize: 8.5, letterSpacing: '.08em', textTransform: 'uppercase',
+        fontFamily: 'var(--mono)', fontSize: 13,
         border: '1px solid var(--accent)', color: 'var(--accent)', borderRadius: 2,
-        padding: '0 4px', marginLeft: 6, whiteSpace: 'nowrap', fontStyle: 'normal',
+        padding: '0 4px', marginLeft: 6, whiteSpace: 'nowrap',
       }}
     >
       Before selected range
@@ -657,7 +654,7 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
 
   const cardStyle = {
     position: 'relative',
-    background: 'var(--bg)',
+    background: 'var(--bgRaised)',
     borderTop: `1px solid ${isFocus ? 'var(--ink)' : isPeer ? color : 'var(--rule)'}`,
     borderRight: `1px solid ${isFocus ? 'var(--ink)' : isPeer ? color : 'var(--rule)'}`,
     borderBottom: `1px solid ${isFocus ? 'var(--ink)' : isPeer ? color : 'var(--rule)'}`,
@@ -688,55 +685,53 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
     return (
       <div id={`run-card-${run.id}`} data-run-card-id={run.id} className={flashing ? 'run-card-flash' : undefined} onMouseEnter={onHoverIn} onMouseLeave={onHoverOut} onClick={onClick} style={cardStyle}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 2 }}>
-          <span className="mono" style={{ fontSize: 9.5, color: 'var(--inkMuted)', letterSpacing: '.08em', textTransform: 'uppercase' }}>
+          <span className="mono" style={{ fontSize: 13, color: 'var(--inkMuted)' }}>
             {new Date(run.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: outside ? '2-digit' : undefined })}
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            <span style={{ fontFamily: 'var(--sans)', fontSize: 10.5, color: 'var(--inkSoft)', fontWeight: 500 }}>
+            <span style={{ fontFamily: 'var(--sans)', fontSize: 13, color: 'var(--inkSoft)', fontWeight: 500 }}>
               {meta[run.type].label}
             </span>
             <ExcludeToggle excluded={excluded} onToggle={onToggleExclude} size={11} />
           </span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4, gap: 8 }}>
-          <span className="num" style={{ fontSize: 17, fontWeight: 500, letterSpacing: '-0.01em' }}>
-            {fmtDistance(run.distance, units, 1)}<span className="mono muted" style={{ fontSize: 9.5, marginLeft: 1, fontWeight: 400 }}>{distUnit(units)}</span>
+          <span className="num" style={{ fontSize: 20, fontWeight: 800 }}>
+            {fmtDistance(run.distance, units, 1)}<span className="mono muted" style={{ fontSize: 13, marginLeft: 1, fontWeight: 400 }}>{distUnit(units)}</span>
           </span>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 1, lineHeight: 1.1 }}>
-            <span className="num" style={{ fontSize: 13, color: 'var(--inkSoft)', fontWeight: 500 }}>
-              {fmtPaceUnit(run.pace, units)}<span className="mono muted" style={{ fontSize: 9, marginLeft: 1, fontWeight: 400 }}>{paceUnit(units)}</span>
+            <span className="num" style={{ fontSize: 16, color: 'var(--inkSoft)', fontWeight: 500 }}>
+              {fmtPaceUnit(run.pace, units)}<span className="mono muted" style={{ fontSize: 13, marginLeft: 1, fontWeight: 400 }}>{paceUnit(units)}</span>
             </span>
             <span
               className="num"
               style={{
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: 500,
                 color: hasValidHr(run) ? 'var(--inkSoft)' : 'var(--inkMuted)',
-                fontStyle: hasValidHr(run) ? 'normal' : 'italic',
               }}
             >
-              {hasValidHr(run) ? run.hr : '—'}<span className="mono muted" style={{ fontSize: 9, marginLeft: 1, fontWeight: 400 }}>bpm</span>
+              {hasValidHr(run) ? run.hr : '—'}<span className="mono muted" style={{ fontSize: 13, marginLeft: 1, fontWeight: 400 }}>bpm</span>
             </span>
             <span
               className="num"
               title="Efficiency: speed (m/min) ÷ avg HR · higher is better"
               style={{
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: 500,
                 color: run.ef != null ? 'var(--inkSoft)' : 'var(--inkMuted)',
-                fontStyle: run.ef != null ? 'normal' : 'italic',
               }}
             >
-              {run.ef != null ? run.ef.toFixed(2) : '—'}<span className="mono muted" style={{ fontSize: 9, marginLeft: 2, fontWeight: 400 }}>EF</span>
+              {run.ef != null ? run.ef.toFixed(2) : '—'}<span className="mono muted" style={{ fontSize: 13, marginLeft: 2, fontWeight: 400 }}>EF</span>
             </span>
           </div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-          <span className="mono" style={{ fontSize: 9, color: 'var(--inkMuted)', letterSpacing: '.06em' }} title={`Rank across all runs of this type · ${isHrMode ? 'HR' : isEfMode ? 'efficiency' : 'pace'}`}>
+          <span className="mono" style={{ fontSize: 13, color: 'var(--inkMuted)' }} title={`Rank across all runs of this type · ${isHrMode ? 'HR' : isEfMode ? 'efficiency' : 'pace'}`}>
             {typeRankText || '—'}
           </span>
-          {hasPeers ? <MiniPeerBar run={run} color={color} rankBy={rankBy} /> : <span className="mono muted" style={{ fontSize: 9, fontStyle: 'italic' }}>no peers</span>}
-          <span className={`stat-delta num ${better ? 'up' : 'down'}`} style={{ fontSize: 10, fontWeight: 500, whiteSpace: 'nowrap' }}>
+          {hasPeers ? <MiniPeerBar run={run} color={color} rankBy={rankBy} /> : <span className="mono muted" style={{ fontSize: 13 }}>no peers</span>}
+          <span className={`stat-delta num ${better ? 'up' : 'down'}`} style={{ fontSize: 13, fontWeight: 500, whiteSpace: 'nowrap' }}>
             {hasPeers && hasDelta ? `${sign}${m.fmtDeltaShort(delta)}` : ''}
           </span>
         </div>
@@ -746,14 +741,14 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
 
   return (
     <div id={`run-card-${run.id}`} data-run-card-id={run.id} className={flashing ? 'run-card-flash' : undefined} onMouseEnter={onHoverIn} onMouseLeave={onHoverOut} onClick={onClick} style={cardStyle}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8, flexWrap: expanded ? 'wrap' : 'nowrap' }}>
         <div>
-          <div className="mono" style={{ fontSize: 10, color: 'var(--inkMuted)', letterSpacing: '.1em', textTransform: 'uppercase' }}>
+          <div className="mono" style={{ fontSize: 13, color: 'var(--inkMuted)' }}>
             {new Date(run.date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: expanded ? 'numeric' : undefined })}
             {outside && <OutsideBadge />}
           </div>
-          <div style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 16, marginTop: 1 }}>
-            {meta[run.type].label} · <span style={{ fontStyle: 'normal', fontFamily: 'var(--sans)', fontSize: 13 }}>{run.routeName}</span>
+          <div style={{ fontFamily: 'var(--serif)', fontSize: 20, fontWeight: 800, marginTop: 1 }}>
+            {meta[run.type].label} · <span style={{ fontFamily: 'var(--sans)', fontSize: 16, fontWeight: 400 }}>{run.routeName}</span>
           </div>
         </div>
         <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexShrink: 0 }}>
@@ -769,13 +764,13 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
       </div>
 
       {expanded && run.note && (
-        <div style={{ marginBottom: 8, fontSize: 12.5, color: 'var(--inkSoft)', fontStyle: 'italic', fontFamily: 'var(--serif)' }}>
+        <div style={{ marginBottom: 8, fontSize: 14, color: 'var(--inkSoft)', fontFamily: 'var(--serif)' }}>
           &ldquo;{run.note}&rdquo;
         </div>
       )}
 
       {expanded && (run.stravaId || run.device) && (
-        <div style={{ display: 'flex', gap: 12, alignItems: 'baseline', flexWrap: 'wrap', marginBottom: 8, fontSize: 11.5 }}>
+        <div style={{ display: 'flex', gap: 12, alignItems: 'baseline', flexWrap: 'wrap', marginBottom: 8, fontSize: 14 }}>
           {run.stravaId && (
             <a
               className="view-on-strava"
@@ -788,7 +783,7 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
           {/* Garmin requires "Garmin [model]" attribution next to its data;
               Strava's device_name already reads that way. */}
           {run.device && (
-            <span className="mono" style={{ color: 'var(--inkMuted)', fontSize: 10.5 }}>
+            <span className="mono" style={{ color: 'var(--inkMuted)', fontSize: 13 }}>
               Recorded with {run.device}
             </span>
           )}
@@ -877,21 +872,21 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
       {hasPeers && run.rank != null ? (
         <div style={{ borderTop: '1px dashed var(--ruleSoft)', paddingTop: 10 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
-            <span className="mono" style={{ fontSize: 10, color: 'var(--inkMuted)', letterSpacing: '.08em', textTransform: 'uppercase' }}>
+            <span className="mono" style={{ fontSize: 13, color: 'var(--inkMuted)' }}>
               vs {run.peerCount} {isHrMode ? 'HR peers' : isEfMode ? 'EF peers' : 'similar'} · {ordinal(run.rank)} of {run.rankTotal}
               {typeRankText && (
                 <span style={{ marginLeft: 8, opacity: 0.75 }}>· {typeRankText}</span>
               )}
             </span>
             {hasDelta && (
-              <span className={`stat-delta num ${better ? 'up' : 'down'}`} style={{ fontSize: 12, fontWeight: 500 }}>
+              <span className={`stat-delta num ${better ? 'up' : 'down'}`} style={{ fontSize: 14, fontWeight: 500 }}>
                 {sign}{m.fmtDeltaLong(delta)}
               </span>
             )}
           </div>
           <PeerDistribution run={run} color={color} showAxis={expanded} rankBy={rankBy} units={units} />
           {expanded && (
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, fontFamily: 'var(--mono)', fontSize: 10.5, color: 'var(--inkSoft)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, fontFamily: 'var(--mono)', fontSize: 13, color: 'var(--inkSoft)' }}>
               <span>Peer best: <b style={{ color: 'var(--ink)' }}>{m.fmt(m.best)}{isHrMode ? ' bpm' : ''}</b></span>
               <span>Peer avg: <b style={{ color: 'var(--ink)' }}>{m.fmt(m.avg)}{isHrMode ? ' bpm' : ''}</b></span>
               <span>This run: <b style={{ color: 'var(--ink)' }}>{m.fmt(m.self)}{isHrMode ? ' bpm' : ''}</b></span>
@@ -899,7 +894,7 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
           )}
         </div>
       ) : (
-        <div className="mono muted" style={{ fontSize: 10.5, fontStyle: 'italic', textAlign: 'center', padding: '6px 0', borderTop: '1px dashed var(--ruleSoft)', marginTop: 4 }}>
+        <div className="mono muted" style={{ fontSize: 13, textAlign: 'center', padding: '6px 0', borderTop: '1px dashed var(--ruleSoft)', marginTop: 4 }}>
           {(isHrMode || isEfMode) && hasPeers
             ? `No HR data for this run; can’t rank by ${isEfMode ? 'efficiency' : 'heart rate'}`
             : 'First of its kind. No similar runs yet'}
@@ -910,7 +905,7 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
         <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px dashed var(--ruleSoft)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, gap: 10, flexWrap: 'wrap' }}>
             <div className="mono" style={{
-              fontSize: 10, color: 'var(--inkMuted)', letterSpacing: '.08em', textTransform: 'uppercase',
+              fontSize: 13, color: 'var(--inkMuted)',
               flex: '1 1 auto', minWidth: 0, overflowWrap: 'anywhere', lineHeight: 1.5,
             }}>
               {outside ? 'Similar runs in the selected range' : 'Recent similar runs'}{peerView === 'grid' ? ` · sorted by ${isHrMode ? 'lowest avg HR' : isEfMode ? 'highest efficiency' : 'fastest pace'}` : ' · HR × pace'}
@@ -923,12 +918,12 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
               <button
                 className={peerView === 'grid' ? 'on' : ''}
                 onClick={(e) => { e.stopPropagation(); setPeerView('grid'); }}
-                style={{ padding: '3px 8px', fontSize: 10.5 }}
+                style={{ padding: '3px 8px', fontSize: 13 }}
               >Grid</button>
               <button
                 className={peerView === 'scatter' ? 'on' : ''}
                 onClick={(e) => { e.stopPropagation(); setPeerView('scatter'); }}
-                style={{ padding: '3px 8px', fontSize: 10.5 }}
+                style={{ padding: '3px 8px', fontSize: 13 }}
               >Scatter</button>
             </div>
           </div>
@@ -940,7 +935,7 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
               units={units}
             />
           ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(64px, 1fr))', gap: 6 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(118px, 1fr))', gap: 6 }}>
             {(() => {
               // Sort by active metric. HR and EF modes float HR-less peers
               // to the bottom (they can't be ranked on those metrics).
@@ -985,19 +980,19 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
                     title={clickable ? 'Jump to this run' : undefined}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                      <span className="mono" style={{ fontSize: 9, color: 'var(--inkMuted)', letterSpacing: '.06em' }}>
+                      <span className="mono" style={{ fontSize: 13, color: 'var(--inkMuted)' }}>
                         {i + 1}. {fmtDate(p.date, { year: true })}
                       </span>
                       {clickable && (
-                        <span className="mono" style={{ fontSize: 9, color: 'var(--inkMuted)', opacity: 0.6 }}>↗</span>
+                        <span className="mono" style={{ fontSize: 13, color: 'var(--inkMuted)', opacity: 0.6 }}>↗</span>
                       )}
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 2 }}>
-                      <span className="num" style={{ fontSize: 11.5, fontWeight: 500 }}>{fmtDistance(p.distance, units, 1)}{distUnit(units)}</span>
-                      <span className="num" style={{ fontSize: 11.5, color: pFaster ? 'var(--positive)' : 'var(--accent)' }}>{fmtPaceUnit(p.pace, units)}</span>
+                      <span className="num" style={{ fontSize: 14, fontWeight: 500 }}>{fmtDistance(p.distance, units, 1)}{distUnit(units)}</span>
+                      <span className="num" style={{ fontSize: 14, color: pFaster ? 'var(--positive)' : 'var(--accent)' }}>{fmtPaceUnit(p.pace, units)}</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 2 }}>
-                      <span className="mono" style={{ fontSize: 10, color: hasValidHr(p) ? (pLowerHr ? 'var(--positive)' : 'var(--inkSoft)') : 'var(--inkMuted)', fontStyle: hasValidHr(p) ? 'normal' : 'italic' }}>
+                      <span className="mono" style={{ fontSize: 13, color: hasValidHr(p) ? (pLowerHr ? 'var(--positive)' : 'var(--inkSoft)') : 'var(--inkMuted)' }}>
                         HR {hasValidHr(p) ? `${p.hr} bpm` : '—'}
                       </span>
                     </div>
@@ -1006,9 +1001,8 @@ function RunCard({ run, density, isFocus, isPeer, dim, excluded, expanded, pinne
                         className="mono"
                         title="Efficiency: speed (m/min) ÷ avg HR · higher is better"
                         style={{
-                          fontSize: 10,
+                          fontSize: 13,
                           color: pEf != null ? (pHigherEf ? 'var(--positive)' : 'var(--inkSoft)') : 'var(--inkMuted)',
-                          fontStyle: pEf != null ? 'normal' : 'italic',
                         }}
                       >
                         EF {pEf != null ? pEf.toFixed(2) : '—'}
@@ -1049,7 +1043,7 @@ function axisFor(run, rankBy) {
 function MiniPeerBar({ run, color, rankBy }) {
   const { isHr, isEf, peers, self, avg, values } = axisFor(run, rankBy);
   if (!peers.length || self == null || avg == null) {
-    return <div className="mono muted" style={{ fontSize: 9, fontStyle: 'italic', flex: 1, textAlign: 'center' }}>{isEf ? 'no EF peers' : 'no HR peers'}</div>;
+    return <div className="mono muted" style={{ fontSize: 13, flex: 1, textAlign: 'center' }}>{isEf ? 'no EF peers' : 'no HR peers'}</div>;
   }
   const all = [...values, self];
   const lo = Math.min(...all);
@@ -1109,7 +1103,7 @@ function PeerDistribution({ run, color, showAxis, rankBy, units = 'km' }) {
         <span style={{ position: 'absolute', left: `${selfX}%`, top: 1, width: 2, height: 16, marginLeft: -1, background: 'var(--ink)' }} />
       </div>
       {showAxis && (
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--inkMuted)', marginTop: 2 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--mono)', fontSize: 13, color: 'var(--inkMuted)', marginTop: 2 }}>
           <span>{leftLabel}</span>
           <span>{rightLabel}</span>
         </div>
@@ -1159,7 +1153,7 @@ function PeerScatter({ run, color, onPeerClick, units = 'km' }) {
   if (!selfHasHr || hrPeers.length === 0) {
     return (
       <div className="mono muted" style={{
-        fontSize: 11, fontStyle: 'italic', textAlign: 'center',
+        fontSize: 14, textAlign: 'center',
         padding: '24px 12px',
         background: 'var(--bgSunken)', borderRadius: 3,
       }}>
@@ -1217,13 +1211,13 @@ function PeerScatter({ run, color, onPeerClick, units = 'km' }) {
               stroke="var(--ruleSoft)" strokeWidth={1}
               strokeDasharray={i === 0 || i === hrTicks.length - 1 ? '0' : '2 3'}
             />
-            <text x={xFor(hr)} y={H - M.b + 13} textAnchor="middle" style={{ fontFamily: 'var(--mono)', fontSize: 9, fill: 'var(--inkMuted)' }}>{hr}</text>
+            <text x={xFor(hr)} y={H - M.b + 13} textAnchor="middle" style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}>{hr}</text>
           </g>
         ))}
         {paceTicks.map((p) => (
           <g key={`p-${p}`}>
             <line x1={M.l} x2={W - M.r} y1={yFor(p)} y2={yFor(p)} stroke="var(--ruleSoft)" strokeWidth={1} />
-            <text x={M.l - 6} y={yFor(p) + 3} textAnchor="end" style={{ fontFamily: 'var(--mono)', fontSize: 9, fill: 'var(--inkMuted)' }}>{fmtPace(paceToDisplay(p, units))}</text>
+            <text x={M.l - 6} y={yFor(p) + 3} textAnchor="end" style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}>{fmtPace(paceToDisplay(p, units))}</text>
           </g>
         ))}
 
@@ -1232,12 +1226,12 @@ function PeerScatter({ run, color, onPeerClick, units = 'km' }) {
           x={M.l - 30} y={M.t + plotH / 2}
           textAnchor="middle"
           transform={`rotate(-90 ${M.l - 30} ${M.t + plotH / 2})`}
-          style={{ fontFamily: 'var(--mono)', fontSize: 9, fill: 'var(--inkSoft)', letterSpacing: '.08em', textTransform: 'uppercase' }}
+          style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkSoft)' }}
         >Pace · faster ↑</text>
         <text
           x={M.l + plotW / 2} y={H - 4}
           textAnchor="middle"
-          style={{ fontFamily: 'var(--mono)', fontSize: 9, fill: 'var(--inkSoft)', letterSpacing: '.08em', textTransform: 'uppercase' }}
+          style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkSoft)' }}
         >HR (bpm)</text>
 
         {/* Improving arrow (up-left: faster pace + lower HR) */}
@@ -1254,7 +1248,7 @@ function PeerScatter({ run, color, onPeerClick, units = 'km' }) {
             strokeDasharray="2 3"
             markerEnd={`url(#ps-arrow-${run.id})`}
           />
-          <text x={M.l + 30} y={M.t + 22} style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 10, fill: 'var(--inkSoft)' }}>improving</text>
+          <text x={M.l + 30} y={M.t + 22} style={{ fontFamily: 'var(--serif)', fontSize: 13, fill: 'var(--inkSoft)' }}>improving</text>
         </g>
 
         {/* Peer dots — wrapped with an invisible larger hit circle so they're
@@ -1292,7 +1286,7 @@ function PeerScatter({ run, color, onPeerClick, units = 'km' }) {
 
       <div style={{
         display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-        marginTop: 6, fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--inkMuted)',
+        marginTop: 6, fontFamily: 'var(--mono)', fontSize: 13, color: 'var(--inkMuted)',
       }}>
         <span>
           <span style={{
@@ -1310,7 +1304,7 @@ function PeerScatter({ run, color, onPeerClick, units = 'km' }) {
           </span>
         </span>
         {hiddenCount > 0 && (
-          <span style={{ fontStyle: 'italic', color: 'var(--inkMuted)' }}>
+          <span style={{ color: 'var(--inkMuted)' }}>
             {hiddenCount} peer{hiddenCount === 1 ? '' : 's'} hidden · no HR
           </span>
         )}
@@ -1322,10 +1316,10 @@ function PeerScatter({ run, color, onPeerClick, units = 'km' }) {
 function CardStat({ label, value, unit, title }) {
   return (
     <div title={title}>
-      <div className="mono" style={{ fontSize: 9, color: 'var(--inkMuted)', letterSpacing: '.1em', textTransform: 'uppercase' }}>{label}</div>
-      <div className="num" style={{ fontSize: 15, fontWeight: 500, letterSpacing: '-0.01em', lineHeight: 1.15 }}>
+      <div className="mono" style={{ fontSize: 13, color: 'var(--inkMuted)' }}>{label}</div>
+      <div className="num" style={{ fontSize: 16, fontWeight: 500, lineHeight: 1.15 }}>
         {value}
-        {unit && <span className="mono muted" style={{ fontSize: 9.5, marginLeft: 2, fontWeight: 400 }}>{unit}</span>}
+        {unit && <span className="mono muted" style={{ fontSize: 13, marginLeft: 2, fontWeight: 400 }}>{unit}</span>}
       </div>
     </div>
   );

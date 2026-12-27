@@ -7,10 +7,9 @@
 export default function ComparisonLegend({ trend, caption, indent = 0 }) {
   const row = {
     display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap',
-    fontSize: 10.5, color: 'var(--inkMuted)', fontFamily: 'var(--mono)',
-    textTransform: 'uppercase', letterSpacing: '.08em',
+    fontSize: 13, color: 'var(--inkMuted)', fontFamily: 'var(--mono)',
   };
-  const detail = { textTransform: 'none', letterSpacing: 0 };
+  const detail = { };
   return (
     <div style={{ marginTop: 8, paddingLeft: indent, display: 'flex', flexDirection: 'column', gap: 6 }}>
       <div style={row}>
@@ -26,7 +25,7 @@ export default function ComparisonLegend({ trend, caption, indent = 0 }) {
         </span>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <svg width={18} height={12} style={{ display: 'block' }}>
-            <rect x={1} y={1} width={16} height={10} rx={5} fill="var(--accent)" fillOpacity={0.18} stroke="var(--accent)" strokeWidth={1.4} />
+            <rect x={1} y={1} width={16} height={10} rx={5} fill="var(--ink)" fillOpacity={0.12} stroke="var(--ink)" strokeWidth={1.4} />
           </svg>
           recent {trend && (
             <span style={{ ...detail, color: 'var(--ink)' }}>
@@ -43,7 +42,7 @@ export default function ComparisonLegend({ trend, caption, indent = 0 }) {
         </span>
       </div>
       {caption && (
-        <div style={{ ...detail, fontSize: 10.5, color: 'var(--inkMuted)', fontFamily: 'var(--mono)' }}>
+        <div style={{ ...detail, fontSize: 13, color: 'var(--inkMuted)', fontFamily: 'var(--mono)' }}>
           Shaded = middle half of each set. {caption}.
         </div>
       )}

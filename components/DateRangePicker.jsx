@@ -8,8 +8,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 //   1st click  → sets the start of the range
 //   2nd click  → sets the end (or swaps if earlier than start), closes
 // A reset button restores the full [bounds.min, bounds.max] range.
-export default function DateRangePicker({ bounds, value, onChange }) {
-  const [open, setOpen] = useState(false);
+export default function DateRangePicker({ bounds, value, onChange, startOpen = false }) {
+  const [open, setOpen] = useState(startOpen);
   const [viewDate, setViewDate] = useState(() => new Date(value.from + 'T00:00:00'));
   const [pickingStart, setPickingStart] = useState(true);
   const wrapRef = useRef(null);
@@ -88,28 +88,19 @@ export default function DateRangePicker({ bounds, value, onChange }) {
   };
 
   return (
-    <div ref={wrapRef} style={{ position: 'relative', display: 'inline-block' }}>
+    <div ref={wrapRef} className="dates">
       <button
         type="button"
-        className="chip"
+        className="line-btn"
         onClick={() => setOpen((o) => !o)}
-        style={{ textTransform: 'none', letterSpacing: 0, fontSize: 11 }}
+        aria-expanded={open}
         aria-label="Select date range"
       >
-        {fmtShort(value.from)} → {fmtShort(value.to)}
+        {fmtShort(value.from)} to {fmtShort(value.to)}
       </button>
 
       {open && (
-        <div
-          style={{
-            position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 100,
-            width: 280, padding: 12,
-            background: 'var(--bgRaised)',
-            border: '1px solid var(--rule)', borderRadius: 6,
-            boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
-            fontFamily: 'var(--sans)',
-          }}
-        >
+        <div className="dates-pop">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
             <button
               type="button"
@@ -119,7 +110,7 @@ export default function DateRangePicker({ bounds, value, onChange }) {
               aria-label="Previous month"
             >‹</button>
             <div className="mono" style={{
-              fontSize: 11, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink)',
+              fontSize: 14, color: 'var(--ink)',
             }}>
               {viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
             </div>
@@ -135,7 +126,7 @@ export default function DateRangePicker({ bounds, value, onChange }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 2, marginBottom: 4 }}>
             {['Mo','Tu','We','Th','Fr','Sa','Su'].map((d) => (
               <div key={d} className="mono" style={{
-                fontSize: 9, color: 'var(--inkMuted)', textAlign: 'center', letterSpacing: '.06em', padding: '4px 0',
+                fontSize: 13, color: 'var(--inkMuted)', textAlign: 'center', padding: '4px 0',
               }}>{d}</div>
             ))}
           </div>
@@ -156,9 +147,9 @@ export default function DateRangePicker({ bounds, value, onChange }) {
                   onClick={() => handlePick(d)}
                   disabled={disabled}
                   style={{
-                    aspectRatio: '1 / 1',
+                    height: 42,
                     fontFamily: 'var(--sans)',
-                    fontSize: 11,
+                    fontSize: 14,
                     fontVariantNumeric: 'tabular-nums',
                     lineHeight: 1,
                     padding: 0,
@@ -180,17 +171,16 @@ export default function DateRangePicker({ bounds, value, onChange }) {
           <div style={{
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
             marginTop: 10, paddingTop: 8, borderTop: '1px solid var(--ruleSoft)',
-            fontSize: 10.5, color: 'var(--inkMuted)',
+            fontSize: 13, color: 'var(--inkMuted)',
           }}>
-            <span style={{ fontFamily: 'var(--mono)', letterSpacing: '.06em' }}>
+            <span style={{ fontFamily: 'var(--mono)' }}>
               {pickingStart ? 'Tap start date' : 'Tap end date'}
             </span>
             <button
               type="button"
-              className="chip"
+              className="line-btn"
               onClick={resetFull}
-              style={{ padding: '3px 8px', fontSize: 10 }}
-            >Reset</button>
+            >All dates</button>
           </div>
         </div>
       )}
@@ -200,7 +190,7 @@ export default function DateRangePicker({ bounds, value, onChange }) {
 
 function navBtn(enabled) {
   return {
-    width: 24, height: 24, padding: 0,
+    width: 44, height: 44, padding: 0,
     border: '1px solid var(--rule)',
     background: 'transparent',
     color: enabled ? 'var(--ink)' : 'var(--inkMuted)',
@@ -208,7 +198,7 @@ function navBtn(enabled) {
     cursor: enabled ? 'pointer' : 'not-allowed',
     opacity: enabled ? 1 : 0.4,
     fontFamily: 'var(--sans)',
-    fontSize: 14,
+    fontSize: 16,
     lineHeight: 1,
     fontVariantNumeric: 'tabular-nums',
   };

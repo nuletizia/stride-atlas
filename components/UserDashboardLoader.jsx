@@ -14,22 +14,9 @@
 
 import { useEffect, useState } from 'react';
 import Dashboard from './Dashboard';
+import { SiteHeader, SiteFooter } from './SiteChrome';
 
 const STATES = { LOADING: 'loading', READY: 'ready', ERROR: 'error' };
-
-function Shell({ children }) {
-  return (
-    <div className="app">
-      <div className="header">
-        <div>
-          <div className="eyebrow">Your running progress · v1</div>
-          <div className="wordmark"><b>Stride</b><i>Atlas</i></div>
-        </div>
-      </div>
-      {children}
-    </div>
-  );
-}
 
 // Animated ellipsis so the loading screen visibly "breathes" — a static
 // "…" reads as frozen, which made people hit Disconnect a few seconds in.
@@ -51,26 +38,18 @@ function LoadingDots() {
 
 function Notice({ title, body, showDemo = false }) {
   return (
-    <Shell>
-      <div className="panel" style={{ padding: '40px 32px', textAlign: 'center' }}>
-        <div style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 22, marginBottom: 12 }}>
-          {title}
+    <>
+      <div className="page-head"><SiteHeader /></div>
+      <main className="page-body notice">
+        <h1>{title}</h1>
+        <p>{body}</p>
+        <div className="cta">
+          <form action="/api/auth/logout" method="POST"><button type="submit" className="line-btn">Disconnect</button></form>
+          {showDemo && <a href="/demo">See the demo</a>}
         </div>
-        <div style={{ color: 'var(--inkSoft)', maxWidth: 520, margin: '0 auto' }}>
-          {body}
-        </div>
-        <div style={{ marginTop: 20, display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-          {showDemo && (
-            <a href="/demo" className="chip active" style={{ textDecoration: 'none' }}>See the demo →</a>
-          )}
-          <form action="/api/auth/logout" method="POST" style={{ display: 'inline' }}>
-            <button type="submit" className="chip" style={{ cursor: 'pointer' }}>
-              Disconnect
-            </button>
-          </form>
-        </div>
-      </div>
-    </Shell>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
 

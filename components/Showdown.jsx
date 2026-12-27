@@ -143,7 +143,7 @@ export default function Showdown() {
   const runOf = (s) => (s === 'a' ? a : b);
   const chrono = b ? [a, b].sort((x, y) => x.date.localeCompare(y.date)) : [a];
   // Stopped time: shown on both cards when either run passes the threshold
-  // set in the View panel, so the pair stays comparable.
+  // set in the time range control, so the pair stays comparable.
   const showStops = !!b && [a, b].some((r) => isInterrupted(r, stoppedThreshold));
 
   const picker = (
@@ -187,7 +187,7 @@ export default function Showdown() {
                       onClick={() => ok && setRankBy(m.id)}
                       disabled={!ok}
                       title={ok ? undefined : 'Needs heart rate on both runs'}
-                      style={m.compound ? { borderLeft: '3px solid var(--accent)' } : undefined}
+                      
                     >{m.label}</button>
                   );
                 })}

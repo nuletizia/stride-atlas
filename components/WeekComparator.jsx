@@ -47,8 +47,8 @@ export default function WeekComparator() {
   if (!bestWeek || thisWeek.key === bestWeek.key) {
     return (
       <div className="panel" style={{ padding: '20px 22px' }}>
-        <div className="stat-label" style={{ marginBottom: 4 }}>This Week vs. Best Week</div>
-        <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 520 }}>
+        <div className="stat-label panel-title" style={{ marginBottom: 4 }}>This Week vs. Best Week</div>
+        <div style={{ fontSize: 16, color: 'var(--inkSoft)', maxWidth: 520 }}>
           Only one week of runs logged so far. Come back next week for a proper comparison.
         </div>
       </div>
@@ -65,8 +65,8 @@ export default function WeekComparator() {
   return (
     <div className="panel" style={{ padding: '20px 22px', height: '100%' }}>
       <div style={{ marginBottom: 12 }}>
-        <div className="stat-label" style={{ marginBottom: 4 }}>This Week vs. Best Week</div>
-        <div style={{ fontSize: 13, color: 'var(--inkSoft)' }}>
+        <div className="stat-label panel-title" style={{ marginBottom: 4 }}>This Week vs. Best Week</div>
+        <div style={{ fontSize: 16, color: 'var(--inkSoft)' }}>
           Your ceiling, and how close you are right now.
         </div>
       </div>
@@ -81,11 +81,11 @@ export default function WeekComparator() {
           const ratio = bestWeek[m.key] ? thisWeek[m.key] / bestWeek[m.key] : 0;
           return (
             <div key={m.key} style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
-              <span className="mono muted" style={{ fontSize: 10, width: 64, textTransform: 'uppercase', letterSpacing: '.08em' }}>{m.label}</span>
+              <span className="mono muted" style={{ fontSize: 13, width: 64 }}>{m.label}</span>
               <div style={{ flex: 1, height: 6, background: 'var(--bgSunken)', borderRadius: 3, overflow: 'hidden' }}>
                 <div style={{ width: `${Math.min(100, ratio * 100)}%`, height: '100%', background: 'var(--ink)' }} />
               </div>
-              <span className="mono num" style={{ fontSize: 11, width: 40, textAlign: 'right' }}>
+              <span className="mono num" style={{ fontSize: 14, width: 40, textAlign: 'right' }}>
                 {Math.round(ratio * 100)}%
               </span>
             </div>
@@ -99,14 +99,14 @@ export default function WeekComparator() {
 function WeekCol({ title, label, week, metrics, accent }) {
   return (
     <div style={{ padding: 14, background: accent ? 'var(--bgSunken)' : 'transparent', border: '1px solid var(--ruleSoft)', borderRadius: 4 }}>
-      <div className="mono muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '.1em', marginBottom: 2 }}>{title}</div>
-      <div style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 18 }}>{label}</div>
+      <div className="mono muted" style={{ fontSize: 13, marginBottom: 2 }}>{title}</div>
+      <div style={{ fontFamily: 'var(--serif)', fontSize: 20, fontWeight: 800 }}>{label}</div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 10 }}>
         {metrics.map((m) => (
           <div key={m.key}>
-            <div className="mono muted" style={{ fontSize: 9.5, textTransform: 'uppercase', letterSpacing: '.08em' }}>{m.label}</div>
-            <div className="num" style={{ fontSize: 17, fontWeight: 500, letterSpacing: '-0.01em' }}>
-              {m.fmt(week[m.key])}{m.unit && <span className="mono muted" style={{ fontSize: 10, marginLeft: 2 }}>{m.unit}</span>}
+            <div className="mono muted" style={{ fontSize: 13 }}>{m.label}</div>
+            <div className="num" style={{ fontSize: 20, fontWeight: 800 }}>
+              {m.fmt(week[m.key])}{m.unit && <span className="mono muted" style={{ fontSize: 13, marginLeft: 2 }}>{m.unit}</span>}
             </div>
           </div>
         ))}

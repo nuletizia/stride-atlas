@@ -98,7 +98,7 @@ export default function RunAtlas() {
     show(
       <>
         <span className="t-title">{fmtDate(r.date, { year: true })}</span>
-        <div style={{ opacity: .7, fontSize: 10.5, fontFamily: 'var(--mono)', textTransform: 'uppercase', letterSpacing: '.1em', marginBottom: 6 }}>
+        <div style={{ opacity: .7, fontSize: 13, fontFamily: 'var(--mono)', marginBottom: 6 }}>
           {meta.label} · {r.routeName}
         </div>
         <div className="t-row"><span>Distance</span><span>{fmtDistance(r.distance, units, 2)} {distUnit(units)}</span></div>
@@ -120,8 +120,8 @@ export default function RunAtlas() {
     <div className="panel" style={{ padding: '20px 22px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12, gap: 24, flexWrap: 'wrap' }}>
         <div>
-          <div className="stat-label" style={{ marginBottom: 4 }}>Run Atlas</div>
-          <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 520 }}>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Run Atlas</div>
+          <div style={{ fontSize: 16, color: 'var(--inkSoft)', maxWidth: 520 }}>
             Every run in the window. Size = distance, fill = workout type.
             Hover a run to light up its twins.
             {runs.some((r) => isExcluded(r.id)) && ' Hollow dots are runs you excluded from stats.'}
@@ -138,9 +138,9 @@ export default function RunAtlas() {
               x={LEFT_GUTTER - 8}
               y={TOP_GUTTER + i * (CELL + GAP) + CELL / 2 + 3}
               textAnchor="end"
-              style={{ fontFamily: 'var(--mono)', fontSize: 9.5, fill: 'var(--inkMuted)', letterSpacing: '.08em', textTransform: 'uppercase' }}
+              style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}
             >
-              {d.toUpperCase()}
+              {d}
             </text>
           ))}
 
@@ -149,9 +149,9 @@ export default function RunAtlas() {
               key={m.i + m.label}
               x={LEFT_GUTTER + m.i * (CELL + GAP)}
               y={14}
-              style={{ fontFamily: 'var(--mono)', fontSize: 10, fill: 'var(--inkSoft)', letterSpacing: '.1em', textTransform: 'uppercase', fontWeight: 500 }}
+              style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkSoft)', fontWeight: 500 }}
             >
-              {m.label.toUpperCase()}
+              {m.label}
             </text>
           ))}
 
@@ -281,7 +281,7 @@ function AtlasStat({ label, value, unit }) {
   return (
     <div className="stat" style={{ alignItems: 'flex-start' }}>
       <div className="stat-label">{label}</div>
-      <div className="stat-value" style={{ fontSize: 22 }}>
+      <div className="stat-value" style={{ fontSize: 25 }}>
         {value}{unit && <span className="unit">{unit}</span>}
       </div>
     </div>
@@ -294,7 +294,7 @@ function Legend({ typeMeta, show, hide }) {
   const explainer = (
     <>
       <span className="t-title">How workout types are assigned</span>
-      <div style={{ fontSize: 11.5, color: 'var(--inkSoft)', lineHeight: 1.55, marginTop: 6, maxWidth: 340 }}>
+      <div style={{ fontSize: 14, color: 'var(--inkSoft)', lineHeight: 1.55, marginTop: 6, maxWidth: 340 }}>
         A run is classified by the first rule that matches, in this order:
         <ol style={{ margin: '6px 0 0 16px', padding: 0 }}>
           <li style={{ marginBottom: 4 }}>
@@ -308,7 +308,7 @@ function Legend({ typeMeta, show, hide }) {
             {'>'} 91% → <i>Hard</i> · {'>'} 80% → <i>Moderate</i> · otherwise <i>Easy</i>.
           </li>
         </ol>
-        <div style={{ marginTop: 8, fontStyle: 'italic', color: 'var(--inkMuted)' }}>
+        <div style={{ marginTop: 8, color: 'var(--inkMuted)' }}>
           Summary-mode data can&rsquo;t distinguish structured intervals from a sustained tempo effort, so labels describe <b>intensity</b> rather than structure.
         </div>
       </div>

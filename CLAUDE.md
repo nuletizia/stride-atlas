@@ -1,6 +1,6 @@
 # Stride Atlas — orientation for agents
 
-A Next.js 16 App Router dashboard that turns a Strava athlete's runs into a one-page progress view. Nine panels, five theme palettes, no server DB for activity data. Deployed to Vercel at `stride.letizia.tech`.
+A Next.js 16 App Router dashboard that turns a Strava athlete's runs into a one-page progress view. A simple first screen of nine blocks, a full panel behind each, one look (Bib), no server DB for activity data. Deployed to Vercel at `stride.letizia.tech`.
 
 ## Runbook
 
@@ -71,20 +71,29 @@ Personal Records that depend on rolling splits (`bestSplits`) are **gated** in s
 Wrapping order set in `components/Dashboard.jsx`:
 
 ```
-HrMaxProvider → DataProvider → TweakProvider → TooltipProvider → LinkProvider
+HrMaxProvider → DataProvider → TweakProvider → ExclusionProvider → TooltipProvider → LinkProvider
 ```
 
 - **HrMaxProvider** — base HR max from data + user override (localStorage `stride.hrMaxOverride`, 140–230 guardrail). `useHrMax()` returns `{ baseHrMax, override, effective, setOverride }`. `effective` is what the rest of the app reads.
 - **DataProvider** — takes raw `data`, re-runs `inferType` per run with the current `effective` HR max. Exposes `useData()`.
-- **TweakProvider** — style / timeRange / metric / units / tempUnits / customRange, persisted as a single JSON blob in localStorage `stride-atlas-tweaks-v1`. `useTweaks()`. Applies theme via `applyTheme(style)` which writes CSS vars to `<html>`. `units` is `km`/`mi` (distance/pace/elev); `tempUnits` is `c`/`f` (temperature only, independent toggle).
+- **TweakProvider** — timeRange / metric / units / tempUnits / customRange / stoppedThreshold, persisted as a single JSON blob in localStorage `stride-atlas-tweaks-v1`, plus the Settings sheet's `open` state. `useTweaks()`. `units` is `km`/`mi` (distance/pace/elev); `tempUnits` is `c`/`f` (temperature only, independent toggle).
 - **TooltipProvider** — one global floating tooltip. Panels call `show(content, x, y)` / `hide()`.
 - **LinkProvider** — cross-panel linking (see below). `useLink()`.
 
-`useFilteredRuns()` returns runs filtered by `timeRange` (`1m / 3m / 6m / 1y / all / custom`). "now" is anchored to the most recent run's date, not wall clock — so imported datasets always produce a populated window.
+`useFilteredRuns()` returns runs filtered by `timeRange` (`3m / 6m / 1y / all / custom`; no `1m`, too short to compare). "now" is anchored to the most recent run's date, not wall clock — so imported datasets always produce a populated window.
 
-## Cross-panel linking (the important part)
+## First screen and full panels (the important part)
 
-Click a dot/bar/cell anywhere in any panel → the corresponding RunCard scrolls into view and expands. The machinery:
+The dashboard has two levels, both rendered by `components/Dashboard.jsx`:
+
+1. **Overview** (`components/overview/Overview.jsx`): the bib with the trend figures, then nine blocks. Each block is one finding in words plus one simple picture (`overview/charts.jsx`). The only controls are the time range (`TimeRangeControl`, the same pills and Custom date picker as in the panels) and Settings.
+2. **One full panel** at a time, opened by tapping a block. `VIEWS` in `Dashboard.jsx` maps block ids to panels, and the open one is the URL hash (`/demo#pace`), so the browser's Back works. A run row in a block, or any `focusRequest`, opens `#runs`.
+
+Keep the first screen simple: the user asked for this because nine full panels made people lose themselves. New options go in the full panel or in Settings (`components/SettingsPanel.jsx`), never on a block. Numbers for the blocks come from `lib/overview.js` (pure) and `lib/signals.js` (the headline trend, shared with the landing page). The landing page draws the same charts from the demo runs.
+
+## Cross-panel linking
+
+Click a dot/bar/cell anywhere in any full panel → `#runs` opens and the corresponding RunCard scrolls into view and expands. The machinery:
 
 - `hovered` — `{ runId, routeId, type, date }` — read by every panel to dim/highlight matches.
 - `focusRequest` — one-shot signal: a panel writes `runId`, RunCards consumes it in a `useEffect` (scrolls + expands + flashes), then writes `null` back.
@@ -94,7 +103,7 @@ Click a dot/bar/cell anywhere in any panel → the corresponding RunCard scrolls
   - On hover-capable devices, one tap commits immediately. Callers use the return value to decide whether to dismiss the tooltip.
 - Every interactive `<g>` in the SVG panels is tagged `data-tap-focus="true"`. `TouchDismissHandler` listens for document `pointerdown`s outside any `data-tap-focus` element and clears `hovered` / `pendingFocusId` / tooltip — this kills stuck tooltips on mobile.
 - `RunCards` hover state is **local** (`hoveredCardId`), intentionally decoupled from the global `hovered`, so hovering a card doesn't ripple into other panels.
-- Outside-click-to-collapse for expanded run cards is scoped to `!panelRef.current.contains(e.target)` — outside the **panel**, not just outside the card — so chips and the View FAB don't trip it.
+- Outside-click-to-collapse for expanded run cards is scoped to `!panelRef.current.contains(e.target)` — outside the **panel**, not just outside the card — so its chips don't trip it.
 
 - `RunCards` renders inside a fixed-height scroll box and loads cards in batches of 24 as you scroll (an `IntersectionObserver` sentinel). Jumps go through `jumpToRun` → `revealReq`, which grows the batch until it contains the card and then calls `revealCard` to scroll the box. Never call `scrollIntoView` on a card: it moves the page and the box together.
 
@@ -110,29 +119,30 @@ If you add a new interactive element that should be "tap to focus a run," follow
 | `AerobicEfficiency` | Pace ÷ HR over time. |
 | `DistancePaceCurve` | Scatter: distance × pace, with per-type fit lines. |
 | `RunCards` | Per-run cohort comparison (same type, similar distance). The destination of every `focusRequest`. |
-| `FitnessDuel` | When was I fittest? Every run duels runs from **other** calendar periods (month / quarter / half year / year, auto-picked from history length) using Showdown's metrics and 15% distance rule (`lib/fitnessDuel.js`). A period's score = share of duels won, so 50% = the athlete's average. Heart duels also need similar pace (±5%); Distance duels pair every run. "Winner by" sits in the header; grouping lives behind ⚙ (Run Cards pattern). Best/worst labels come from each metric's `words` ("Fastest quarter", "Longest runs"), so don't hard-code "fittest". Uses the **whole history** (minus exclusions), ignoring the time range. Periods with < `MIN_DUELS` duels are hollow and skipped for peak/low. Clicking a dot focuses the period's standout run. Picks persist in localStorage `stride.fitnessDuel.v1`, shared with the compact tile. |
+| `FitnessDuel` | When was I fittest? Every run duels runs from **other** calendar periods (month / quarter / half year / year, auto-picked from the span of the range) using Showdown's metrics and 15% distance rule (`lib/fitnessDuel.js`). A period's score = share of duels won, so 50% = the athlete's average. Heart duels also need similar pace (±5%); Distance duels pair every run. "Winner by" sits in the header; grouping lives behind ⚙ (Run Cards pattern). Best/worst labels come from each metric's `words` ("Fastest quarter", "Longest runs"), so don't hard-code "fittest". Follows the time range like the other panels (`useAnalysisRuns`): only runs in the range duel, so 50% = the athlete's average over that range. A picked grouping too long for the range falls back to the automatic one. Periods with < `MIN_DUELS` duels are hollow and skipped for peak/low. Clicking a dot focuses the period's standout run. Picks persist in localStorage `stride.fitnessDuel.v1`, shared with the first-screen block. |
 | `WeekComparator` | Week-over-week mix + totals. |
 | `SeasonArc` | Year-over-year season comparison. |
 
-**Removed for now: Same-Route Duel** (Nov 2026). It showed first-vs-best pace on one loop (same `routeId`, distances within 15%). Few users opened it, so Fitness Duel took its slot to keep nine panels. A "same route only" switch in Fitness Duel was tried and dropped too. To bring either back, the last version of `components/SameRouteDuel.jsx`, its compact tile and `routeLoops` (was in `lib/shared.jsx`) are in git at commit `b4075f1`.
+**Removed for now: Same-Route Duel** (Nov 2026). It showed first-vs-best pace on one loop (same `routeId`, distances within 15%). Few users opened it, so Fitness Duel took its slot to keep nine panels. A "same route only" switch in Fitness Duel was tried and dropped too. To bring either back, the last version of `components/SameRouteDuel.jsx`, its old compact tile and `routeLoops` (was in `lib/shared.jsx`) are in git at commit `b4075f1`.
 
-**Period comparison (AerobicEfficiency, DistancePaceCurve, and their compact tiles).** The selected window is compared with the same-length window right before it (`useComparisonWindow()` in `lib/shared.jsx`). `pickComparison(current, prior)` falls back to halving the selected window by run count when the previous window has fewer than 4 qualifying runs (always on All time). Filter both windows with the same predicate before calling it (`keepForEfficiency` / `keepForDurability`). The dashboard summary sentence and its "Looks like…" pattern line use this same comparison and the shared `TREND_*` thresholds, so they always agree with the two compact tiles; change them together. Each set is drawn as a core region (`lib/coreRegion.js`, the middle half of the set around its mean) with an arrow between the means. Previous-window dots are interactive like any other: `requestFocus` on one makes RunCards show it as a temporary first card flagged "Before selected range", compared against the in-range runs.
+**Period comparison (AerobicEfficiency, DistancePaceCurve, and their first-screen blocks).** The selected window is compared with the same-length window right before it (`useComparisonWindow()` in `lib/shared.jsx`). `pickComparison(current, prior)` falls back to halving the selected window by run count when the previous window has fewer than 4 qualifying runs (always on All time). Filter both windows with the same predicate before calling it (`keepForEfficiency` / `keepForDurability`). The headline figures and the "Looks like…" line (`lib/signals.js`) use this same comparison and the shared `TREND_*` thresholds, so they always agree with the two blocks; change them together. In the full panels each set is drawn as a core region (`lib/coreRegion.js`, the middle half of the set around its mean) with an arrow between the means. Previous-window dots are interactive like any other: `requestFocus` on one makes RunCards show it as a temporary first card flagged "Before selected range", compared against the in-range runs.
 
 Panel boundaries: `RunCards` is the **interactive deep-dive for a single run**; every other panel shows aggregate/trend data. Don't duplicate cohort-comparison logic outside `RunCards`.
 
-Each panel is wrapped in a `PanelErrorBoundary` in `Dashboard.jsx` — one panel crashing doesn't take the page down.
+Each block and panel is wrapped in a `PanelErrorBoundary` — one crashing doesn't take the page down.
 
-## Theming
+## Look (Bib)
 
-Five palettes (`editorial`, `editorial_dark`, `telemetry`, `fieldbook`, `dataart`) defined in `lib/theme.js`. `applyTheme(style)` writes `--bg`, `--ink`, `--accent`, `--type-easy`, etc. onto `<html>` and sets `data-theme` + `data-style`. **Every component reads CSS vars** — no hard-coded colors. If you're adding UI, use `var(--ink)` / `var(--accent)` / `var(--type-{kind})` etc.
+One look since Dec 2026: race-day yellow, black and white, set in Archivo (variable width and weight). It replaced the five palettes and the style picker, and two other candidates (`lanes`, `terrain`, commit `0e525b4`). The old Compact / Full layouts are in git at `3bffcc5`.
 
-Fonts are loaded in `app/layout.jsx`. Don't add new families unless you also wire them into a palette.
-
-The **View panel** (`components/TweakPanel.jsx`, FAB bottom-right) exposes Visual style + Time range + Units. Metric used to live here — it was removed because PaceRibbon has its own toggle. Don't add it back.
+- Tokens are CSS vars on `:root` in `app/bib.css`, and **every component reads them**: no hard-coded colors. Runs use one effort scale on every screen (`--type-{kind}`): gray to black as the run gets harder, red for races. Green and red text mean better and worse; red also marks the latest or selected run and the trend arrow.
+- `app/globals.css` holds the base styles of the full panels and Showdown. `bib.css` loads after it and overrides them.
+- One type scale on every screen: 22px titles, 16px text, 14px secondary, 13px chart labels, 20 to 25px figures at weight 800. No italics, no uppercase labels. Charts are drawn at the real width of their box (`lib/useChartWidth.js`, or `Chart` in `overview/charts.jsx`), so their text never scales; don't use a fixed `viewBox` width.
+- `assets/archivo-900.ttf` is only for the link preview image (`app/opengraph-image.jsx`).
 
 ## Conventions & gotchas
 
-- **Copy style**: user-facing strings avoid em-dashes (they "look AI-generated"). Use periods or commas. Also avoid framing the app as a "journal" — the pitch is "see your progress over time." Dashboard eyebrow is "Your Running Progress · v1".
+- **Copy style**: user-facing strings avoid em-dashes (they "look AI-generated"). Use periods or commas. Also avoid framing the app as a "journal" — the pitch is "see your progress over time." 
 - **Server vs client**: route pages under `app/` are server components by default. `components/Dashboard.jsx` is `'use client'` and all panels are client components. Don't try to import server-only modules (`lib/session`, `lib/strava`) into client code.
 - **Data shape is king**: if you need a new field per run, add it in `summaryToRun` **and** in `scripts/ingest.mjs`'s FIT/TCX/GPX branches, then surface it through `buildStrideData`. Mismatched fields between the two ingest paths cause panels to silently break for one mode.
 - **Dates are ISO `YYYY-MM-DD` strings** everywhere in the data layer. Compare with `localeCompare`; construct `Date` via `new Date(iso + 'T00:00:00')` to avoid UTC-drift off-by-ones.

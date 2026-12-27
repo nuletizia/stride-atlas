@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useChartWidth } from '@/lib/useChartWidth';
 import {
   useData, useLink, useTooltip, useTweaks, useAnalysisRuns,
   fmtDate, fmtPace, fmtHr, hasValidHr, isInterrupted,
@@ -50,14 +51,15 @@ export default function PaceRibbon() {
     return [sorted[0], sorted[sorted.length - 1]];
   }, [runs]);
 
-  const W = 860;
-  const H_ROW = 58;
+  const [boxRef, boxW] = useChartWidth(860);
+  const W = Math.max(600, boxW);
+  const H_ROW = 72;
   // LEFT gutter fits the type label + the start-of-window value label
   // (e.g. "5:28 /km") with some breathing room between them.
-  const LEFT = 130;
+  const LEFT = 160;
   // RIGHT gutter fits the end-of-window value label with its unit — worst
-  // case "5:28 /km" at fontSize 10.5 (~52px) plus offset from plot edge.
-  const RIGHT = 64;
+  // case "5:28 /km" at 14px (~62px) plus offset from plot edge.
+  const RIGHT = 80;
   const PLOT_W = W - LEFT - RIGHT;
 
   // efOf (speed ÷ HR) and stamOf (EF × distance^0.1) are shared helpers in
@@ -127,7 +129,7 @@ export default function PaceRibbon() {
           show(
             <>
               <span className="t-title">{fmtDate(r.date, { year: true })}</span>
-              <div style={{ opacity: .7, fontSize: 10.5, fontFamily: 'var(--mono)', textTransform: 'uppercase', marginBottom: 6 }}>
+              <div style={{ opacity: .7, fontSize: 13, fontFamily: 'var(--mono)', marginBottom: 6 }}>
                 {meta[r.type].label} · {r.routeName}
               </div>
               <div className="t-row"><span>{metricLabel}</span><span>{
@@ -193,7 +195,7 @@ export default function PaceRibbon() {
 
   function renderFocus() {
     const FW = W, FH = 320;
-    const M = { l: 58, r: 78, t: 14, b: 34 };
+    const M = { l: 58, r: 92, t: 14, b: 34 };
     const PW = FW - M.l - M.r, PH = FH - M.t - M.b;
     const sets = rowTypes
       .filter((t) => focusTypes.has(t))
@@ -287,12 +289,12 @@ export default function PaceRibbon() {
     const ends = lines
       .map((l) => ({ type: l.type, y: fy(l.last), v: l.last, improved: higherIsBetter ? l.last > l.first : l.last < l.first }))
       .sort((a, b) => a.y - b.y);
-    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 17) ends[i].y = ends[i - 1].y + 17;
 
     return (
       <>
         {chips}
-        <div className="mobile-scroll-fade" style={{ overflowX: 'auto' }}>
+        <div ref={boxRef} className="mobile-scroll-fade" style={{ overflowX: 'auto' }}>
           <svg width={FW} height={FH} style={{ display: 'block' }} role="img" aria-label={`${metricLabel} over time for selected workout types`}>
             <defs>
               <clipPath id="ribbon-focus-clip"><rect x={M.l} y={M.t} width={PW} height={PH} /></clipPath>
@@ -300,7 +302,7 @@ export default function PaceRibbon() {
             {yTicks.map((d) => (
               <g key={`y-${d}`}>
                 <line x1={M.l} x2={M.l + PW} y1={fy(fromDisp(d))} y2={fy(fromDisp(d))} stroke="var(--ruleSoft)" />
-                <text x={M.l - 8} y={fy(fromDisp(d)) + 3} textAnchor="end" style={{ fontFamily: 'var(--mono)', fontSize: 10, fill: 'var(--inkMuted)' }}>{fmtTick(d)}</text>
+                <text x={M.l - 8} y={fy(fromDisp(d)) + 3} textAnchor="end" style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}>{fmtTick(d)}</text>
               </g>
             ))}
             {xTicks.map((d) => {
@@ -308,7 +310,7 @@ export default function PaceRibbon() {
               return (
                 <g key={`x-${d.getTime()}`}>
                   <line x1={x} x2={x} y1={M.t} y2={M.t + PH} stroke="var(--ruleSoft)" strokeDasharray="2 3" />
-                  <text x={x} y={M.t + PH + 16} textAnchor="middle" style={{ fontFamily: 'var(--mono)', fontSize: 10, fill: 'var(--inkMuted)' }}>
+                  <text x={x} y={M.t + PH + 16} textAnchor="middle" style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}>
                     {d.toLocaleDateString('en-US', { month: 'short' })}{d.getMonth() === 0 ? ` '${String(d.getFullYear()).slice(2)}` : ''}
                   </text>
                 </g>
@@ -319,7 +321,7 @@ export default function PaceRibbon() {
               x={14} y={M.t + PH / 2}
               textAnchor="middle"
               transform={`rotate(-90 14 ${M.t + PH / 2})`}
-              style={{ fontFamily: 'var(--mono)', fontSize: 10, fill: 'var(--inkSoft)', letterSpacing: '.08em', textTransform: 'uppercase' }}
+              style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkSoft)' }}
             >
               {metricLabel}{metricUnitLabel ? ` (${metricUnitLabel})` : ''} · better ↑
             </text>
@@ -331,7 +333,7 @@ export default function PaceRibbon() {
             </g>
             {ends.map((e) => (
               <g key={`end-${e.type}`}>
-                <text x={M.l + PW + 8} y={e.y + 3.5} style={{ fontFamily: 'var(--mono)', fontSize: 10.5, fontWeight: 600, fill: e.improved ? 'var(--positive)' : 'var(--ink)' }}>
+                <text x={M.l + PW + 8} y={e.y + 3.5} style={{ fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600, fill: e.improved ? 'var(--positive)' : 'var(--ink)' }}>
                   {fmtMetric(e.v)}
                 </text>
                 <circle cx={M.l + PW + 64} cy={e.y} r={3.5} fill={colorFor(e.type)} />
@@ -349,10 +351,10 @@ export default function PaceRibbon() {
     <div className="panel" style={{ padding: '20px 22px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14, gap: 16, flexWrap: 'wrap' }}>
         <div>
-          <div className="stat-label" style={{ marginBottom: 4 }}>Trend Ribbons</div>
-          <div style={{ fontSize: 13, color: 'var(--inkSoft)', maxWidth: 520 }}>
+          <div className="stat-label panel-title" style={{ marginBottom: 4 }}>Trend Ribbons</div>
+          <div style={{ fontSize: 16, color: 'var(--inkSoft)', maxWidth: 520 }}>
             {metricLabel}{metricUnitLabel && (
-              <span className="mono muted" style={{ fontSize: 11, marginLeft: 6 }}>
+              <span className="mono muted" style={{ fontSize: 14, marginLeft: 6 }}>
                 ({metricUnitLabel})
               </span>
             )} over time.{' '}
@@ -362,7 +364,7 @@ export default function PaceRibbon() {
               <>Top ribbon is <b>All runs</b>; each row below is a single workout type. The line is a 5-run rolling average; watch it drift up as fitness climbs. <b>Click a ribbon to focus it.</b></>
             )}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 8, fontSize: 10.5, color: 'var(--inkMuted)', fontFamily: 'var(--mono)', textTransform: 'uppercase', letterSpacing: '.08em' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 8, fontSize: 13, color: 'var(--inkMuted)', fontFamily: 'var(--mono)' }}>
             <svg width={14} height={14} style={{ display: 'block' }}>
               <circle cx={7} cy={7} r={2.4} fill="var(--ink)" />
               <circle cx={7} cy={7} r={5.5} fill="none" stroke="var(--accent)" strokeWidth={1.6} />
@@ -385,7 +387,7 @@ export default function PaceRibbon() {
         })
         .filter(Boolean);
       return (
-      <div className="mobile-scroll-fade" style={{ overflowX: 'auto' }}>
+      <div ref={boxRef} className="mobile-scroll-fade" style={{ overflowX: 'auto' }}>
         <svg width={W} height={rowsToRender.length * H_ROW + 20} style={{ display: 'block' }}>
           {rowsToRender.map(({ type, arr }, ri) => {
             const values = arr.map(valueOf);
@@ -431,13 +433,13 @@ export default function PaceRibbon() {
                 <rect className="ribbon-row-bg" x={-6} y={0} width={W + 6} height={H_ROW} rx={3} fill="transparent" />
                 <text
                   x={0} y={H_ROW / 2 + 4}
-                  style={{ fontFamily: 'var(--sans)', fontSize: 13, fill: 'var(--ink)', fontWeight: 500 }}
+                  style={{ fontFamily: 'var(--sans)', fontSize: 16, fill: 'var(--ink)', fontWeight: 500 }}
                 >
                   {labelFor(type)}
                 </text>
                 <text
                   x={0} y={H_ROW / 2 + 19}
-                  style={{ fontFamily: 'var(--mono)', fontSize: 9.5, fill: 'var(--inkMuted)', letterSpacing: '.08em', textTransform: 'uppercase' }}
+                  style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkMuted)' }}
                 >
                   {arr.length} runs
                 </text>
@@ -455,7 +457,7 @@ export default function PaceRibbon() {
                     y={firstRoll.y}
                     textAnchor="end"
                     dominantBaseline="middle"
-                    style={{ fontFamily: 'var(--mono)', fontSize: 10, fill: 'var(--inkSoft)', fontWeight: 500 }}
+                    style={{ fontFamily: 'var(--mono)', fontSize: 13, fill: 'var(--inkSoft)', fontWeight: 500 }}
                   >
                     {fmtMetric(firstRoll.value)}
                   </text>
@@ -467,7 +469,7 @@ export default function PaceRibbon() {
                     textAnchor="start"
                     dominantBaseline="middle"
                     style={{
-                      fontFamily: 'var(--mono)', fontSize: 10.5,
+                      fontFamily: 'var(--mono)', fontSize: 13,
                       fill: improved ? 'var(--positive)' : 'var(--ink)',
                       fontWeight: 600,
                     }}
@@ -567,7 +569,7 @@ function MetricToggle() {
           key={o.id}
           className={`chip ${metric === o.id ? 'active' : ''}`}
           onClick={() => setMetric(o.id)}
-          style={o.compound ? { borderLeft: '3px solid var(--accent)' } : undefined}
+          
           title={o.title}
         >
           {o.label}
