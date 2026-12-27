@@ -10,10 +10,9 @@ import {
 } from '@/lib/shared';
 
 // Window size in days; matches useFilteredRuns's mapping.
-const RANGE_DAYS = { '1m': 30, '3m': 92, '6m': 183, '1y': 365, 'all': 99999 };
+const RANGE_DAYS = { '3m': 92, '6m': 183, '1y': 365, 'all': 99999 };
 
 const RANGE_LABEL = {
-  '1m': 'last 1 month',
   '3m': 'last 3 months',
   '6m': 'last 6 months',
   '1y': 'last year',

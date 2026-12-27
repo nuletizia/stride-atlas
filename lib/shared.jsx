@@ -351,7 +351,8 @@ export function TweakProvider({ children }) {
   useEffect(() => {
     const s = readStored();
     if (s) {
-      if (s.timeRange) setTimeRange(s.timeRange);
+      // '1m' was a preset until Dec 2026; its nearest neighbour takes over.
+      if (s.timeRange) setTimeRange(s.timeRange === '1m' ? '3m' : s.timeRange);
       if (s.metric) setMetric(s.metric);
       if (s.units === 'mi' || s.units === 'km') setUnits(s.units);
       if (s.tempUnits === 'c' || s.tempUnits === 'f') setTempUnits(s.tempUnits);
@@ -405,8 +406,8 @@ export function useTweaks() { return useContext(TweakContext); }
 // ---------- Filter runs by current time range ----------
 // Window length in days per preset. Shared by useFilteredRuns and
 // useComparisonWindow so the "previous window" is always the same length.
-export const RANGE_DAYS = { '1m': 30, '3m': 92, '6m': 183, '1y': 365, 'all': 99999 };
-export const RANGE_NAME = { '1m': 'month', '3m': '3 months', '6m': '6 months', '1y': '12 months' };
+export const RANGE_DAYS = { '3m': 92, '6m': 183, '1y': 365, 'all': 99999 };
+export const RANGE_NAME = { '3m': '3 months', '6m': '6 months', '1y': '12 months' };
 export function useFilteredRuns() {
   const { timeRange, customRange } = useTweaks();
   const data = useData();

@@ -50,7 +50,7 @@ export default function TimeRangeControl({ className = 'range-control' }) {
   return (
     <div className={className}>
       <div className="ranges" role="group" aria-label="Time range">
-        {['1m', '3m', '6m', '1y', 'all', 'custom'].map((r) => (
+        {['3m', '6m', '1y', 'all', 'custom'].map((r) => (
           <button key={r} type="button" aria-pressed={timeRange === r} onClick={() => selectPreset(r)}>
             {{ custom: 'Custom', all: 'All' }[r] || r.toUpperCase()}
           </button>

@@ -80,7 +80,7 @@ HrMaxProvider → DataProvider → TweakProvider → ExclusionProvider → Toolt
 - **TooltipProvider** — one global floating tooltip. Panels call `show(content, x, y)` / `hide()`.
 - **LinkProvider** — cross-panel linking (see below). `useLink()`.
 
-`useFilteredRuns()` returns runs filtered by `timeRange` (`1m / 3m / 6m / 1y / all / custom`). "now" is anchored to the most recent run's date, not wall clock — so imported datasets always produce a populated window.
+`useFilteredRuns()` returns runs filtered by `timeRange` (`3m / 6m / 1y / all / custom`; no `1m`, too short to compare). "now" is anchored to the most recent run's date, not wall clock — so imported datasets always produce a populated window.
 
 ## First screen and full panels (the important part)
 
