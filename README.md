@@ -78,6 +78,9 @@ whole design brief.
 | **Week Comparator** | How does this week stack up against my best week, on distance, runs and time? |
 | **Season Arc** | Am I ahead of where I was this time last year? |
 
+Training for something specific? Pick a **Focus** in Settings (pace, distance, efficiency or stamina) and the trend, Fitness
+Duel and strongest runs all follow it. The [metrics page](https://stride.letizia.tech/metrics) explains how each number is defined.
+
 Click a dot, bar or calendar cell in any full panel and the matching run card opens. From an expanded card, **Compare** opens a
 Showdown against your previous best, your last attempt, or any run you pick.
 

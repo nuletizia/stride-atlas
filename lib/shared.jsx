@@ -37,8 +37,9 @@ export function hasValidHr(r) {
 // producing per bpm" metric — higher = more efficient. Null without valid HR.
 export const efOf = (r) => (hasValidHr(r) && r.pace ? (1000 / r.pace) / r.hr : null);
 
-// Stamina: EF weighted by distance — rewards holding efficiency over longer
-// runs so a 1 km and a half-M at equal EF aren't read as equal. Uses raw km
+// Stamina: EF with a bonus for distance, so a 1 km and a half-M at equal EF
+// aren't read as equal. The exponent is our choice, and the metric does not
+// look at fading within a run; /metrics says both, so keep it in sync. Raw km
 // (unit-independent index). Higher = better.
 export const STAMINA_EXP = 0.1;
 export const stamOf = (r) => {
@@ -314,7 +315,7 @@ export function LinkProvider({ children }) {
 }
 export function useLink() { return useContext(LinkContext); }
 
-// ---------- Tweaks (timeRange / metric / units) ----------
+// ---------- Tweaks (timeRange / focus / units) ----------
 const TweakContext = createContext(null);
 
 const STORAGE_KEY = 'stride-atlas-tweaks-v1';
@@ -334,7 +335,8 @@ function writeStored(v) {
 
 export function TweakProvider({ children }) {
   const [timeRange, setTimeRange] = useState('all');
-  const [metric, setMetric] = useState('pace');
+  // Which metric the trend, Fitness Duel and strongest runs start from (lib/focus.js).
+  const [focus, setFocus] = useState('auto');
   const [units, setUnits] = useState('km');
   const [tempUnits, setTempUnits] = useState('c');
   // customRange: { from: 'YYYY-MM-DD', to: 'YYYY-MM-DD' } | null. Only used
@@ -353,7 +355,7 @@ export function TweakProvider({ children }) {
     if (s) {
       // '1m' was a preset until Dec 2026; its nearest neighbour takes over.
       if (s.timeRange) setTimeRange(s.timeRange === '1m' ? '3m' : s.timeRange);
-      if (s.metric) setMetric(s.metric);
+      if (s.focus) setFocus(s.focus);
       if (s.units === 'mi' || s.units === 'km') setUnits(s.units);
       if (s.tempUnits === 'c' || s.tempUnits === 'f') setTempUnits(s.tempUnits);
       if (s.customRange && typeof s.customRange === 'object' && s.customRange.from && s.customRange.to) {
@@ -372,7 +374,7 @@ export function TweakProvider({ children }) {
   }, []);
 
   const setRangeP = (v) => { setTimeRange(v); persist({ timeRange: v }); };
-  const setMetricP = (v) => { setMetric(v); persist({ metric: v }); };
+  const setFocusP = (v) => { setFocus(v); persist({ focus: v }); };
   const setUnitsP = (v) => {
     const u = v === 'mi' ? 'mi' : 'km';
     setUnits(u); persist({ units: u });
@@ -391,9 +393,9 @@ export function TweakProvider({ children }) {
 
   return (
     <TweakContext.Provider value={{
-      timeRange, metric, units, tempUnits, customRange, stoppedThreshold,
+      timeRange, focus, units, tempUnits, customRange, stoppedThreshold,
       open, setOpen,
-      setTimeRange: setRangeP, setMetric: setMetricP, setUnits: setUnitsP, setTempUnits: setTempUnitsP,
+      setTimeRange: setRangeP, setFocus: setFocusP, setUnits: setUnitsP, setTempUnits: setTempUnitsP,
       setCustomRange: setCustomRangeP,
       setStoppedThreshold: setStoppedThresholdP,
     }}>

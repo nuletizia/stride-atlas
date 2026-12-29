@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { fmtPaceUnit, paceUnit, fmtDistance, distUnit, fmtDate, kmToDisplay, mean, hasValidHr } from '@/lib/shared';
 import { TYPE_META } from '@/lib/ingest-runtime';
-import { byDate, toTime, weeksEnding, weeksSpanned, rollingPace, yearTotal } from '@/lib/overview';
+import { byDate, toTime, weeksEnding, weeksSpanned, rollingMean, yearTotal } from '@/lib/overview';
+import { FOCUS_METRICS, fmtFocus } from '@/lib/focus';
 
 // The simple charts on the dashboard's first screen and on the landing page.
 // Each one says a single thing; the full panels hold the detail. All take
@@ -56,16 +57,19 @@ export function Barcode({ runs }) {
   );
 }
 
-export function PaceTrend({ runs, units, height = 220 }) {
-  const { size, points } = rollingPace(runs);
+// Up is always better: pace is drawn with the fastest on top.
+export function TrendLine({ runs, metric = 'pace', units, height = 220 }) {
+  const { label: name, value, higherIsBetter } = FOCUS_METRICS[metric];
+  const { size, points } = rollingMean(runs, value);
+  const fmt = (v) => fmtFocus(metric, v, units);
   if (points.length < 2) return <p className="chart-empty">Two runs or more in this range draw the line.</p>;
   const first = points[0], last = points[points.length - 1];
-  const paces = points.map((p) => p.pace);
+  const vals = points.map((p) => p.v), lo = Math.min(...vals), hi = Math.max(...vals);
   return (
-    <Chart label={`Rolling pace, from ${fmtPaceUnit(first.pace, units)} to ${fmtPaceUnit(last.pace, units)}${paceUnit(units)}`} height={height}>
+    <Chart label={`Rolling ${name.toLowerCase()}, from ${fmt(first.v)} to ${fmt(last.v)}`} height={height}>
       {(w, h) => {
-        const x = scale(first.t, last.t, 0, w - 8), y = scale(Math.min(...paces), Math.max(...paces), 32, h - 40);
-        const pts = points.map((p) => [x(p.t), y(p.pace)]), end = pts[pts.length - 1];
+        const x = scale(first.t, last.t, 0, w - 8), y = scale(higherIsBetter ? hi : lo, higherIsBetter ? lo : hi, 32, h - 40);
+        const pts = points.map((p) => [x(p.t), y(p.v)]), end = pts[pts.length - 1];
         // Lift the end label clear of any peak in the last stretch of line.
         const labelY = Math.max(14, Math.min(...pts.filter((p) => p[0] > w - 84).map((p) => p[1])) - 12);
         return (
@@ -74,12 +78,12 @@ export function PaceTrend({ runs, units, height = 220 }) {
             <path d={`${line(pts)}L${end[0]} ${h - 22}L0 ${h - 22}Z`} className="c-wash" />
             <path d={line(pts)} className="c-line" />
             <circle cx={end[0]} cy={end[1]} r={6} className="c-end" />
-            <text x={w} y={labelY} textAnchor="end" className="c-strong">{fmtPaceUnit(last.pace, units)}{paceUnit(units)}</text>
-            <text x={0} y={h - 5}>{monthYear(first.t)}, {fmtPaceUnit(first.pace, units)}{paceUnit(units)}</text>
+            <text x={w} y={labelY} textAnchor="end" className="c-strong">{fmt(last.v)}</text>
+            <text x={0} y={h - 5}>{monthYear(first.t)}, {fmt(first.v)}</text>
             <text x={w} y={h - 5} textAnchor="end">{monthYear(last.t)}</text>
             {points.map((p, i) => (
               <circle key={p.run.id} cx={pts[i][0]} cy={pts[i][1]} r={9} className="c-hit"
-                data-tip={`${fmtDate(p.run.date, { year: true })}. Average of ${size === 1 ? 'this run' : `the last ${size} runs`}: ${fmtPaceUnit(p.pace, units)}${paceUnit(units)}`} />
+                data-tip={`${fmtDate(p.run.date, { year: true })}. Average of ${size === 1 ? 'this run' : `the last ${size} runs`}: ${fmt(p.v)}`} />
             ))}
           </>
         );

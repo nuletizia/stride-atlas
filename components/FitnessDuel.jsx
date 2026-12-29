@@ -3,24 +3,26 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useChartWidth } from '@/lib/useChartWidth';
 import {
-  useAnalysisRuns, useLink, useTooltip, useTweaks, hasValidHr,
+  useAnalysisRuns, useLink, useTooltip, useTweaks,
   fmtDate, fmtDistance, distUnit, fmtPaceUnit, paceUnit,
 } from '@/lib/shared';
 import {
   buildFitnessDuel, autoGrouping, periodKeyOf,
-  DUEL_METRICS, DEFAULT_DUEL_METRIC, GROUPINGS, MIN_DUELS,
+  DUEL_METRICS, GROUPINGS, MIN_DUELS,
 } from '@/lib/fitnessDuel';
+import { enoughHr, usePanelMetric, withHrFallback } from '@/lib/focus';
+import MetricsLink from './MetricsLink';
 
-// Panel picks persist per browser and are shared with the dashboard block, so
-// the block shows the same story the full panel was last left on.
+// The grouping persists per browser and is shared with the dashboard block. The
+// metric isn't stored here: it comes from the Focus setting (lib/focus.js).
 const PREFS_KEY = 'stride.fitnessDuel.v1';
 
 function useFitnessDuelPrefs() {
-  const [prefs, setPrefs] = useState({ metric: DEFAULT_DUEL_METRIC, group: null });
+  const [prefs, setPrefs] = useState({ group: null });
   useEffect(() => {
     try {
       const p = JSON.parse(window.localStorage.getItem(PREFS_KEY) || 'null');
-      if (p && typeof p === 'object') setPrefs((x) => ({ ...x, ...p }));
+      if (p && typeof p === 'object') setPrefs({ group: p.group ?? null });
     } catch { /* stay on defaults */ }
   }, []);
   const update = useCallback((patch) => setPrefs((x) => {
@@ -34,18 +36,16 @@ function useFitnessDuelPrefs() {
 const NOUN = { month: 'month', quarter: 'quarter', half: 'half year', year: 'year' };
 export const groupNoun = (id) => NOUN[id] || 'period';
 
-// Runs in the selected time range, minus excluded ones, duel each other.
-export function useFitnessDuel() {
+// Runs in the selected time range, minus excluded ones, duel each other on
+// `wanted`, or on pace when there is no heart rate to go by.
+export function useFitnessDuel(wanted) {
   const runs = useAnalysisRuns();
   const { timeRange } = useTweaks();
   const [prefs, setPrefs] = useFitnessDuelPrefs();
   const auto = useMemo(() => autoGrouping(runs), [runs]);
   const picked = GROUPINGS.some((g) => g.id === prefs.group) ? prefs.group : auto;
-  const hasHr = useMemo(() => runs.some(hasValidHr), [runs]);
-  const wanted = DUEL_METRICS.find((m) => m.id === prefs.metric) || DUEL_METRICS.find((m) => m.id === DEFAULT_DUEL_METRIC);
-  // No heart rate anywhere: the HR metrics can't decide a duel, so fall
-  // back to pace (Showdown does the same per pair).
-  const metricId = wanted.needsHr && !hasHr ? 'pace' : wanted.id;
+  const hasHr = useMemo(() => enoughHr(runs), [runs]);
+  const metricId = withHrFallback(wanted, runs);
   // A picked grouping can be too long for a short range (years in 3 months):
   // use the one that fits instead of showing nothing.
   const result = useMemo(() => {
@@ -53,7 +53,7 @@ export function useFitnessDuel() {
     return own.solid.length >= 2 || picked === auto ? own : buildFitnessDuel(runs, { metricId, groupId: auto });
   }, [runs, metricId, picked, auto]);
   const groupId = result.grouping.id;
-  return { result, whole: timeRange === 'all', prefs, setPrefs, groupId, auto, hasHr, metricId, fellBack: metricId !== wanted.id };
+  return { result, whole: timeRange === 'all', setPrefs, groupId, auto, hasHr, fellBack: metricId !== wanted };
 }
 
 const pct = (v) => `${Math.round(v * 100)}%`;
@@ -63,7 +63,8 @@ export default function FitnessDuel() {
   const { hovered, setHovered, isTouch, pendingFocusId, requestFocus } = useLink();
   const { show, hide } = useTooltip();
   const { units } = useTweaks();
-  const { result, whole, setPrefs, groupId, auto, hasHr, fellBack } = useFitnessDuel();
+  const [wanted, setMetric] = usePanelMetric('duel');
+  const { result, whole, setPrefs, groupId, auto, hasHr, fellBack } = useFitnessDuel(wanted);
   const { metric, periods, solid, peak, low, latest, totalDuels, grouping } = result;
   const noun = groupNoun(groupId);
 
@@ -84,7 +85,7 @@ export default function FitnessDuel() {
             <span className="num muted" style={{ marginLeft: 8, fontSize: 13 }}>by {noun}</span>
           </div>
           <div style={{ fontSize: 16, color: 'var(--inkSoft)', maxWidth: 520 }}>
-            Each run takes on your runs of similar distance from every other {noun}, as in Showdown. A {noun}&rsquo;s score is the share of duels it won, so 50% is your average and higher is better. Only runs in the selected time range take part. Open <b>⚙</b> to group by quarter, half year or year.
+            Each run takes on your runs of similar distance from every other {noun}, as in Showdown. A {noun}&rsquo;s score is the share of duels it won, so 50% is your average and higher is better. Only runs in the selected time range take part. Open <b>⚙</b> to group by quarter, half year or year. <MetricsLink metric={metric.id} />
           </div>
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -96,7 +97,7 @@ export default function FitnessDuel() {
                 <button
                   key={m.id}
                   className={`chip ${metric.id === m.id ? 'active' : ''}`}
-                  onClick={() => !off && setPrefs({ metric: m.id })}
+                  onClick={() => !off && setMetric(m.id)}
                   disabled={off}
                   title={off ? 'Needs heart rate data' : m.rule}
                   style={off ? { opacity: 0.4, cursor: 'not-allowed' } : undefined}
