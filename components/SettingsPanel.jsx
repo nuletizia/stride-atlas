@@ -6,6 +6,8 @@ import {
   STOPPED_RATIO_MIN, STOPPED_RATIO_MAX,
 } from '@/lib/shared';
 import { stravaAthleteUrl } from '@/lib/site';
+import { FOCUS_OPTIONS, enoughHr } from '@/lib/focus';
+import Link from 'next/link';
 import TimeRangeControl from './TimeRangeControl';
 
 // Everything adjustable, in one place: opened from the Settings button in the
@@ -31,6 +33,7 @@ export default function SettingsPanel({ mode, athleteName, athleteId }) {
           <h2>Settings</h2>
           <button type="button" className="plain-btn" onClick={() => setOpen(false)}>Close</button>
         </div>
+        <Focus />
         <section>
           <h3>Units</h3>
           <Choice label="Distance unit" value={units} onChange={setUnits} options={[['km', 'Kilometres'], ['mi', 'Miles']]} />
@@ -64,6 +67,29 @@ function Choice({ label, value, onChange, options }) {
         <button key={id} type="button" className={value === id ? 'on' : ''} aria-pressed={value === id} onClick={() => onChange(id)}>{text}</button>
       ))}
     </div>
+  );
+}
+
+function Focus() {
+  const data = useData();
+  const { focus, setFocus } = useTweaks();
+  const hasHr = enoughHr(data.runs);
+  const now = FOCUS_OPTIONS.find((o) => o.id === focus) || FOCUS_OPTIONS[0];
+  return (
+    <section>
+      <h3>Focus</h3>
+      <p>What your trend, fitness duel and strongest runs show first.</p>
+      <div className="chip-row" role="group" aria-label="Focus">
+        {FOCUS_OPTIONS.map((o) => (
+          <button key={o.id} type="button" className={`chip ${now.id === o.id ? 'active' : ''}`} aria-pressed={now.id === o.id}
+            disabled={o.needsHr && !hasHr} onClick={() => setFocus(o.id)}>{o.label}</button>
+        ))}
+      </div>
+      <p>{!hasHr && (now.id === 'auto' || now.needsHr)
+        ? 'Your runs have no heart rate, so pace is shown instead of efficiency and stamina.'
+        : now.about}{' '}
+        <Link href="/metrics">What these numbers mean</Link></p>
+    </section>
   );
 }
 

@@ -2,15 +2,16 @@
 
 import {
   useAnalysisRuns, useComparisonWindow, useData, useExclusions, useTweaks,
-  pickComparison, keepForDurability, keepForEfficiency, mean, hasValidHr, stamOf,
+  pickComparison, keepForDurability, keepForEfficiency, mean,
   fmtDate, fmtDistance, fmtDuration, fmtPaceUnit, distUnit, paceUnit,
   TREND_HR_BPM, TREND_PACE_SEC_KM, TREND_DIST_PCT,
 } from '@/lib/shared';
 import { TYPE_META } from '@/lib/ingest-runtime';
 import { byDate, kmByDay, weeksEnding, weeksSpanned, yearTotal } from '@/lib/overview';
 import { useFitnessDuel, groupNoun } from '../FitnessDuel';
+import { FOCUS_METRICS, fmtFocus, useFocusMetric, withHrFallback } from '@/lib/focus';
 import PanelErrorBoundary from '../PanelErrorBoundary';
-import { DuelLine, PaceTrend, RunCalendar, SeasonTotals, ShiftChart } from './charts';
+import { DuelLine, TrendLine, RunCalendar, SeasonTotals, ShiftChart } from './charts';
 
 // The first screen: nine blocks, one finding and one picture each. Tapping a
 // block opens its full panel (see VIEWS in Dashboard.jsx).
@@ -60,7 +61,7 @@ export default function Overview({ onOpen, onOpenRun }) {
   return (
     <div className="bento">
       {guard('Fitness Duel', <Duel {...each} />)}
-      {guard('Pace Trend', <Pace {...each} />)}
+      {guard('Trend', <Trend {...each} />)}
       {guard('Run Atlas', <Atlas {...each} />)}
       {guard('Personal Records', <Records {...each} />)}
       {guard('Aerobic Efficiency', <Efficiency {...each} />)}
@@ -73,7 +74,7 @@ export default function Overview({ onOpen, onOpenRun }) {
 }
 
 function Duel({ onOpen }) {
-  const { result, whole, groupId } = useFitnessDuel();
+  const { result, whole, groupId } = useFitnessDuel(useFocusMetric('duel'));
   const { solid, peak, latest, metric } = result;
   const noun = groupNoun(groupId);
   if (solid.length < 2) return <Block id="duel" title="Fitness duel" finding={`Your runs from two or more ${noun}s race each other here. ${whole ? 'Keep logging.' : 'Try a longer range.'}`} onOpen={onOpen} />;
@@ -86,11 +87,16 @@ function Duel({ onOpen }) {
   );
 }
 
-function Pace({ runs, onOpen }) {
+function Trend({ runs, onOpen }) {
   const { units } = useTweaks();
+  const wanted = useFocusMetric('trend');
+  const id = withHrFallback(wanted, runs);
+  const { label, needsHr, words } = FOCUS_METRICS[id];
+  const which = id !== wanted ? 'No heart rate in this range, so this is pace.'
+    : `Rolling average of ${needsHr ? 'runs with heart rate' : 'all runs'}.`;
   return (
-    <Block id="pace" title="Pace trend" finding="Rolling average of all runs. Higher is faster." onOpen={onOpen}>
-      <PaceTrend runs={runs} units={units} />
+    <Block id="pace" title={`${label} trend`} finding={`${which} ${words.trend}`} onOpen={onOpen}>
+      <TrendLine runs={runs} metric={id} units={units} />
     </Block>
   );
 }
@@ -112,30 +118,32 @@ function Atlas({ runs, onOpen }) {
 const SPLITS = [['1', '1K', 1], ['5', '5K', 5], ['10', '10K', 10], ['21.0975', 'Half', 21.0975], ['42.195', 'Marathon', 42.195]];
 
 // Best splits need per-second streams, which Strava logins don't load. Those
-// runners see their strongest and weakest runs, like in the full panel.
+// runners see their best and worst runs by the Focus metric, all-time, like in the
+// full panel.
 function Records({ onOpen, onOpenRun }) {
   const data = useData();
   const { units } = useTweaks();
   const { isExcluded } = useExclusions();
   const all = data.runs.filter((r) => !isExcluded(r.id));
+  const metricId = withHrFallback(useFocusMetric('records'), all);
 
   if (data.streamsSynced === false) {
-    const ranked = all.filter((r) => hasValidHr(r) && stamOf(r) != null).sort((a, b) => stamOf(b) - stamOf(a));
+    const { value, higherIsBetter, words } = FOCUS_METRICS[metricId];
+    const ranked = all.filter((r) => value(r) != null).sort((a, b) => (value(b) - value(a)) * (higherIsBetter ? 1 : -1));
     const best = ranked.slice(0, 3), worst = ranked.slice(3).slice(-3).reverse();
     const list = (label, rows) => rows.length > 0 && (
       <div>
         <h3>{label}</h3>
         {rows.map((r) => (
           <RunButton key={r.id} run={r} onOpenRun={onOpenRun}>
-            <span>{fmtDate(r.date, { year: true })}</span><b>{fmtDistance(r.distance, units)} {distUnit(units)}</b>
+            <span>{fmtDate(r.date, { year: true })}</span><b>{metricId === 'pace' ? fmtFocus('pace', r.pace, units) : fmtFocus('distance', r.distance, units)}</b>
           </RunButton>
         ))}
       </div>
     );
     return (
-      <Block id="records" title="Strongest runs" onOpen={onOpen}
-        finding={best.length ? 'Speed for your heart rate, held over distance.' : 'Runs with heart rate are ranked here.'}>
-        <div className="ranks">{list('Strongest', best)}{list('Weakest', worst)}</div>
+      <Block id="records" title={words.title} finding={words.finding} onOpen={onOpen}>
+        <div className="ranks">{list(words.top, best)}{list(words.bottom, worst)}</div>
       </Block>
     );
   }

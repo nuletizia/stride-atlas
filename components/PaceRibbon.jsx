@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import { useChartWidth } from '@/lib/useChartWidth';
+import { enoughHr, usePanelMetric, withHrFallback } from '@/lib/focus';
+import MetricsLink from './MetricsLink';
 import {
   useData, useLink, useTooltip, useTweaks, useAnalysisRuns,
   fmtDate, fmtPace, fmtHr, hasValidHr, isInterrupted,
@@ -15,7 +17,9 @@ export default function PaceRibbon() {
   const runs = useAnalysisRuns();
   const { hovered, setHovered, isTouch, pendingFocusId, requestFocus, selectedRunId } = useLink();
   const { show, hide } = useTooltip();
-  const { metric, units, stoppedThreshold } = useTweaks();
+  const { units, stoppedThreshold } = useTweaks();
+  const [wanted, setMetric] = usePanelMetric('trend');
+  const metric = withHrFallback(wanted, runs);
   // Types the user clicked to focus. Empty = the default stack of ribbons;
   // otherwise one larger chart with only these types on a shared axis.
   const [focusTypes, setFocusTypes] = useState(() => new Set());
@@ -362,7 +366,9 @@ export default function PaceRibbon() {
               <>Showing <b>{rowTypes.filter((t) => focusTypes.has(t)).map(labelFor).join(', ')}</b> on one shared axis. Line = 5-run rolling average.</>
             ) : (
               <>Top ribbon is <b>All runs</b>; each row below is a single workout type. The line is a 5-run rolling average; watch it drift up as fitness climbs. <b>Click a ribbon to focus it.</b></>
-            )}
+            )}{' '}
+            {metric !== wanted && 'No heart rate in this range, so pace is shown. '}
+            <MetricsLink metric={metric} />
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 8, fontSize: 13, color: 'var(--inkMuted)', fontFamily: 'var(--mono)' }}>
             <svg width={14} height={14} style={{ display: 'block' }}>
@@ -372,7 +378,7 @@ export default function PaceRibbon() {
             ringed dot = latest run, or open card
           </div>
         </div>
-        <MetricToggle />
+        <MetricToggle metric={metric} setMetric={setMetric} hasHr={enoughHr(runs)} />
       </div>
 
       {focusTypes.size > 0 && renderFocus()}
@@ -551,16 +557,15 @@ export default function PaceRibbon() {
   );
 }
 
-function MetricToggle() {
-  const { metric, setMetric } = useTweaks();
+function MetricToggle({ metric, setMetric, hasHr }) {
   const opts = [
     { id: 'pace', label: 'Pace' },
     { id: 'distance', label: 'Distance' },
-    { id: 'hr', label: 'Heart' },
+    { id: 'hr', label: 'Heart', needsHr: true },
     // Efficiency and Stamina are compound metrics — accent border flags them
     // as visually distinct from the single-axis metrics above.
-    { id: 'efficiency', label: 'Efficiency', compound: true, title: 'Speed (m/min) ÷ avg HR; higher = more efficient' },
-    { id: 'stamina', label: 'Stamina', compound: true, title: 'Efficiency × distance^0.1; rewards holding efficiency over longer runs' },
+    { id: 'efficiency', label: 'Efficiency', compound: true, needsHr: true, title: 'Speed (m/min) ÷ avg HR; higher = more efficient' },
+    { id: 'stamina', label: 'Stamina', compound: true, needsHr: true, title: 'Efficiency × distance^0.1; a bonus for longer runs' },
   ];
   return (
     <div className="chip-row">
@@ -569,8 +574,8 @@ function MetricToggle() {
           key={o.id}
           className={`chip ${metric === o.id ? 'active' : ''}`}
           onClick={() => setMetric(o.id)}
-          
-          title={o.title}
+          disabled={o.needsHr && !hasHr}
+          title={o.needsHr && !hasHr ? 'Needs heart rate data' : o.title}
         >
           {o.label}
         </button>

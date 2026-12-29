@@ -32,6 +32,7 @@ Cloud sessions clone this repo into a remote machine. `.claude/settings.json` ru
 | `/demo` | `app/demo/page.jsx` | public | Same dashboard from bundled `data/runs.json`, `mode="demo"`. |
 | `/privacy` | `app/privacy/page.jsx` | public | Plain-English privacy policy. Keep it in sync with actual data flow. |
 | `/terms` | `app/terms/page.jsx` | public | Terms. Keep the third-party warranty/liability disclaimer (Strava API Policy 9.2). |
+| `/metrics` | `app/metrics/page.jsx` | public | What pace, distance, heart rate, efficiency and stamina mean here. Keep in sync with `efOf` / `stamOf` (`lib/shared.jsx`) and the duel rules. Linked from Settings and the metric pickers, not from the first screen. |
 | `/support` | `app/support/page.jsx` | public | Support contact + FAQ. This is the Support URL given to Strava. |
 | `/disconnected` | `app/disconnected/page.jsx` | public | Written deletion confirmation shown after Disconnect. |
 | `/api/auth/strava` | OAuth initiate | — | Redirects to Strava with CSRF `state`. |
@@ -76,7 +77,7 @@ HrMaxProvider → DataProvider → TweakProvider → ExclusionProvider → Toolt
 
 - **HrMaxProvider** — base HR max from data + user override (localStorage `stride.hrMaxOverride`, 140–230 guardrail). `useHrMax()` returns `{ baseHrMax, override, effective, setOverride }`. `effective` is what the rest of the app reads.
 - **DataProvider** — takes raw `data`, re-runs `inferType` per run with the current `effective` HR max. Exposes `useData()`.
-- **TweakProvider** — timeRange / metric / units / tempUnits / customRange / stoppedThreshold, persisted as a single JSON blob in localStorage `stride-atlas-tweaks-v1`, plus the Settings sheet's `open` state. `useTweaks()`. `units` is `km`/`mi` (distance/pace/elev); `tempUnits` is `c`/`f` (temperature only, independent toggle).
+- **TweakProvider** — timeRange / focus / units / tempUnits / customRange / stoppedThreshold, persisted as a single JSON blob in localStorage `stride-atlas-tweaks-v1`, plus the Settings sheet's `open` state. `useTweaks()`. `units` is `km`/`mi` (distance/pace/elev); `tempUnits` is `c`/`f` (temperature only, independent toggle).
 - **TooltipProvider** — one global floating tooltip. Panels call `show(content, x, y)` / `hide()`.
 - **LinkProvider** — cross-panel linking (see below). `useLink()`.
 
@@ -90,6 +91,10 @@ The dashboard has two levels, both rendered by `components/Dashboard.jsx`:
 2. **One full panel** at a time, opened by tapping a block. `VIEWS` in `Dashboard.jsx` maps block ids to panels, and the open one is the URL hash (`/demo#pace`), so the browser's Back works. A run row in a block, or any `focusRequest`, opens `#runs`.
 
 Keep the first screen simple: the user asked for this because nine full panels made people lose themselves. New options go in the full panel or in Settings (`components/SettingsPanel.jsx`), never on a block. Numbers for the blocks come from `lib/overview.js` (pure) and `lib/signals.js` (the headline trend, shared with the landing page). The landing page draws the same charts from the demo runs.
+
+### Focus (`lib/focus.js`)
+
+One setting (`focus` in the tweaks) decides which metric the trend block, the Fitness Duel block and the strongest runs block show, and what their panels open on. `auto` means pace for the trend and stamina for the other two: a stamina trend mostly repeats the stamina duel, or moves only because runs got longer or shorter. Options are pace, distance, efficiency and stamina. Heart rate is left out because its lowest values are slow jogs. A pick inside a full panel (`usePanelMetric`) lasts while that panel is open and never changes the first screen. Efficiency and stamina fall back to pace when fewer than two runs have heart rate (`withHrFallback`). The strongest runs block only exists when `streamsSynced` is false, so `/demo` shows Personal Records there instead.
 
 ## Cross-panel linking
 
@@ -115,11 +120,11 @@ If you add a new interactive element that should be "tap to focus a run," follow
 |---|---|
 | `RunAtlas` | Calendar heatmap — every run as a cell. Global. |
 | `PersonalRecords` | Rolling splits per standard distance. Gated on `streamsSynced`. Its Strongest & Weakest board keeps a top 3 per side plus a `RankStrip` (one tick per run, selected run ringed with its rank). |
-| `PaceRibbon` | Trend ribbons per workout type. Has its own `MetricToggle` (pace/distance/hr/efficiency) — this is the **only** place metric matters. Clicking ribbons (`focusTypes`) swaps the stack for one shared-axis chart of just those types; dots go through the shared `renderDot`. |
+| `PaceRibbon` | Trend ribbons per workout type. Has its own `MetricToggle` (pace/distance/hr/efficiency/stamina), starting from Focus. Clicking ribbons (`focusTypes`) swaps the stack for one shared-axis chart of just those types; dots go through the shared `renderDot`. |
 | `AerobicEfficiency` | Pace ÷ HR over time. |
 | `DistancePaceCurve` | Scatter: distance × pace, with per-type fit lines. |
 | `RunCards` | Per-run cohort comparison (same type, similar distance). The destination of every `focusRequest`. |
-| `FitnessDuel` | When was I fittest? Every run duels runs from **other** calendar periods (month / quarter / half year / year, auto-picked from the span of the range) using Showdown's metrics and 15% distance rule (`lib/fitnessDuel.js`). A period's score = share of duels won, so 50% = the athlete's average. Heart duels also need similar pace (±5%); Distance duels pair every run. "Winner by" sits in the header; grouping lives behind ⚙ (Run Cards pattern). Best/worst labels come from each metric's `words` ("Fastest quarter", "Longest runs"), so don't hard-code "fittest". Follows the time range like the other panels (`useAnalysisRuns`): only runs in the range duel, so 50% = the athlete's average over that range. A picked grouping too long for the range falls back to the automatic one. Periods with < `MIN_DUELS` duels are hollow and skipped for peak/low. Clicking a dot focuses the period's standout run. Picks persist in localStorage `stride.fitnessDuel.v1`, shared with the first-screen block. |
+| `FitnessDuel` | When was I fittest? Every run duels runs from **other** calendar periods (month / quarter / half year / year, auto-picked from the span of the range) using Showdown's metrics and 15% distance rule (`lib/fitnessDuel.js`). A period's score = share of duels won, so 50% = the athlete's average. Heart duels also need similar pace (±5%); Distance duels pair every run. "Winner by" sits in the header; grouping lives behind ⚙ (Run Cards pattern). Best/worst labels come from each metric's `words` ("Fastest quarter", "Longest runs"), so don't hard-code "fittest". Follows the time range like the other panels (`useAnalysisRuns`): only runs in the range duel, so 50% = the athlete's average over that range. A picked grouping too long for the range falls back to the automatic one. Periods with < `MIN_DUELS` duels are hollow and skipped for peak/low. Clicking a dot focuses the period's standout run. The grouping persists in localStorage `stride.fitnessDuel.v1`, shared with the first-screen block; the metric starts from Focus. |
 | `WeekComparator` | Week-over-week mix + totals. |
 | `SeasonArc` | Year-over-year season comparison. |
 
@@ -169,6 +174,6 @@ Production domain is `stride.letizia.tech`. Strava's "Authorization Callback Dom
 
 - Prefer editing existing panels over adding new ones.
 - Don't change internal type keys (`tempo`, `intervals`) — too much depends on them. Change `TYPE_META[k].label` instead.
-- Don't add a metric toggle outside PaceRibbon. Exceptions: Showdown's and Fitness Duel's "Winner by" pickers, which choose what decides a duel (local state, never the global `metric` tweak).
+- Don't add more metric toggles. PaceRibbon, Fitness Duel, the Personal Records board and Showdown have one each, all local state. The lasting choice is Focus, in Settings.
 - If adding cross-panel navigation from a new element: use `requestFocus`, tag with `data-tap-focus`, respect the two-tap return value.
 - UI changes need a browser check (mobile + desktop). `npm run build` only proves code compiles.

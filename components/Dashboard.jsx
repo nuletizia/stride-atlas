@@ -29,7 +29,7 @@ import SeasonArc from './SeasonArc';
 // the URL hash (#pace), so the browser's Back button returns to the overview.
 const VIEWS = {
   duel: ['Fitness duel', FitnessDuel],
-  pace: ['Pace trend', PaceRibbon],
+  pace: ['Trend ribbons', PaceRibbon],
   atlas: ['Run atlas', RunAtlas],
   records: ['Personal records', PersonalRecords],
   efficiency: ['Aerobic efficiency', AerobicEfficiency],

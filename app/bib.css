@@ -182,6 +182,9 @@ rect.e-recovery { stroke: var(--quiet); stroke-width: 1; }
 .settings section { display: grid; gap: 10px; padding: 20px 0; border-top: 1px solid var(--rule); }
 .settings-head + section { border: 0; }
 .settings h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.settings .chip { min-height: 44px; }
+.chip:disabled { opacity: .4; cursor: not-allowed; }
+.metrics-link, .settings p a:not([class]) { color: inherit; white-space: nowrap; text-underline-offset: 3px; }
 .settings p { margin: 0; color: var(--inkSoft); line-height: 1.45; }
 .settings .seg button { min-height: 44px; padding: 0 8px; font-size: 14px; }
 .settings-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
